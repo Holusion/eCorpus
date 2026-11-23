@@ -12,8 +12,8 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
-  /* Cap CI parallelism to keep the shared dev server happy. */
-  workers: process.env.CI ? 4 : undefined,
+  /* Cap CI parallelism: the server converts and optimizes models on the same machine as the browsers. */
+  workers: process.env.CI ? 2 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: process.env.CI
     ? [['list'], ['html', { open: 'never' }]]
