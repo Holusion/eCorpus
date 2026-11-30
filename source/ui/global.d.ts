@@ -3,12 +3,8 @@ declare module '!raw-loader!*' {
     export = contents;
 }
 
-declare module '!lit-css-loader*.scss' {
-    import {CSSResult} from 'lit';
-    const css: CSSResult;
-    export default css;
-}
-declare module '!lit-css-loader*.css' {
+// See webpack.config.js
+declare module "*.css?lit" {
     import {CSSResult} from 'lit';
     const css: CSSResult;
     export default css;

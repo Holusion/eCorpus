@@ -136,13 +136,27 @@ module.exports = function createAppConfig(env, argv={})
                     ],
                 },
                 {
-                    // Concatenate CSS
                     test: /\.css$/,
-                    use: [
-                        MiniCssExtractPlugin.loader,
-                        //"style-loader",
-                        "css-loader",
-                    ]
+                    oneOf: [
+                        {
+                            // A Lit element's styles, as a CSSResult: `import styles from "./Element.css?lit"`.
+                            // Its sourceURL names it in the inspector instead of "constructed", with its own line numbers
+                            resourceQuery: /lit/,
+                            loader: "lit-css-loader",
+                            options: {
+                                specifier: "lit",
+                                transform: (css, {filePath})=>`${css}\n/*# sourceURL=webpack://${path.relative(project, filePath)} */\n`,
+                            },
+                        },
+                        {
+                            // Concatenate CSS
+                            use: [
+                                MiniCssExtractPlugin.loader,
+                                //"style-loader",
+                                "css-loader",
+                            ]
+                        },
+                    ],
                 },
                 {
                     // Typescript/JSX files

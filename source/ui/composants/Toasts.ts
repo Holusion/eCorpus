@@ -3,7 +3,7 @@ import { customElement, property } from 'lit/decorators.js';
 
 import { toast } from '../state/toast';
 
-import styles from '!lit-css-loader?{"specifier":"lit"}!sass-loader!../styles/toasts.scss';
+import styles from '../styles/toasts.css?lit';
 
 
 export type ToastLevel = "info" | "success" | "warning" | "error";
