@@ -31,6 +31,9 @@ async function save(page :Page, name :string) :Promise<Response>{
 // is no longer current: the server merges it (205) if merges are enabled, or refuses it (412).
 // Either way, Story says so and lets the user choose before anything else happens.
 test("a save over somebody else's lets the user choose what happens", async ({browser, request, adminPage})=>{
+  //Two Story loads, three saves and a reload: about 15s alone, and more than the default 30s
+  //under a loaded CI worker. edition.spec.ts spreads as much over several tests.
+  test.setTimeout(60000);
   const config = await (await adminPage.request.get("/admin/config")).json();
   const merge :boolean = config.enable_document_merge.value;
 
