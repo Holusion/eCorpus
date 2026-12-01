@@ -38,15 +38,16 @@ describe("GET /scenes/:scene/scene.svx.json", function(){
   });
 
 
-  it("inserts a generation id into the document", async function(){
-    let {id} = await vfs.getDoc(titleSlug);
-    expect(id).to.be.a("number");
+  it("serves the document as stored", async function(){
+    //The revision is in the ETag only. It used to be injected as `asset.id` for clients to send back.
+    let {data} = await vfs.getDoc(titleSlug);
     let res = await request(this.server).get(`/scenes/${titleSlug}/scene.svx.json`)
     .set("Authorization", await bearer("bob"))
     .expect(200)
     .expect("Content-Type", "application/si-dpo-3d.document+json");
 
-    expect(JSON.parse(res.text)).to.have.property("asset").to.have.property("id", id);
+    expect(res.text).to.equal(data);
+    expect(JSON.parse(res.text).asset).not.to.have.property("id");
   });
 
   it("sets the document id as the ETag", async function(){
