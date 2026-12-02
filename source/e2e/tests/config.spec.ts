@@ -60,20 +60,25 @@ test("can toggle checkboxes", async ({page, request})=>{
 
   await page.goto("/ui/admin/");
 
-  const row = page.locator(".conf-line").filter({has: page.locator("#conf-experimental")});
-  await row.locator("[data-action='edit']").click();
-  await row.getByRole("checkbox").click();
-  const save_btn = row.getByRole("button", {name: "labels.save"});
-  await save_btn.click();
-  await expect(save_btn).not.toBeVisible();
+  try{
+    const row = page.locator(".conf-line").filter({has: page.locator("#conf-experimental")});
+    await row.locator("[data-action='edit']").click();
+    await row.getByRole("checkbox").click();
+    const save_btn = row.getByRole("button", {name: "labels.save"});
+    await save_btn.click();
+    await expect(save_btn).not.toBeVisible();
 
 
-  res = await request.get("/admin/config");
-  const config = await res.json();
-  expect(config).toHaveProperty("experimental", {
-    value: !experimental_initial.value,
-    locked: false,
-    type: "checkbox",
-    defaultValue: experimental_initial.defaultValue,
-  });
+    res = await request.get("/admin/config");
+    const config = await res.json();
+    expect(config).toHaveProperty("experimental", {
+      value: !experimental_initial.value,
+      locked: false,
+      type: "checkbox",
+      defaultValue: experimental_initial.defaultValue,
+    });
+  }finally{
+    //Other settings follow it, like enable_document_merge: the rest of the suite runs as it started
+    await expect(await request.patch("/admin/config", {data: {experimental: experimental_initial.value}})).toBeOK();
+  }
 });
