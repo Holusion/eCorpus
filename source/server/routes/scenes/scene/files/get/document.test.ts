@@ -59,6 +59,33 @@ describe("GET /scenes/:scene/scene.svx.json", function(){
     expect(res.headers).to.have.property("etag", `"${id}"`);
   });
 
+  describe("a document saved before nodes had ids", function(){
+    /** Stores the sample without its nodes' ids, as Voyager saved documents before it kept them */
+    async function writeLegacy(){
+      const doc = JSON.parse(sampleDocString);
+      for(const node of doc.nodes) delete node.id;
+      return await vfs.writeDoc(JSON.stringify(doc), {scene: scene_id, user_id: user.uid, name: "scene.svx.json", mime: "application/si-dpo-3d.document+json"});
+    }
+    const get = async (ctx :Mocha.Context)=>request(ctx.server).get(`/scenes/${titleSlug}/scene.svx.json`)
+    .set("Authorization", await bearer("bob"))
+    .expect(200);
+
+    it("serves its nodes with ids, the same ones every time", async function(){
+      await writeLegacy();
+      const first = JSON.parse((await get(this)).text);
+      const second = JSON.parse((await get(this)).text);
+      const ids = first.nodes.map((n :any)=>n.id);
+      expect(ids.every((id :any)=>typeof id === "string" && id.length)).to.equal(true);
+      expect(new Set(ids).size, "one per node").to.equal(ids.length);
+      expect(second.nodes.map((n :any)=>n.id)).to.deep.equal(ids);
+    });
+
+    it("keeps the stored document's ETag", async function(){
+      const {id} = await writeLegacy();
+      expect((await get(this)).headers).to.have.property("etag", `"${id}"`);
+    });
+  });
+
   it("changes the ETag when a new generation is written", async function(){
     let first = await request(this.server).get(`/scenes/${titleSlug}/scene.svx.json`)
     .set("Authorization", await bearer("bob"))
