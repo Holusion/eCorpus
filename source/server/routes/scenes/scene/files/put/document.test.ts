@@ -13,7 +13,7 @@ import { fixturesDir } from "../../../../../__test_fixtures/fixtures.js";
 
 describe("PUT /scenes/:scene/scene.svx.json", function(){
   
-  let vfs :Vfs, userManager :UserManager, user :User, admin :User;
+  let vfs :Vfs, userManager :UserManager, user :User, admin :User, config :any;
   let sampleDocString :string;
   let titleSlug :string, scene_id :number, sampleDoc :any;
   let firstDocId :number;
@@ -21,6 +21,7 @@ describe("PUT /scenes/:scene/scene.svx.json", function(){
   this.beforeAll(async function(){
     let locals = await createIntegrationContext(this);
     await locals.config.set("enable_document_merge", true);
+    config = locals.config;
     vfs = locals.vfs;
     userManager = locals.userManager;
     user = await userManager.addUser("bob", "12345678");
@@ -260,8 +261,123 @@ describe("PUT /scenes/:scene/scene.svx.json", function(){
     .expect(200);
 
     expect(res.headers.etag, "PUT and GET must agree").to.equal(get.headers.etag);
-    expect(JSON.parse(get.text).asset.id, "and match what the body carries")
-      .to.equal(parseInt(JSON.parse(res.headers.etag)));
+    expect(JSON.parse(get.text).asset, "the revision is only in the ETag").not.to.have.property("id");
+  });
+
+  describe("If-Match", function(){
+    /** Write a change somebody else made since `firstDocId` was read */
+    async function concurrentChange(){
+      let currentDoc = JSON.parse(sampleDocString);
+      currentDoc.models[0].annotations = [{id: uid(), title:"Annotation"}];
+      return (await vfs.writeDoc(JSON.stringify(currentDoc), {scene: scene_id, user_id: user.uid, name: "scene.svx.json", mime: "application/si-dpo-3d.document+json"})).id;
+    }
+    function put(this :Mocha.Context, ifMatch ?:string){
+      const r = request(this.server).put(`/scenes/${titleSlug}/scene.svx.json`)
+      .set("Content-Type", "application/si-dpo-3d.document+json");
+      return (typeof ifMatch === "string")? r.set("If-Match", ifMatch): r;
+    }
+
+    this.afterEach(async function(){
+      await config.set("enable_document_merge", true);
+    });
+
+    it("writes a save from the current document as is", async function(){
+      sampleDoc.metas[0].collection.titles["FR"] = "Titre 1";
+      const res = await put.call(this, `"${firstDocId}"`)
+      .set("Authorization", await bearer("bob"))
+      .send(sampleDoc)
+      .expect(204);
+
+      const {id, data} = await vfs.getDoc(scene_id);
+      expect(res.headers).to.have.property("etag", `"${id}"`);
+      expect(JSON.parse(data)).to.deep.equal(sampleDoc);
+    });
+
+    it("merges a save from an older document", async function(){
+      await concurrentChange();
+      sampleDoc.metas[0].collection.titles["FR"] = "Titre 1";
+      const res = await put.call(this, `"${firstDocId}"`)
+      .set("Authorization", await bearer("bob"))
+      .send(sampleDoc)
+      .expect(205);
+
+      const {id, data} = await vfs.getDoc(scene_id);
+      expect(res.headers).to.have.property("etag", `"${id}"`);
+      const doc = JSON.parse(data);
+      expect(doc.models[0].annotations, "their change").to.have.length(1);
+      expect(doc.metas[0].collection.titles["FR"], "our change").to.equal("Titre 1");
+    });
+
+    it("refuses a save from an older document when merges are disabled", async function(){
+      await config.set("enable_document_merge", false);
+      const currentId = await concurrentChange();
+      sampleDoc.metas[0].collection.titles["FR"] = "Titre 1";
+      const res = await put.call(this, `"${firstDocId}"`)
+      .set("Authorization", await bearer("bob"))
+      .send(sampleDoc)
+      .expect(412);
+
+      expect(res.headers, "names what the client would have had to start from").to.have.property("etag", `"${currentId}"`);
+      const {id} = await vfs.getDoc(scene_id);
+      expect(id, "nothing written").to.equal(currentId);
+    });
+
+    it("writes a save from the current document when merges are disabled", async function(){
+      await config.set("enable_document_merge", false);
+      const currentId = await concurrentChange();
+      await put.call(this, `"${firstDocId}", "${currentId}"`)
+      .set("Authorization", await bearer("bob"))
+      .send(sampleDoc)
+      .expect(204);
+      expect((await vfs.getDoc(scene_id)).generation).to.equal(3);
+    });
+
+    it("refuses a tag that never named this document", async function(){
+      const otherScene = await vfs.createScene(titleSlug+"_other", user.uid);
+      const foreignId = (await vfs.writeDoc(sampleDocString, {scene: otherScene, user_id: user.uid, name: "scene.svx.json", mime: "application/si-dpo-3d.document+json"})).id;
+      const fileId = (await vfs.writeDoc("<p>Hello</p>", {scene: scene_id, user_id: user.uid, name: "articles/hello.html", mime: "text/html"})).id;
+
+      for(const tag of [`"${foreignId}"`, `"${fileId}"`, `"999999999"`, `W/"${firstDocId}"`, `"nonesuch"`]){
+        const res = await put.call(this, tag)
+        .set("Authorization", await bearer("bob"))
+        .send(sampleDoc)
+        .expect(412);
+        expect(res.headers, tag).to.have.property("etag", `"${firstDocId}"`);
+      }
+      expect((await vfs.getDoc(scene_id)).id, "nothing written").to.equal(firstDocId);
+    });
+
+    it("writes anything on If-Match: *", async function(){
+      await concurrentChange();
+      await put.call(this, "*")
+      .set("Authorization", await bearer("bob"))
+      .send(sampleDoc)
+      .expect(204);
+      expect(JSON.parse((await vfs.getDoc(scene_id)).data)).to.deep.equal(sampleDoc);
+    });
+
+    it("takes precedence over a legacy asset.id", async function(){
+      await config.set("enable_document_merge", false);
+      await concurrentChange();
+      sampleDoc.asset.id = firstDocId;
+      await put.call(this, `"${firstDocId}"`)
+      .set("Authorization", await bearer("bob"))
+      .send(sampleDoc)
+      .expect(412);
+    });
+
+    it("still overwrites on a legacy asset.id when merges are disabled", async function(){
+      //Clients that predate If-Match only ever used asset.id to merge
+      await config.set("enable_document_merge", false);
+      await concurrentChange();
+      sampleDoc.asset.id = firstDocId;
+      await put.call(this)
+      .set("Authorization", await bearer("bob"))
+      .send(sampleDoc)
+      .expect(204);
+      delete sampleDoc.asset.id;
+      expect(JSON.parse((await vfs.getDoc(scene_id)).data)).to.deep.equal(sampleDoc);
+    });
   });
 
   it.skip("can't reference a foreign document to diff against", async function(){
