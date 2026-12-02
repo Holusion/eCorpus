@@ -154,6 +154,35 @@ test("declining the merged version keeps the user's, which is merged again on it
   }
 });
 
+test("a merged save tells how many of somebody else's changes it replaced", async ({browser, request, adminPage})=>{
+  const restore = await useMerges(adminPage.request, true);
+  const name = await createScene(request);
+  const [first, second, close] = await openTwice(browser, name);
+  /** Retitle the scene in the Collection task */
+  async function retitle(page :Page, title :string){
+    await page.locator("sv-task-bar").getByRole("button", {name: "Collection", exact: true}).click();
+    const input = page.locator('ff-line-edit[name="title"] input');
+    await input.fill(title);
+    await input.press("Enter");
+  }
+  try{
+    await retitle(first, "Their title");
+    expect((await save(first, name)).status()).toBe(204);
+
+    await retitle(second, "Our title");
+    const put = await save(second, name);
+    expect(put.status()).toBe(205);
+    //The title, and whatever else both saved differently: the lights follow the camera, which may have moved
+    const replaced = parseInt(put.headers()["merge-conflicts"], 10);
+    expect(replaced).toBeGreaterThanOrEqual(1);
+    await expect(second.getByText(`${replaced} of your changes replaced theirs`)).toBeVisible();
+    await second.getByRole("button", { name: "No", exact: true }).click();
+  }finally{
+    await close();
+    await restore();
+  }
+});
+
 test("a save over somebody else's is refused, and can be forced", async ({browser, request, adminPage})=>{
   const restore = await useMerges(adminPage.request, false);
   const name = await createScene(request);

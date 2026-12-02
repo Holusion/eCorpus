@@ -49,6 +49,8 @@ async function writeIfCurrent(vfs :Vfs, res :Response, ids :number[], props :{sc
  * - the current document: written as is, `204`.
  * - an older document of this scene, with `enable_document_merge`: the client's changes are
  *   merged into the current document, `205 Reset Content`. Merging nothing is still a `204`.
+ *   Its `Merge-Conflicts` header counts what the save changed that was changed differently meanwhile:
+ *   the save's change replaced the other one there (see the merge task's log for where).
  * - anything else: `412 Precondition Failed`, nothing written. Its ETag names the current document.
  *
  * Clients that predate `If-Match` sent the reference id in the body as `asset.id`.
@@ -109,7 +111,7 @@ export default async function handlePutDocument(req :Request, res :Response){
 
   let {id: scene_id} = await vfs.getScene(sceneName);
   //Run the merge in a task so we get more logs when necessary
-  let {code, id} = await taskScheduler.run({
+  let {code, id, conflicts} = await taskScheduler.run({
     immediate: true,
     scene_id,
     user_id: uid,
@@ -121,5 +123,6 @@ export default async function handlePutDocument(req :Request, res :Response){
   });
 
   res.set("ETag", `"${id}"`);
+  if(code === 205) res.set("Merge-Conflicts", (conflicts?.length ?? 0).toString(10));
   res.status(code).send();
 };

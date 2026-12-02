@@ -1,6 +1,7 @@
 
 import { BadRequestError, InternalError } from "../../utils/errors.js";
 import * as merge from "../../utils/merge/index.js";
+import { conflicts } from "../../utils/merge/conflicts.js";
 import { fillNodeIds } from "../../utils/merge/nodeIds.js";
 import { IDocument } from "../../utils/schema/document.js";
 import { TaskHandlerParams } from "../types.js";
@@ -19,6 +20,8 @@ export interface DocMergeResult{
   code :204|205;
   /** Id of the document that is current for this scene once the task is done */
   id :number;
+  /** On a merge, what the save changed that somebody else had changed differently: their change is replaced there */
+  conflicts ?:string[];
 }
 
 /** Truncate the diff in the logs past this many bytes. Diffs are normally a few hundred */
@@ -70,6 +73,7 @@ export async function structuredDocMerge({context: {vfs:_vfs, logger}, task: {sc
       logger.debug(`fast-forward from document #${currentDocId} to #${id} (generation ${generation})`);
       return {code: 204, id}; //No Content
     }else{
+      const overridden = conflicts(merge.diffDoc(refDoc, currentDoc), docDiff);
       const mergedDoc = merge.applyDoc(currentDoc, docDiff);
       let s = JSON.stringify(mergedDoc);
       let {id, generation} = await tr.writeDoc(s, {scene: scene_id, user_id: user_id, name: "scene.svx.json", mime: "application/si-dpo-3d.document+json"});
@@ -78,7 +82,8 @@ export async function structuredDocMerge({context: {vfs:_vfs, logger}, task: {sc
       logger.info(`three-way merge: rebased #${refId} onto #${currentDocId} (generation ${currentDocGeneration}), wrote #${id} (generation ${generation})`);
       const diffString = stringifyDiff(docDiff);
       logger.info(`merged diff: ${diffString.length <= maxDiffLog? diffString : `${diffString.slice(0, maxDiffLog)}… (${diffString.length} bytes total)`}`);
-      return {code: 205, id}; //Reset Content: what we stored is not what the client sent
+      if(overridden.length) logger.warn(`replaced what was changed meanwhile at: ${overridden.join(", ")}`);
+      return {code: 205, id, conflicts: overridden}; //Reset Content: what we stored is not what the client sent
     }
   });
 }

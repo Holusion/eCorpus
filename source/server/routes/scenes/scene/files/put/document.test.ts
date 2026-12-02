@@ -308,6 +308,36 @@ describe("PUT /scenes/:scene/scene.svx.json", function(){
       expect(doc.metas[0].collection.titles["FR"], "our change").to.equal("Titre 1");
     });
 
+    it("counts, on a merge, what it replaced", async function(){
+      const theirs = JSON.parse(sampleDocString);
+      theirs.metas[0].collection.titles["FR"] = "Leur titre";
+      theirs.nodes[1].name = "Their name";
+      await vfs.writeDoc(JSON.stringify(theirs), {scene: scene_id, user_id: user.uid, name: "scene.svx.json", mime: "application/si-dpo-3d.document+json"});
+
+      sampleDoc.metas[0].collection.titles["FR"] = "Notre titre";
+      sampleDoc.nodes[2].name = "Our name";
+      const res = await put.call(this, `"${firstDocId}"`)
+      .set("Authorization", await bearer("bob"))
+      .send(sampleDoc)
+      .expect(205);
+
+      expect(res.headers, "the title: both changed it").to.have.property("merge-conflicts", "1");
+      const doc = JSON.parse((await vfs.getDoc(scene_id)).data);
+      expect(doc.metas[0].collection.titles["FR"], "ours replaced theirs").to.equal("Notre titre");
+      expect(doc.nodes[1].name, "theirs").to.equal("Their name");
+      expect(doc.nodes[2].name, "ours").to.equal("Our name");
+    });
+
+    it("counts no conflict when a merge's changes don't overlap", async function(){
+      await concurrentChange();
+      sampleDoc.metas[0].collection.titles["FR"] = "Titre 1";
+      const res = await put.call(this, `"${firstDocId}"`)
+      .set("Authorization", await bearer("bob"))
+      .send(sampleDoc)
+      .expect(205);
+      expect(res.headers).to.have.property("merge-conflicts", "0");
+    });
+
     it("refuses a save from an older document when merges are disabled", async function(){
       await config.set("enable_document_merge", false);
       const currentId = await concurrentChange();
