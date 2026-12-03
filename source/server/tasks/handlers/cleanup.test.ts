@@ -304,22 +304,31 @@ describe("cleanup handlers", function () {
   });
 
   describe("reapOrphans", function () {
-    it("marks pending/running/initializing tasks as error", async function () {
+    it("marks pending/running tasks as error, saying why", async function () {
       const ids: Record<string, number> = {};
-      for (const status of ["pending", "running", "initializing"]) {
+      for (const status of ["pending", "running"]) {
         const r = await handle.all<{ task_id: number }>(`
           INSERT INTO tasks(type, data, status) VALUES ('orphan', '{}'::jsonb, $1::task_status) RETURNING task_id
         `, [status]);
         ids[status] = r[0].task_id;
       }
       const reaped = await scheduler.reapOrphans();
-      expect(reaped).to.equal(3);
+      expect(reaped).to.equal(2);
 
       for (const status of Object.keys(ids)) {
         const row = await handle.get<{ status: string; output: any }>(`SELECT status, output FROM tasks WHERE task_id = $1`, [ids[status]]);
         expect(row?.status).to.equal("error");
-        expect(row?.output).to.have.nested.property("error.name", "OrphanError");
+        expect(row?.output).to.include({ name: "StaleTaskError", message: "Interrupted by a server restart" });
+        expect(row?.output).to.have.deep.property("i18n", { key: "errors.task.orphaned", params: {} });
       }
+    });
+
+    it("leaves uploads waiting for their data: their client may still send it", async function () {
+      const [{ task_id }] = await handle.all<{ task_id: number }>(`
+        INSERT INTO tasks(type, data, status) VALUES ('parseUserUpload', '{}'::jsonb, 'initializing') RETURNING task_id
+      `);
+      expect(await scheduler.reapOrphans()).to.equal(0);
+      expect((await scheduler.getTask(task_id)).status).to.equal("initializing");
     });
 
     it("leaves terminal tasks untouched", async function () {

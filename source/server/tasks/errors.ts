@@ -1,5 +1,6 @@
 
 import { HTTPError } from "../utils/errors.js";
+import { Localized, LocalizedData } from "../utils/i18n.js";
 
 
 /**
@@ -23,6 +24,20 @@ export class TaskCancelledError extends Error {
     const why = reason instanceof Error ? reason.message : typeof reason === "string" ? reason : "";
     super(`Task was dropped before it started${why ? ` (${why})` : ""}`);
     this.name = "TaskCancelledError";
+  }
+}
+
+
+/**
+ * Settles a task that nothing would ever complete: orphaned by a restart, lost track of, or given up waiting for its data.
+ * Its message is localized: users see it in their lists of tasks.
+ */
+export class StaleTaskError extends Error {
+  readonly i18n: LocalizedData;
+  constructor(message: Localized){
+    super(message.toString());
+    this.name = "StaleTaskError";
+    this.i18n = message.toData();
   }
 }
 

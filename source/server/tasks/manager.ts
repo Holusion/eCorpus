@@ -114,14 +114,15 @@ export class TaskManager{
   /**
    * Marks a task that hasn't started as failed.
    * Does nothing to a task that is running or has settled: it's not for this to say how it ends.
+   * @param from Only if it has one of these statuses
    * @returns whether the task was cancelled
    */
-  async cancelTask(id: number, reason: HTTPError|Error|string): Promise<boolean>{
+  async cancelTask(id: number, reason: HTTPError|Error|string, from: Array<"pending"|"initializing"> = ["pending", "initializing"]): Promise<boolean>{
     log_status.debug({ task_id: id, err: reason }, `Cancel task #${id}`);
     const r = await this.db.run(`
       UPDATE tasks SET status = 'error', output = $2
-      WHERE task_id = $1 AND status IN ('pending', 'initializing')
-    `, [id, serializeTaskError(reason)]);
+      WHERE task_id = $1 AND status = ANY($3::task_status[])
+    `, [id, serializeTaskError(reason), from]);
     return !!r.changes;
   }
 

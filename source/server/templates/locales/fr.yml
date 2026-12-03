@@ -517,6 +517,10 @@ errors:
     convertFailed: "{{filename}} n'a pas pu être converti en modèle 3D : {{reason}}"
     sceneNotWritable: "Vous n'avez pas les droits d'écriture sur la scène « {{name}} »"
     scenesNotWritable: "Vous n'avez pas les droits d'écriture sur les scènes {{names}}"
+    idle: "Rien n'a été reçu pendant {{minutes}} minutes : le téléversement a été abandonné"
+  task:
+    orphaned: Interrompue par un redémarrage du serveur
+    lost: Le serveur n'exécutait plus cette tâche
 
 notifications:
   markFailed: Impossible de marquer comme lu. Veuillez réessayer.
