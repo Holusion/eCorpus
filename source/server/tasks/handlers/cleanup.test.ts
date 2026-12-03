@@ -14,6 +14,7 @@ import {
   cleanLooseObjects,
   checkForMissingObjects,
   cleanTaskArtifacts,
+  cleanTemporaryFiles,
   cleanExpiredCredentials,
   cleanOldNotifications,
   optimize,
@@ -212,6 +213,34 @@ describe("cleanup handlers", function () {
     });
   });
 
+  describe("cleanTemporaryFiles", function () {
+    async function leftover(name: string, ageMs: number) {
+      const file = path.join(vfs.uploadsDir, name);
+      await fs.writeFile(file, "partial");
+      const t = new Date(Date.now() - ageMs);
+      await fs.utimes(file, t, t);
+      return file;
+    }
+    const exists = (p: string) => fs.access(p).then(() => true, () => false);
+
+    it("removes what incomplete writes left over a day ago", async function () {
+      const old = await leftover("2026-01-01T00:00:00.000Z_aaaaaa", 25 * 3600_000);
+      const current = await leftover("2026-01-01T00:00:00.000Z_bbbbbb", 3600_000);
+      try {
+        const report = await scheduler.run({ handler: cleanTemporaryFiles, data: {} });
+        expect(report).to.equal("Removed 1 temporary file left over from incomplete writes");
+        expect(await exists(old)).to.be.false;
+        expect(await exists(current)).to.be.true;
+      } finally {
+        await fs.rm(current, { force: true });
+      }
+    });
+
+    it("returns undefined when there's nothing to remove", async function () {
+      expect(await scheduler.run({ handler: cleanTemporaryFiles, data: {} })).to.be.undefined;
+    });
+  });
+
   describe("cleanTaskArtifacts", function () {
     it("returns undefined when artifactsDir is empty", async function () {
       const report = await scheduler.run({ handler: cleanTaskArtifacts, data: {} });
@@ -353,7 +382,7 @@ describe("cleanup handlers", function () {
   });
 
   describe("runCleanup", function () {
-    const expectedPhases = ["cleanLooseObjects", "checkForMissingObjects", "cleanTaskArtifacts", "cleanOldTasks", "cleanOldNotifications", "cleanExpiredCredentials", "optimize"];
+    const expectedPhases = ["cleanLooseObjects", "checkForMissingObjects", "cleanTemporaryFiles", "cleanTaskArtifacts", "cleanOldTasks", "cleanOldNotifications", "cleanExpiredCredentials", "optimize"];
 
     async function expectAllPhasesSucceed() {
       const tree = await handle.all<{ type: string; status: string }>(`
@@ -414,6 +443,7 @@ describe("cleanup handlers", function () {
           runCleanup: "error",
           cleanLooseObjects: "error",
           checkForMissingObjects: "success",
+          cleanTemporaryFiles: "success",
           cleanTaskArtifacts: "success",
           cleanOldTasks: "success",
           cleanOldNotifications: "success",

@@ -125,6 +125,30 @@ export async function checkForMissingObjects({ context: { vfs, db, logger } }: T
 }
 
 /**
+ * Removes what's left in `uploadsDir` by writes that never completed.
+ * A file is written there then linked as an object and removed, all in one go (see `FilesVfs.writeFile`):
+ * one that wasn't changed for a day is left over from a crash.
+ */
+export async function cleanTemporaryFiles({ context: { vfs, logger } }: TaskHandlerParams<{}>): Promise<string|undefined> {
+  const before = Date.now() - 24 * 3600_000;
+  let removed = 0;
+  for (const name of await fs.readdir(vfs.uploadsDir)) {
+    const file = path.join(vfs.uploadsDir, name);
+    try {
+      if (before <= (await fs.stat(file)).mtimeMs) continue;
+      await fs.rm(file, { recursive: true });
+      removed++;
+    } catch (e: any) {
+      if (e.code !== "ENOENT") throw e;
+    }
+  }
+  if (!removed) return;
+  const message = `Removed ${removed} temporary file${removed === 1 ? "" : "s"} left over from incomplete writes`;
+  logger.log(message);
+  return message;
+}
+
+/**
  * Removes artifact directories for tasks that no longer exist in the database.
  */
 export async function cleanTaskArtifacts({ context: { vfs, db, logger } }: TaskHandlerParams<{}>): Promise<string|undefined> {
@@ -223,7 +247,7 @@ export interface RunCleanupParams {
 
 export async function runCleanup({ task: { data: { trigger = "scheduled" } }, context: { tasks, logger } }: TaskHandlerParams<RunCleanupParams>): Promise<void> {
   logger.log(`Running cleanup (trigger=${trigger})`);
-  const phases: Array<TaskHandler<{}>> = [cleanLooseObjects, checkForMissingObjects, cleanTaskArtifacts, cleanOldTasks, cleanOldNotifications, cleanExpiredCredentials, optimize];
+  const phases: Array<TaskHandler<{}>> = [cleanLooseObjects, checkForMissingObjects, cleanTemporaryFiles, cleanTaskArtifacts, cleanOldTasks, cleanOldNotifications, cleanExpiredCredentials, optimize];
   const failures: Array<{ phase: string, error: Error }> = [];
   for (const handler of phases) {
     try {
