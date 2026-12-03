@@ -380,6 +380,69 @@ describe("PUT /scenes/:scene/scene.svx.json", function(){
     });
   });
 
+  describe("a document saved before nodes had ids", function(){
+    let legacyId :number;
+    this.beforeEach(async function(){
+      const doc = JSON.parse(sampleDocString);
+      for(const node of doc.nodes) delete node.id;
+      legacyId = (await vfs.writeDoc(JSON.stringify(doc), {scene: scene_id, user_id: user.uid, name: "scene.svx.json", mime: "application/si-dpo-3d.document+json"})).id;
+    });
+    /** The document as Story loads it: Voyager makes up an id for a node that has none, and saves it with it */
+    async function load(ctx :Mocha.Context){
+      const doc = JSON.parse((await request(ctx.server).get(`/scenes/${titleSlug}/scene.svx.json`)
+      .set("Authorization", await bearer("bob"))
+      .expect(200)).text);
+      for(const node of doc.nodes) node.id ??= uid();
+      return doc;
+    }
+    async function save(ctx :Mocha.Context, doc :any){
+      return await request(ctx.server).put(`/scenes/${titleSlug}/scene.svx.json`)
+      .set("Content-Type", "application/si-dpo-3d.document+json")
+      .set("Authorization", await bearer("bob"))
+      .set("If-Match", `"${legacyId}"`)
+      .send(doc);
+    }
+
+    it("merges two people's first saves without doubling its nodes", async function(){
+      const [first, second] = [await load(this), await load(this)];
+      first.metas[0].collection.titles["FR"] = "Titre 1";
+      second.models[0].annotations = [{id: uid(), title: "Annotation"}];
+
+      expect((await save(this, first)).status).to.equal(204);
+      expect((await save(this, second)).status).to.equal(205);
+
+      const doc = JSON.parse((await vfs.getDoc(scene_id)).data);
+      expect(doc.nodes, "the same nodes").to.have.length(sampleDoc.nodes.length);
+      expect(doc.models, "the same models").to.have.length(sampleDoc.models.length);
+      expect(doc.nodes.map((n :any)=>n.id), "saved with the ids they were served with").to.deep.equal(first.nodes.map((n :any)=>n.id));
+      expect(doc.metas[0].collection.titles["FR"], "the first change").to.equal("Titre 1");
+      expect(doc.models[0].annotations, "the second change").to.have.length(1);
+    });
+
+    //As before nodes had ids: saved and merged by index
+    it("merges a save without node ids, from a client that doesn't keep them", async function(){
+      const first = await load(this);
+      first.metas[0].collection.titles["FR"] = "Titre 1";
+      expect((await save(this, first)).status).to.equal(204);
+
+      const second = JSON.parse(sampleDocString);
+      for(const node of second.nodes) delete node.id;
+      second.models[0].annotations = [{id: uid(), title: "Annotation"}];
+      expect((await save(this, second)).status).to.equal(205);
+
+      const doc = JSON.parse((await vfs.getDoc(scene_id)).data);
+      expect(doc.nodes).to.have.length(sampleDoc.nodes.length);
+      expect(doc.models).to.have.length(sampleDoc.models.length);
+      expect(doc.models[0].annotations).to.have.length(1);
+    });
+
+    it("is a no-op to save it as it was served", async function(){
+      const res = await save(this, await load(this));
+      expect(res.status).to.equal(204);
+      expect(res.headers).to.have.property("etag", `"${legacyId}"`);
+    });
+  });
+
   it.skip("can't reference a foreign document to diff against", async function(){
     expect.fail("Unimplemented");
   });

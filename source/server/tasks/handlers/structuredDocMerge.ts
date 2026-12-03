@@ -1,6 +1,7 @@
 
 import { BadRequestError, InternalError } from "../../utils/errors.js";
 import * as merge from "../../utils/merge/index.js";
+import { fillNodeIds } from "../../utils/merge/nodeIds.js";
 import { IDocument } from "../../utils/schema/document.js";
 import { TaskHandlerParams } from "../types.js";
 
@@ -38,6 +39,9 @@ export async function structuredDocMerge({context: {vfs:_vfs, logger}, task: {sc
     // perform a diff of the document with the reference one
     const {data: currentDocString, id: currentDocId, generation: currentDocGeneration} = await tr.getDoc(scene_id, true);
     const currentDoc = JSON.parse(currentDocString);
+    //Nodes without ids get the ones they were served with (see GET scene.svx.json), so they match across documents
+    fillNodeIds(currentDoc, scene_id);
+    fillNodeIds(newDoc, scene_id);
     let refDocString :string;
     if(refId === currentDocId){
       refDocString = currentDocString;
@@ -49,6 +53,7 @@ export async function structuredDocMerge({context: {vfs:_vfs, logger}, task: {sc
 
     if(!refDocString) throw new BadRequestError(`Referenced document is not valid`);
     const refDoc = JSON.parse(refDocString);
+    fillNodeIds(refDoc, scene_id);
 
     const docDiff = merge.diffDoc(refDoc, newDoc);
     if(Object.keys(docDiff).length == 0){
