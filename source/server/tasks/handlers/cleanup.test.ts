@@ -14,6 +14,7 @@ import {
   cleanLooseObjects,
   checkForMissingObjects,
   cleanTaskArtifacts,
+  cleanExpiredCredentials,
   optimize,
   runCleanup,
 } from "./cleanup.js";
@@ -247,6 +248,61 @@ describe("cleanup handlers", function () {
     });
   });
 
+  describe("cleanExpiredCredentials", function () {
+    const days = 24 * 3600_000;
+    const ago = (ms: number) => new Date(Date.now() - ms);
+    let userManager: UserManager, uid: number, clientId: number;
+    this.beforeEach(async function () {
+      userManager = new UserManager(handle);
+      uid = (await userManager.addUser("credentials-" + Date.now(), "12345678")).uid;
+      clientId = (await userManager.createClient("client-" + Date.now(), ["https://example.com/cb"])).client.id;
+    });
+    this.afterEach(async function () {
+      await handle.run(`DELETE FROM users WHERE user_id = $1`, [uid]);
+      await handle.run(`DELETE FROM oauth_clients WHERE client_id = $1`, [clientId]);
+    });
+
+    async function session(expires: Date) {
+      return (await userManager.createSession(uid, { expires })).session.id;
+    }
+    async function token(expires: Date | null) {
+      return (await userManager.createToken(uid, { name: "t", expires })).meta.id;
+    }
+    async function code(expires: Date) {
+      const c = await userManager.createAuthorizationCode({ clientId, uid, scope: ["all"], redirectUri: "https://example.com/cb", codeChallenge: "x" });
+      await handle.run(`UPDATE oauth_codes SET expires_at = $1 WHERE fk_user_id = $2 AND expires_at > now()`, [expires, uid]);
+      return c;
+    }
+    const remaining = async (table: string, id: string) => (await handle.all<{ id: string }>(`SELECT ${id}::text AS id FROM ${table} WHERE fk_user_id = $1`, [uid])).map(r => parseInt(r.id));
+
+    it("removes sessions and tokens long expired, and expired authorization codes", async function () {
+      const sessions = { old: await session(ago(31 * days)), recent: await session(ago(1 * days)), live: await session(ago(-1 * days)) };
+      const tokens = { old: await token(ago(31 * days)), recent: await token(ago(1 * days)), forever: await token(null) };
+      await code(ago(60_000));
+      const live = await code(ago(-60_000));
+
+      const report = await scheduler.run({ handler: cleanExpiredCredentials, data: {} });
+      expect(report).to.equal("Removed expired credentials: 1 session, 1 API token, 1 authorization code");
+      expect((await remaining("user_sessions", "session_id")).sort()).to.deep.equal([sessions.recent, sessions.live].sort());
+      expect((await remaining("api_tokens", "token_id")).sort()).to.deep.equal([tokens.recent, tokens.forever].sort());
+      expect(await userManager.exchangeAuthorizationCode(live)).to.be.ok;
+    });
+
+    it("returns undefined when there's nothing to remove", async function () {
+      await session(ago(-1 * days));
+      expect(await scheduler.run({ handler: cleanExpiredCredentials, data: {} })).to.be.undefined;
+    });
+
+    it("expired ones aren't listed meanwhile", async function () {
+      const live = await session(ago(-1 * days));
+      await session(ago(1 * days));
+      const tokens = [await token(ago(-1 * days)), await token(null)];
+      await token(ago(1 * days));
+      expect((await userManager.getSessions(uid)).map(s => s.id)).to.deep.equal([live]);
+      expect((await userManager.getTokens(uid)).map(t => t.id).sort()).to.deep.equal(tokens.sort());
+    });
+  });
+
   describe("optimize", function () {
     it("returns a non-empty message", async function () {
       const out = await scheduler.run({ handler: optimize, data: {} });
@@ -255,7 +311,7 @@ describe("cleanup handlers", function () {
   });
 
   describe("runCleanup", function () {
-    const expectedPhases = ["cleanLooseObjects", "checkForMissingObjects", "cleanTaskArtifacts", "cleanOldTasks", "optimize"];
+    const expectedPhases = ["cleanLooseObjects", "checkForMissingObjects", "cleanTaskArtifacts", "cleanOldTasks", "cleanExpiredCredentials", "optimize"];
 
     async function expectAllPhasesSucceed() {
       const tree = await handle.all<{ type: string; status: string }>(`
@@ -318,6 +374,7 @@ describe("cleanup handlers", function () {
           checkForMissingObjects: "success",
           cleanTaskArtifacts: "success",
           cleanOldTasks: "success",
+          cleanExpiredCredentials: "success",
           optimize: "success",
         });
       });

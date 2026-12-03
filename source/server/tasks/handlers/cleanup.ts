@@ -156,6 +156,22 @@ export async function cleanTaskArtifacts({ context: { vfs, db, logger } }: TaskH
 
 
 /**
+ * Deletes the sessions, API tokens and authorization codes that expired: nothing else does
+ * when they're not presented again. Already hidden from their user's listings.
+ */
+export async function cleanExpiredCredentials({ context: { userManager, logger } }: TaskHandlerParams<{}>): Promise<string|undefined> {
+  const counts = await userManager.removeExpiredCredentials({ graceMs: 30 * 24 * 3600_000 });
+  const removed = ([["session", counts.sessions], ["API token", counts.tokens], ["authorization code", counts.codes]] as const)
+    .filter(([, n]) => 0 < n)
+    .map(([kind, n]) => `${n} ${kind}${n === 1 ? "" : "s"}`);
+  if (!removed.length) return;
+  const message = `Removed expired credentials: ${removed.join(", ")}`;
+  logger.log(message);
+  return message;
+}
+
+
+/**
  * Database optimization placeholder. Autovacuum is enabled at the cluster
  * level (see `postgresql.conf`) and the autovacuum daemon issues `ANALYZE`
  * automatically when table data has changed significantly, so there is no
@@ -186,7 +202,7 @@ export interface RunCleanupParams {
 
 export async function runCleanup({ task: { data: { trigger = "scheduled" } }, context: { tasks, logger } }: TaskHandlerParams<RunCleanupParams>): Promise<void> {
   logger.log(`Running cleanup (trigger=${trigger})`);
-  const phases: Array<TaskHandler<{}>> = [cleanLooseObjects, checkForMissingObjects, cleanTaskArtifacts, cleanOldTasks, optimize];
+  const phases: Array<TaskHandler<{}>> = [cleanLooseObjects, checkForMissingObjects, cleanTaskArtifacts, cleanOldTasks, cleanExpiredCredentials, optimize];
   const failures: Array<{ phase: string, error: Error }> = [];
   for (const handler of phases) {
     try {
