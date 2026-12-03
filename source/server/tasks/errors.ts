@@ -15,6 +15,19 @@ export class TaskTimeoutError extends Error {
 
 
 /**
+ * A task that was dropped before it started: what was to run it stopped first.
+ * Typically a child task still waiting for its turn when its parent settled.
+ */
+export class TaskCancelledError extends Error {
+  constructor(reason?: unknown){
+    const why = reason instanceof Error ? reason.message : typeof reason === "string" ? reason : "";
+    super(`Task was dropped before it started${why ? ` (${why})` : ""}`);
+    this.name = "TaskCancelledError";
+  }
+}
+
+
+/**
  * Constructs an appropriate error from a generic object
  * returned from the database
  */

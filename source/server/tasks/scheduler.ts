@@ -4,7 +4,7 @@ import { Queue } from "./queue.js";
 import { CreateRunTaskParams, CreateTaskParams, ITaskLogger, RunOptions, RunTaskParams, TaskDataPayload, TaskDefinition, TaskHandler, TaskHandlerContext, TaskPackage, TaskSchedulerContext, TaskSettledCallback, TaskStatus, } from "./types.js";
 import { createLogger } from "./logger.js";
 import { TaskManager } from "./manager.js";
-import { TaskTimeoutError } from "./errors.js";
+import { TaskCancelledError, TaskTimeoutError } from "./errors.js";
 import { BadRequestError, InternalError } from "../utils/errors.js";
 import { createLogger as createStructuredLogger } from "../utils/log/index.js";
 
@@ -144,9 +144,12 @@ export class TaskScheduler<TContext extends { db: DatabaseHandle } = TaskSchedul
     task: TaskDefinition<T>,
     { signal: taskSignal, immediate }: RunOptions = {}
   ) {
+    /** Whether the queue got to this task. Until then, nothing else will settle it */
+    let started = false;
     // Create a wrapper function around the handler to provide the task's execution context
     // and set its status
     const work: TaskPackage = async ({ signal: queueSignal }) => {
+      started = true;
       await using logger = createLogger(this.db, task.task_id, { scene_id: task.scene_id, user_id: task.user_id });
 
       // Watchdog: when a task overruns its budget we *request* cancellation through its abort
@@ -221,7 +224,17 @@ export class TaskScheduler<TContext extends { db: DatabaseHandle } = TaskSchedul
       async_ctx.parent.logger.debug(`Schedule child task ${task.type}#${task.task_id}`);
     }
     log.debug({ task_id: task.task_id, queue: async_ctx.queue.name }, `Schedule work for task #${task.task_id} on Queue(${async_ctx.queue.name})`);
-    return await (immediate ? async_ctx.queue.unshift(work) : async_ctx.queue.add(work));
+    try {
+      return await (immediate ? async_ctx.queue.unshift(work) : async_ctx.queue.add(work));
+    } catch (e: any) {
+      // Dropped before it started: its queue closed (eg. its parent settled first) or already was.
+      // It would otherwise stay "pending" until the next restart.
+      if (!started) {
+        await this.cancelTask(task.task_id, new TaskCancelledError(e))
+          .catch(err => log.warn({ task_id: task.task_id, err }, `Failed to cancel task #${task.task_id}`));
+      }
+      throw e;
+    }
   }
 
   /**

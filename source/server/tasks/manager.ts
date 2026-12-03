@@ -111,6 +111,20 @@ export class TaskManager{
     }
   }
 
+  /**
+   * Marks a task that hasn't started as failed.
+   * Does nothing to a task that is running or has settled: it's not for this to say how it ends.
+   * @returns whether the task was cancelled
+   */
+  async cancelTask(id: number, reason: HTTPError|Error|string): Promise<boolean>{
+    log_status.debug({ task_id: id, err: reason }, `Cancel task #${id}`);
+    const r = await this.db.run(`
+      UPDATE tasks SET status = 'error', output = $2
+      WHERE task_id = $1 AND status IN ('pending', 'initializing')
+    `, [id, serializeTaskError(reason)]);
+    return !!r.changes;
+  }
+
   static #taskColumns = `
     fk_scene_id AS scene_id,
     fk_user_id AS user_id,
