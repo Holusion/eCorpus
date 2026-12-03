@@ -15,6 +15,7 @@ import {
   checkForMissingObjects,
   cleanTaskArtifacts,
   cleanExpiredCredentials,
+  cleanOldNotifications,
   optimize,
   runCleanup,
 } from "./cleanup.js";
@@ -248,6 +249,47 @@ describe("cleanup handlers", function () {
     });
   });
 
+  describe("cleanOldNotifications", function () {
+    let uid: number;
+    this.beforeEach(async function () {
+      uid = (await new UserManager(handle).addUser("notified-" + Date.now(), "12345678")).uid;
+    });
+    this.afterEach(async function () {
+      await config.set("notifications_retention_days", 90);
+      await handle.run(`DELETE FROM users WHERE user_id = $1`, [uid]);
+    });
+
+    async function notify({ ageDays, read = false, task = false }: { ageDays: number, read?: boolean, task?: boolean }): Promise<number> {
+      let task_id: number | null = null;
+      if (task) [{ task_id }] = await handle.all<{ task_id: number }>(`INSERT INTO tasks(type, status) VALUES ('test', 'success') RETURNING task_id`);
+      const [{ notification_id }] = await handle.all<{ notification_id: string }>(`
+        INSERT INTO notifications(fk_user_id, fk_task_id, type, read, mtime)
+        VALUES ($1, $2, 'addedToGroup', $3, now() - ($4::int || ' days')::interval)
+        RETURNING notification_id
+      `, [uid, task_id, read, ageDays]);
+      return parseInt(notification_id);
+    }
+    const remaining = async () => (await handle.all<{ id: string }>(`SELECT notification_id::text AS id FROM notifications WHERE fk_user_id = $1`, [uid])).map(r => parseInt(r.id)).sort();
+
+    it("removes old notifications that aren't about a task, read or not", async function () {
+      await notify({ ageDays: 100 });
+      await notify({ ageDays: 100, read: true });
+      const recent = await notify({ ageDays: 10 });
+      //That one follows its task
+      const ofTask = await notify({ ageDays: 100, task: true });
+
+      expect(await scheduler.run({ handler: cleanOldNotifications, data: {} })).to.equal(2);
+      expect(await remaining()).to.deep.equal([recent, ofTask].sort());
+    });
+
+    it("can be disabled", async function () {
+      await config.set("notifications_retention_days", 0);
+      const old = await notify({ ageDays: 1000 });
+      expect(await scheduler.run({ handler: cleanOldNotifications, data: {} })).to.equal(0);
+      expect(await remaining()).to.deep.equal([old]);
+    });
+  });
+
   describe("cleanExpiredCredentials", function () {
     const days = 24 * 3600_000;
     const ago = (ms: number) => new Date(Date.now() - ms);
@@ -311,7 +353,7 @@ describe("cleanup handlers", function () {
   });
 
   describe("runCleanup", function () {
-    const expectedPhases = ["cleanLooseObjects", "checkForMissingObjects", "cleanTaskArtifacts", "cleanOldTasks", "cleanExpiredCredentials", "optimize"];
+    const expectedPhases = ["cleanLooseObjects", "checkForMissingObjects", "cleanTaskArtifacts", "cleanOldTasks", "cleanOldNotifications", "cleanExpiredCredentials", "optimize"];
 
     async function expectAllPhasesSucceed() {
       const tree = await handle.all<{ type: string; status: string }>(`
@@ -374,6 +416,7 @@ describe("cleanup handlers", function () {
           checkForMissingObjects: "success",
           cleanTaskArtifacts: "success",
           cleanOldTasks: "success",
+          cleanOldNotifications: "success",
           cleanExpiredCredentials: "success",
           optimize: "success",
         });

@@ -156,6 +156,27 @@ export async function cleanTaskArtifacts({ context: { vfs, db, logger } }: TaskH
 
 
 /**
+ * Deletes notifications that aren't about a task once they're older than `notifications_retention_days`,
+ * read or not. Those about a task are deleted with it, see {@link cleanOldTasks}.
+ */
+export async function cleanOldNotifications({ context: { db, config, logger } }: TaskHandlerParams<{}>): Promise<number> {
+  const retainDays = config.get("notifications_retention_days");
+  if (!(0 < retainDays)) {
+    logger.log(`notifications_retention_days is 0; skipping cleanup of notifications`);
+    return 0;
+  }
+  const r = await db.run(`
+    DELETE FROM notifications
+     WHERE fk_task_id IS NULL
+       AND mtime < (now() - ($1::int || ' days')::interval)
+  `, [retainDays]);
+  const removed = r.changes ?? 0;
+  logger.log(`Removed ${removed} notification${removed === 1 ? "" : "s"} older than ${retainDays} day${retainDays === 1 ? "" : "s"}`);
+  return removed;
+}
+
+
+/**
  * Deletes the sessions, API tokens and authorization codes that expired: nothing else does
  * when they're not presented again. Already hidden from their user's listings.
  */
@@ -202,7 +223,7 @@ export interface RunCleanupParams {
 
 export async function runCleanup({ task: { data: { trigger = "scheduled" } }, context: { tasks, logger } }: TaskHandlerParams<RunCleanupParams>): Promise<void> {
   logger.log(`Running cleanup (trigger=${trigger})`);
-  const phases: Array<TaskHandler<{}>> = [cleanLooseObjects, checkForMissingObjects, cleanTaskArtifacts, cleanOldTasks, cleanExpiredCredentials, optimize];
+  const phases: Array<TaskHandler<{}>> = [cleanLooseObjects, checkForMissingObjects, cleanTaskArtifacts, cleanOldTasks, cleanOldNotifications, cleanExpiredCredentials, optimize];
   const failures: Array<{ phase: string, error: Error }> = [];
   for (const handler of phases) {
     try {
