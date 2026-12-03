@@ -1,0 +1,383 @@
+:host{
+  --primary: #0089bf;
+  --warning: #ffcd00;
+  --error: #ff6b6b;
+  --missing: #f4a6a6;
+  /* Voyager's color for models' icons */
+  --model: #3dccab;
+  --background: #343434;
+  --background-dark: #262626;
+  --background-light: #444;
+  --background-lighter: #555;
+  --text: #eee;
+  --text-dim: #a0a0a0;
+  /* Spacing: 8px around and between parts; 4px in lists' rows and between small things on a line */
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  color: var(--text);
+  font-size: 14px;
+}
+.backdrop{
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+/* At a fixed distance from the top: its first lines stay where they are as lines are added */
+.menu{
+  position: relative;
+  box-sizing: border-box;
+  width: 440px;
+  max-width: calc(100vw - 32px);
+  margin-top: min(12vh, 96px);
+  max-height: calc(100vh - min(12vh, 96px) - 16px);
+  overflow-y: auto;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--background);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.35);
+  outline: none;
+}
+/* Focused when it opens, for the keyboard: it's not a control to outline */
+.menu:focus-visible{
+  outline: none;
+}
+.menu.dragging{
+  outline: 2px dashed var(--primary);
+  outline-offset: -4px;
+}
+button{
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: var(--background-light);
+  border-radius: 3px;
+  padding: 4px 8px;
+}
+/* Not ready, but it can be pressed: it tells what's needed */
+button:hover:not(:disabled, [aria-disabled="true"]){
+  background: var(--background-lighter);
+}
+button:disabled, button[aria-disabled="true"]{
+  cursor: default;
+  opacity: 0.5;
+}
+button:focus-visible, [tabindex]:focus-visible, input:focus-visible{
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}
+.top{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  /* Above the busy overlay: the menu can be closed, the import goes on */
+  z-index: 2;
+}
+h2{
+  flex: 1 1 auto;
+  margin: 0;
+  /* Lined up with the boxes' text */
+  padding: 0 8px;
+  font-size: 1.15em;
+  font-weight: normal;
+}
+.options{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.option-button{
+  flex: 1 1 40%;
+  padding: 8px;
+}
+.option-button[aria-pressed="true"], .option-button[aria-pressed="true"]:hover:not(:disabled){
+  background: var(--primary);
+}
+.empty{
+  padding: 16px 8px;
+  color: var(--text-dim);
+  text-align: center;
+  text-wrap: balance;
+}
+.close, .remove{
+  background: none;
+}
+/* Within its row's height */
+.remove{
+  padding: 0 4px;
+}
+/* A section: its header, then what it's about, in one box */
+.box{
+  display: flex;
+  flex-direction: column;
+  background: var(--background-dark);
+  border-radius: 3px;
+  overflow: hidden;
+}
+/* Separators start and end with the text */
+.box > .header{
+  display: block;
+  margin: 0 8px;
+  padding: 8px 0;
+  font-weight: bold;
+  border-bottom: 1px solid var(--background-lighter);
+}
+.box > .body{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+}
+.box > .notes{
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--background-light);
+}
+.box > .footer{
+  margin: 0 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--background-lighter);
+}
+.hint{
+  color: var(--text-dim);
+  font-size: 0.9em;
+  font-style: italic;
+  text-align: center;
+  text-wrap: balance;
+}
+.hint.warning{ color: var(--warning); }
+.hint.error{ color: var(--error); }
+.tabs{
+  display: flex;
+}
+.tab, .tab:hover:not(:disabled){
+  flex: 1 1 0;
+  padding: 8px;
+  border-radius: 0;
+  background: var(--background-light);
+}
+.tab:hover:not(:disabled){
+  background: var(--background-lighter);
+}
+.tab[aria-selected="true"], .tab[aria-selected="true"]:hover{
+  background: none;
+  color: var(--text);
+  cursor: default;
+}
+/* Under its tab, like a box's body under its header: the separator starts and ends with the text */
+.panel{
+  position: relative;
+  padding: 8px;
+}
+/* Its rows have their own padding */
+.panel.picker{
+  padding: 0;
+}
+.field{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.field input{
+  flex: 1 1 auto;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  font: inherit;
+  color: inherit;
+  background: var(--background);
+  border: 1px solid var(--background-lighter);
+  border-radius: 3px;
+}
+.field input[aria-invalid="true"]{
+  border-color: var(--error);
+}
+/* What the import waits for: the message under its button tells what's needed */
+.invalid{
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+.models{
+  max-height: 9em;
+  overflow-y: auto;
+}
+.option{
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.option:hover{ background: var(--background-light); }
+.option[aria-selected="true"]{ background: var(--primary); }
+ul{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 35vh;
+  overflow-y: auto;
+}
+li{
+  padding: 4px 8px;
+}
+li:nth-child(even){ background: rgba(255, 255, 255, 0.04); }
+/* On one line: the name gives way */
+.row{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 1.6em;
+}
+.row > *{
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+.row > .file-name{
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+}
+.stem{
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ext{
+  flex: 0 0 auto;
+}
+li.model .file-name, li.outside .file-name{
+  color: var(--text-dim);
+}
+/* Not to be mistaken for a file that's there */
+li.missing .file-name{
+  color: var(--missing);
+  font-style: italic;
+}
+.tag{
+  font-size: 0.85em;
+  font-style: italic;
+  color: var(--text-dim);
+}
+.tag.warning{ color: var(--warning); }
+/* Voyager's styles for its icons don't reach in here */
+.model-icon ff-icon{
+  display: block;
+  height: 1em;
+  fill: var(--model);
+}
+.model-icon ff-icon svg{
+  display: block;
+  height: 100%;
+  width: auto;
+}
+.sr-only{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.tag.error{ color: var(--error); font-style: normal; font-weight: bold; }
+.indicator, .indicator:hover:not(:disabled){
+  padding: 0;
+  background: none;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-underline-offset: 2px;
+}
+/* Under its indicator, ending where it ends: it's above anything that would cut it */
+.note{
+  position: fixed;
+  z-index: 3;
+  transform: translateX(-100%);
+  box-sizing: border-box;
+  max-width: 280px;
+  padding: 8px;
+  font-size: 0.9em;
+  background: var(--background-lighter);
+  border-radius: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+.status{
+  font-size: 0.85em;
+  color: var(--text-dim);
+}
+.file-error{
+  color: var(--error);
+  font-size: 0.9em;
+}
+.add-files{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.chips{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.chip{
+  position: relative;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 3px;
+  background: var(--background-light);
+}
+.chip:hover{ background: var(--background-lighter); }
+.chip[aria-checked="true"]{ background: var(--primary); }
+/* Already in the target model: replaced if it's selected, as the legend says then */
+.chip.present{ box-shadow: inset 0 0 0 1px var(--model); }
+.chip.present::after, .legend::before{
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--model);
+}
+.chip.present::after{
+  position: absolute;
+  top: 2px;
+  right: 2px;
+}
+.legend::before{
+  display: inline-block;
+  margin: 0 4px 1px 0;
+}
+.optimize{
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.actions{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.button.primary{
+  padding: 8px 16px;
+}
+.error-msg{
+  text-align: center;
+  color: var(--error);
+}
+.error-msg:empty{ display: none; }
+.busy{
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: rgba(38, 38, 38, 0.9);
+}
