@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import { constants } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import timers from "node:timers/promises";
 
 import openDatabase, { Database } from "../../vfs/helpers/db.js";
 import Vfs from "../../vfs/index.js";
@@ -147,16 +148,50 @@ describe("cleanup handlers", function () {
       scene_id = await vfs.createScene("loose-" + Date.now());
     });
 
-    it("removes old dangling blobs", async function () {
-      const file = await vfs.writeFile(dataStream(["Hello World\n"]), { scene: scene_id, name: "foo.txt", mime: "text/plain", user_id: null });
-      // Backdate mtime so the safety window passes
-      await fs.utimes(vfs.filepath(file), new Date(Date.now() - 3600 * 1000 * 2), new Date(Date.now() - 3600 * 1000 * 3));
+    const write = (scene: number, content = "Hello World\n") => vfs.writeFile(dataStream([content]), { scene, name: "foo.txt", mime: "text/plain", user_id: null });
+    const present = (file: { hash: string|null }) => fs.access(vfs.filepath(file as any), constants.R_OK).then(() => true, () => false);
+
+    it("removes dangling blobs once they're old enough", async function () {
+      const file = await write(scene_id);
       await vfs.removeScene(scene_id);
-      await expect(fs.access(vfs.filepath(file as any), constants.R_OK)).to.be.fulfilled;
+      expect(await present(file)).to.be.true;
+
+      const report = await scheduler.run({ handler: cleanLooseObjects, data: { graceMs: 0 } });
+      expect(report).to.equal("Cleaned 1 loose object");
+      expect(await present(file)).to.be.false;
+    });
+
+    it("keeps referenced blobs", async function () {
+      const file = await write(scene_id);
+      const report = await scheduler.run({ handler: cleanLooseObjects, data: { graceMs: 0 } });
+      expect(report).to.be.undefined;
+      expect(await present(file)).to.be.true;
+    });
+
+    it("keeps recent dangling blobs, whatever their modification time", async function () {
+      //They might belong to a transaction that hasn't committed yet
+      const file = await write(scene_id);
+      await vfs.removeScene(scene_id);
+      const old = new Date(Date.now() - 3 * 3600_000);
+      await fs.utimes(vfs.filepath(file as any), old, old);
 
       const report = await scheduler.run({ handler: cleanLooseObjects, data: {} });
-      expect(report).to.equal("Cleaned 1 loose object");
-      await expect(fs.access(vfs.filepath(file as any), constants.R_OK)).to.be.rejectedWith("ENOENT");
+      expect(report).to.be.undefined;
+      expect(await present(file)).to.be.true;
+    });
+
+    it("counts from when a blob was last written", async function () {
+      const file = await write(scene_id);
+      await vfs.removeScene(scene_id);
+      await timers.setTimeout(500);
+      //The same content, written again: it's linked from a new transaction
+      const other = await vfs.createScene("loose-again-" + Date.now());
+      expect((await write(other)).hash).to.equal(file.hash);
+      await vfs.removeScene(other);
+
+      const report = await scheduler.run({ handler: cleanLooseObjects, data: { graceMs: 250 } });
+      expect(report).to.be.undefined;
+      expect(await present(file)).to.be.true;
     });
   });
 

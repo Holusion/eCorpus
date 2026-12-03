@@ -51,15 +51,21 @@ export async function cleanOldTasks({ context: { db, config, logger } }: TaskHan
 }
 
 
+export interface CleanLooseObjectsParams {
+  /** How long an unreferenced object is kept (ms), counted from when it was last linked. Defaults to an hour */
+  graceMs?: number;
+}
+
 /**
  * Removes blob files in `objectsDir` that are no longer referenced by any row
- * in `files`. A small randomised delay between iterations spreads the I/O.
+ * in `files`. A small delay between iterations spreads the I/O.
  *
- * @warning race condition: an object can become unreferenced during the scan
- * and re-referenced before the delete. This is unlikely in practice because
- * unref only happens via scene deletion (not archival).
+ * An object is linked from within the transaction that references it: until that commits,
+ * it looks unreferenced. Its `ctime` tells when it was linked (see `FilesVfs.linkObject`),
+ * so objects younger than `graceMs` are kept. Objects referenced while the scan ran are
+ * looked up again before removing anything.
  */
-export async function cleanLooseObjects({ context: { vfs, db, logger } }: TaskHandlerParams<{}>): Promise<string|undefined> {
+export async function cleanLooseObjects({ task: { data: { graceMs = 3600_000 } }, context: { vfs, db, logger } }: TaskHandlerParams<CleanLooseObjectsParams>): Promise<string|undefined> {
   // Pre-load every referenced hash once so we don't issue a query per disk object
   const referenced = new Set<string>();
   for await (const row of db.each<{hash: string}>(`SELECT DISTINCT hash FROM files WHERE hash IS NOT NULL`)) {
@@ -67,20 +73,27 @@ export async function cleanLooseObjects({ context: { vfs, db, logger } }: TaskHa
   }
 
   const it = await fs.opendir(vfs.objectsDir);
-  const loose: string[] = [];
+  const candidates: string[] = [];
   for await (const object of it) {
     await timers.setTimeout(randomInt(1));
-
-    if (!referenced.has(object.name)) {
-      // ensure file is old enough to avoid racing in-flight writes
-      const stat = await fs.stat(vfs.filepath({ hash: object.name }));
-      if (stat.mtime.valueOf() < Date.now() - 3600) {
-        loose.push(object.name);
-      }
+    if (referenced.has(object.name)) continue;
+    try {
+      const { ctimeMs } = await fs.stat(vfs.filepath({ hash: object.name }));
+      if (Date.now() - graceMs <= ctimeMs) continue;
+    } catch (e: any) {
+      if (e.code === "ENOENT") continue;
+      throw e;
     }
+    candidates.push(object.name);
   }
+  if (!candidates.length) return;
+
+  const since = new Set((await db.all<{hash: string}>(`
+    SELECT DISTINCT hash FROM files WHERE hash = ANY($1::text[])
+  `, [candidates])).map(r => r.hash));
+  const loose = candidates.filter(hash => !since.has(hash));
   for (const object of loose) {
-    fs.unlink(vfs.filepath(object));
+    await fs.unlink(vfs.filepath(object)).catch((e: any) => { if (e.code !== "ENOENT") throw e; });
   }
   if (!loose.length) return;
   const message = `Cleaned ${loose.length} loose object${1 < loose.length ? "s" : ""}`;

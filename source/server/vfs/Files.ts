@@ -39,6 +39,33 @@ interface ListFilesOptions{
 export default abstract class FilesVfs extends BaseVfs{
 
   /**
+   * Hard-links `src` as the object `hash`, from within the transaction that references it.
+   *
+   * It's always possible for the transaction to fail afterwards, leaving a loose object
+   * that the cleanup removes once it's old enough. Its age is its `ctime`, that linking it resets:
+   * the cleanup can't see this transaction's rows before it commits, so it relies on that.
+   */
+  protected async linkObject(src :string, hash :string) :Promise<void>{
+    const destfile = path.join(this.objectsDir, hash);
+    for(let attempt = 0; ; attempt++){
+      try{
+        return await fs.link(src, destfile);
+      }catch(e){
+        if((e as any).code != "EEXIST") throw e;
+      }
+      //If a file with the same hash exists, we presume it's the same file and don't overwrite it.
+      //It might be loose and about to be cleaned up, though: this makes it recent again.
+      const now = new Date();
+      try{
+        return await fs.utimes(destfile, now, now);
+      }catch(e){
+        //Cleaned up in between: link it again
+        if((e as any).code != "ENOENT" || 0 < attempt) throw e;
+      }
+    }
+  }
+
+  /**
    * Write a stream to a temporary file then atomically rename it to the destination.
    * Prevents data corruption due to I/O caching at the system level
    * Wraps createFile to provide safe file creation with on-failure cleanup and atomic rename
@@ -65,17 +92,9 @@ export default abstract class FilesVfs extends BaseVfs{
       if(params.signal) await pipeline(dataStream, hasher, ws, { signal: params.signal });
       else await pipeline(dataStream, hasher, ws);
       let hash = hashsum.digest("base64url");
-      let destfile = path.join(this.objectsDir, hash);
 
-      return await this.createFile(params, async ({id})=>{
-        try{
-          // It's always possible for the transaction to fail afterwards, creating a loose object
-          // However it's not possible to safely clean it up without race conditions over any other row that may be referencing it
-          await fs.link(tmpfile, destfile);
-        }catch(e){
-          if((e as any).code != "EEXIST") throw e;
-          //If a file with the same hash exists, we presume it's the same file and don't overwrite it.
-        }
+      return await this.createFile(params, async ()=>{
+        await this.linkObject(tmpfile, hash);
         return {hash, size};
       });
     }finally{
@@ -109,17 +128,9 @@ export default abstract class FilesVfs extends BaseVfs{
         }),
       );
       let hash = hashsum.digest("base64url");
-      let destfile = path.join(this.objectsDir, hash);
 
-      return await this.createFile(params, async ({id})=>{
-        try{
-          // It's always possible for the transaction to fail afterwards, creating a loose object
-          // However it's not possible to safely clean it up without race conditions over any other row that may be referencing it
-          await fs.link(filepath, destfile);
-        }catch(e){
-          if((e as any).code != "EEXIST") throw e;
-          //If a file with the same hash exists, we presume it's the same file and don't overwrite it.
-        }
+      return await this.createFile(params, async ()=>{
+        await this.linkObject(filepath, hash);
         return {hash, size};
       });
     }finally{
