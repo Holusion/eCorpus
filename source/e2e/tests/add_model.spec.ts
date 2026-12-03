@@ -16,14 +16,14 @@ test("uses expected units", async ({userPage, createScene})=>{
   // https://github.com/Smithsonian/dpo-voyager/discussions/463
   let name = await createScene();
   await userPage.goto(`/ui/scenes/${encodeURIComponent(name)}/edit`);
-  await userPage.getByRole("button", {name: "Pose"}).click();
 
   let nodeTree = userPage.locator('sv-node-tree');
   let globalUnit = userPage.locator('sv-pose-task-view sv-property-options').filter({ hasText: 'Global Units' }).getByRole('combobox');
   let itemUnit = userPage.locator('sv-pose-task-view sv-property-options').filter({ hasText: 'Item Units' }).getByRole('combobox');
 
-  //Select the cube
+  //Select the cube, then pose it: Pose starts from the Settings header of a model
   await nodeTree.getByText('Cube', { exact: true }).click();
+  await userPage.locator("sv-settings-panel").getByRole("button", {name: "Pose"}).click();
   await expect(globalUnit).toHaveValue(meters_index);
   await expect(itemUnit).toHaveValue(meters_index);
 
@@ -40,6 +40,8 @@ test("uses expected units", async ({userPage, createScene})=>{
   await importMenu.getByRole('button', { name: 'Import Model' }).click();
 
   await expect(importMenu).not.toBeVisible();
+  //Voyager selects the new model once it's loaded: wait for it, or it could take the selection back
+  await expect(userPage.locator("sv-settings-panel .sv-settings-title")).toContainText("Cube2");
 
   //Ensure we clear the selection
   await nodeTree.getByText('Environment').click();

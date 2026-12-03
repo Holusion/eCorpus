@@ -54,7 +54,7 @@ test.describe("model upload in Story", function(){
     await expect(importMenu).toBeVisible();
     //The other files go with the model: they're not imported on their own
     await expect(fileList(importMenu)).toHaveText([/^\s*cube\.obj\s*Model/, /^\s*Diffuse\.jpg/, /^\s*cube\.mtl/]);
-    await expect(userPage.locator("sv-img-import-menu")).toHaveCount(0);
+    await expect(userPage.locator(".sv-import-menu")).toHaveCount(0);
     //Sent while the menu is open
     await expect(fileList(importMenu)).toHaveText([/Sent/, /Sent/, /Sent/]);
     //Each one is referenced: by the model, or by its .mtl
@@ -74,7 +74,8 @@ test.describe("model upload in Story", function(){
     await expect(importMenu).not.toBeVisible({timeout: 30000});
 
     await userPage.locator("sv-node-tree").getByText("Cube2", {exact: true}).click();
-    await userPage.getByRole("button", {name: "Derivatives"}).click();
+    //Derivatives are in the Assets tab, beside Settings
+    await userPage.locator("ff-dock-panel-header").filter({hasText: "Assets"}).click();
     const derivatives = userPage.locator("sv-derivatives-task-view");
     await expect(derivatives).toContainText("Web3D - Thumb");
     await expect(derivatives).toContainText("Web3D - High");
@@ -186,7 +187,8 @@ test.describe("model upload in Story", function(){
     //No new model
     await expect(userPage.locator("sv-node-tree").getByText("Model1", {exact: true})).toHaveCount(0);
     await userPage.locator("sv-node-tree").getByText("Cube", {exact: true}).click();
-    await userPage.getByRole("button", {name: "Derivatives"}).click();
+    //Derivatives are in the Assets tab, beside Settings
+    await userPage.locator("ff-dock-panel-header").filter({hasText: "Assets"}).click();
     const derivatives = userPage.locator("sv-derivatives-task-view");
     await expect(derivatives).toContainText("Web3D - Thumb");
     await expect(derivatives).toContainText("Web3D - High");
@@ -356,7 +358,7 @@ test.describe("model upload in Story", function(){
     await userPage.locator("sv-explorer-panel #fileInput").setInputFiles(path.join(fixtures, "Diffuse.jpg"));
     const importMenu = importMenuOf(userPage);
     //Not Voyager's own menu
-    await expect(userPage.locator("sv-img-import-menu")).toHaveCount(0);
+    await expect(userPage.locator(".sv-import-menu")).toHaveCount(0);
     await expect(fileList(importMenu)).toHaveText([/^\s*Diffuse\.jpg\s*Image/]);
     for(const name of ["Environment map", "Overlay map", "Image plane", "Scene file"]){
       await expect(choice(importMenu, name)).toHaveAttribute("aria-pressed", "false");

@@ -11,7 +11,7 @@ test.use({ storageState: 'playwright/.auth/user.json' });
 
 async function createAnnotation(page :Page){
   await page.getByRole("button", {name: "Annotations", exact: true}).click();
-  await page.getByText('Cube', { exact: true }).click();
+  await page.locator('sv-node-tree').getByText('Cube', { exact: true }).click();
   await page.getByRole('button', { name: 'Create', exact: true }).click();
   const vp = page.viewportSize();
   await page.mouse.click(vp!.width/1.75, vp!.height/1.75);
@@ -48,12 +48,12 @@ test("a save over somebody else's lets the user choose what happens", async ({br
   const [first, second] = [await context.newPage(), await context.newPage()];
   for(const page of [first, second]){
     await page.goto(`/ui/scenes/${name}/edit`);
-    await expect(page.getByText('Cube', { exact: true })).toBeVisible();
+    await expect(page.locator('sv-node-tree').getByText('Cube', { exact: true })).toBeVisible();
   }
 
   await createAnnotation(first);
   expect((await save(first, name)).status()).toBe(204);
-  await expect(first.getByText(/Successfully uploaded/)).toBeVisible();
+  await expect(first.getByText(/Scene saved to/)).toBeVisible();
 
   await createAnnotation(second);
   const put = await save(second, name);
@@ -84,7 +84,7 @@ test("a save over somebody else's lets the user choose what happens", async ({br
     const forced = await overwrite;
     expect(forced.request().headers()).not.toHaveProperty("if-match");
     expect(forced.status()).toBe(204);
-    await expect(second.getByText(/Successfully uploaded/)).toBeVisible();
+    await expect(second.getByText(/Scene saved to/)).toBeVisible();
 
     const doc = await (await request.get(`/scenes/${encodeURIComponent(name)}/scene.svx.json`)).json();
     expect(doc.models[0].annotations, "only the overwriting save's annotation").toHaveLength(1);

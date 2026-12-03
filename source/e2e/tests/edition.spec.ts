@@ -43,12 +43,12 @@ test("shows voyager-story in french", async ()=>{
 });
 
 test("can select the model", async()=>{
-  await scenePage.getByText('Cube', { exact: true }).click();
+  await scenePage.locator('sv-node-tree').getByText('Cube', { exact: true }).click();
 });
 
 test("can create an annotation", async ()=>{
-  await scenePage.getByRole("button", {name: "Annotations"}).click();
-  await scenePage.getByText('Cube', { exact: true }).click();
+  await scenePage.locator("sv-task-bar").getByRole("button", {name: "Annotations", exact: true}).click();
+  await scenePage.locator('sv-node-tree').getByText('Cube', { exact: true }).click();
 
   await scenePage.getByRole('button', { name: 'Create', exact: true }).click();
   const vp = scenePage.viewportSize();
@@ -61,7 +61,8 @@ test("can create an annotation", async ()=>{
 });
 
 test("can create an annotation in a secondary language", async ()=>{
-  await scenePage.getByRole("button", {name: "Annotations"}).click();
+  //Still annotating, from the previous test: clicking the task's button again would end it
+  await expect(scenePage.locator("sv-task-bar").getByRole("button", {name: "Annotations", exact: true})).toHaveAttribute("selected");
   await scenePage.locator(".sv-task-view sv-property-options").filter({hasText: 'Language'}).getByRole("combobox").selectOption(Lang.ES);
   await expect(scenePage.getByRole("button", {name: "ES", exact: true})).toBeVisible();
   const vp = scenePage.viewportSize();
@@ -87,7 +88,7 @@ test("can create an annotation in a secondary language", async ()=>{
 });
 
 test("can create an article", async ()=>{
-  await scenePage.getByRole("button", {name: "Articles"}).click();
+  await scenePage.locator("sv-task-bar").getByRole("button", {name: "Articles", exact: true}).click();
   await scenePage.locator('sv-node-tree').getByText('Cube', { exact: true }).click();
 
   await scenePage.getByRole('button', { name: 'Create', exact: true }).click();
