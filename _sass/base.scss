@@ -57,11 +57,11 @@ main {
   &, section, .section{
 
     >img:not(.fluid), >.media:not(.fluid), >figure.ecorpus-embed:not(.fluid), .flush {
-      margin: 0 -3rem;
+      margin: 1.5rem -3rem;
       width: calc(100% + 6rem);
       overflow-clip-margin:inherit;
       @media screen and (max-width: #{$main_width} ){
-        margin: 0 -1rem;
+        margin: 1.5rem -1rem;
         width: calc(100% + 2rem);
       }
     }
@@ -76,6 +76,43 @@ img.fluid{
   display: block;
   max-width: 100%;
   height: auto;
+}
+
+//////////////////////////////
+/// DOC IMAGES
+/// Three layouts, one markup: <img class="shot|shot-small" src alt width height>
+///  - .shot: text width (most screenshots). width/height give the aspect ratio.
+///  - .shot-small: crops of a panel, a button or a dialog, at their natural CSS size
+///    (width/height = pixels ÷ 1.5), capped at the text width, centered.
+///    Side by side: wrap them in <p class="shot-pair">.
+///  - .flush: full bleed (videos: .media blocks). See the rule above.
+//////////////////////////////
+
+main{
+  img.shot, img.shot-small{
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5rem auto;
+  }
+  img.shot{
+    width: 100%;
+  }
+  p:has(> img.shot:only-child), p:has(> img.shot-small:only-child){
+    margin: 0;
+  }
+  .shot-pair{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 1rem;
+    margin: 1.5rem 0;
+    img.shot-small{
+      margin: 0;
+      min-width: 0;
+    }
+  }
 }
 
 
