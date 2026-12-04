@@ -707,7 +707,7 @@ Here, we will see how to use annotation Tags to annotate the scene according to 
 
 For the purposes of this exercise, we want to place the annotations at steps B and D. We start by selecting step B.
 
-<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_22.jpg" alt="illustration Media Voyager" width="989" height="96" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_22_en.webp" alt="Voyager Story's task bar, with the Annotations task active" width="1440" height="47" loading="lazy" />
 
 Go to the **Annotation** tab, at the top of the Explorer. We will start by creating annotations for the external mechanism.
 

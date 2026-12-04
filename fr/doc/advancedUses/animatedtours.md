@@ -722,7 +722,7 @@ Ici, nous verrons comment utiliser les Tags d'annotation pour annoter la scène 
 
 Pour les besoin de cet exercice, nous voulons placer les annotations à l'étape B et D. Nous commençons tout d'abord par sélectionner l'étape B.
 
-<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_22.jpg" alt="illustration Media Voyager" width="989" height="96" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_22.webp" alt="Barre des tâches de Voyager Story, tâche Annotations active" width="1440" height="47" loading="lazy" />
 
 Rendez-vous dans l'onglet **Annotation**, en haut de l'Explorer. Nous commencerons par créer les annotations pour le mécanisme externe.
 

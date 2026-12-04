@@ -947,4 +947,14 @@ export default [
       return rect(320, top, 1120, 900 - top);
     },
   })),
+  {
+    name: "AnimatedTour_Exo_22",
+    async run(page, { lang }) {
+      await voyager(page, LOCK, lang);
+      await task(page, "Annotations");
+      return around(page, "sv-task-bar", 0);
+    },
+  },
+  // AnimatedTour_Exo_08/14/15/16/18/19/20/23/24/25 show the exercise half-way (materials, slices, transforms):
+  // not recaptured, they keep their images.
 ];

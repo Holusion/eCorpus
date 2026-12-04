@@ -395,6 +395,24 @@
   "encoding": "palette 128",
   "bytes": 1824
  },
+ "AnimatedTour_Exo_22": {
+  "css": [
+   1440,
+   47
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 9298
+ },
+ "AnimatedTour_Exo_22_en": {
+  "css": [
+   1440,
+   47
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 8570
+ },
  "Annotation_01": {
   "css": [
    1440,

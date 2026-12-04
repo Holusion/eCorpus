@@ -104,7 +104,8 @@
   "AnimatedTour_Exo_12": "Paramètres animés par la visite : Interface, Reader, Viewer, Navigation… Slicer, Models",
   "AnimatedTour_Exo_13": "Éditeur de visite d'une visite encore sans étape",
   "AnimatedTour_Exo_17": "Barre d'outils de l'éditeur de visite, bouton Créer",
-  "AnimatedTour_Exo_21": "Barre d'outils de l'éditeur de visite, bouton « Metre à jour »"
+  "AnimatedTour_Exo_21": "Barre d'outils de l'éditeur de visite, bouton « Metre à jour »",
+  "AnimatedTour_Exo_22": "Barre des tâches de Voyager Story, tâche Annotations active"
  },
  "en": {
   "Account_Connect_01": "eCorpus login page, with the username and password filled in",
@@ -211,6 +212,7 @@
   "AnimatedTour_Exo_12": "Settings the tour animates: Interface, Reader, Viewer, Navigation… Slicer, Models",
   "AnimatedTour_Exo_13": "Tour editor of a tour with no step yet",
   "AnimatedTour_Exo_17": "Tour editor toolbar, Create button",
-  "AnimatedTour_Exo_21": "Tour editor toolbar, Update button"
+  "AnimatedTour_Exo_21": "Tour editor toolbar, Update button",
+  "AnimatedTour_Exo_22": "Voyager Story's task bar, with the Annotations task active"
  }
 }
