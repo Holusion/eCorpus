@@ -245,7 +245,7 @@ Il se peut que le recentrage automatique ne suffise pas à régler les problème
 
 Le bouton "**Import**", en haut du "**Navigator**", ouvre la fenêtre "**Importer un fichier**". Ajoutez-y vos fichiers avec "**Ajouter des fichiers**", ou déposez-les n'importe où dans la page.
 
-<img src="/assets/img/doc/SceneEdition_09.jpg" width="400" alt="fenêtre d'import de fichiers de Voyager Story" />
+<img src="/assets/img/doc/SceneEdition_09.webp" width="400" alt="fenêtre d'import de fichiers de Voyager Story" />
 
 Pour un modèle 3D (.glb, .gltf, ou .obj avec ses matériaux) :
 

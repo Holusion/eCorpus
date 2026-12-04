@@ -240,7 +240,7 @@ Auto-recentering may not be enough to resolve placement issues. To reposition yo
 
 The "**Import**" button, at the top of the "**Navigator**", opens the "**Import File**" window. Add your files with "**Add files**", or drop them anywhere in the page.
 
-<img src="/assets/img/doc/SceneEdition_09.jpg" width="400" alt="Voyager Story's file import window" />
+<img src="/assets/img/doc/SceneEdition_09_en.webp" width="400" alt="Voyager Story's file import window" />
 
 For a 3D model (.glb, .gltf, or .obj with its materials):
 

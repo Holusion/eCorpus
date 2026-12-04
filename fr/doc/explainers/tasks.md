@@ -39,7 +39,23 @@ Lorsqu'une tâche doit se résoudre en un groupe d'enfants, utilisez le modèle 
 
 ### Flux de contrôle
 
-#### Débogage des tâches
+#### Démarrage d'une tâche
+
+Une tâche démarrera lorsque **TOUTES** ces conditions seront réunies simultanément :
+- La tâche a le statut `pending`
+- Toutes les tâches de sa propriété `after` ont le statut `success`
+- Une file de traitement est disponible (le nombre de tâches concurrentes est strictement limité)
+
+#### map-reduce
+
+Un modèle `map/reduce` peut être réalisé à l'aide de `groupOutputsTask` et d'un langage de substitution de chaînes simplifié.
+
+Les valeurs des `inputs` de la tâche sont mappées vers sa sortie en utilisant sa valeur de données et en substituant `$[<task_id>]` par la sortie de la tâche correspondante.
+
+
+
+
+### Débogage des tâches
 
 Les journaux des tâches passent par le journal de l'instance (voir [LOG_LEVEL](../hosting/configuration#log_level)), sous les modules suivants. Le niveau `debug`, par défaut hors production, les affiche en détail :
 
