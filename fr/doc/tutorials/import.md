@@ -14,7 +14,7 @@ eCorpus est un **logiciel libre** permettant de conserver, annoter et diffuser d
 
 ## Découverte d'une scène eCorpus
 
-<iframe src="https://pod.univ-lille.fr/video/40131-creer_scenemp4/?is_iframe=true" width="800" height="450" style="padding: 0; margin: 0; border:0" allowfullscreen title="creer_scene.mp4" ></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://pod.univ-lille.fr/video/40131-creer_scenemp4/?is_iframe=true" title="creer_scene.mp4" allowfullscreen loading="lazy"></iframe></div>
 
 
 ### Sommaire
@@ -43,11 +43,11 @@ eCorpus est un **logiciel libre** permettant de conserver, annoter et diffuser d
 
 Pour **charger un modèle 3D** sur votre compte eCorpus, rendez-vous sur la page d'accueil de votre base de données. Le logo affiché en haut à gauche de la page y ramène à tout moment.
 
-<img src="/assets/img/doc/SceneCreation_01.jpg" width="800" alt="page d'accueil d'une base eCorpus" />
+<img class="shot" src="/assets/img/doc/SceneCreation_01.webp" alt="Page d'accueil d'eCorpus, avec le lien « créer » de la barre de navigation" width="1440" height="900" loading="lazy" />
 
 Dans la barre de navigation, cliquez sur "**créer**". La page de téléversement s'ouvre : elle sert à créer une nouvelle scène comme à mettre à jour une scène existante.
 
-<img src="/assets/img/doc/SceneCreation_06.jpg" width="100%" alt="page de téléversement d'une scène" />
+<img class="shot" src="/assets/img/doc/SceneCreation_06.webp" alt="Page de téléversement avec un modèle sélectionné : nom de la scène, langue et optimisation" width="1440" height="900" loading="lazy" />
 
 Déposez vos fichiers dans la zone prévue, ou cliquez dans cette zone pour parcourir vos documents. Il reste ensuite à renseigner trois éléments :
 
@@ -70,24 +70,24 @@ Chaque carte de scène propose deux actions.
 
 #### Le bouton "Voir"
 
-<img src="/assets/img/doc/SceneCreation_03.jpg" width="138" alt="bouton Voir sur une carte de scène" />
+<img class="shot-small" src="/assets/img/doc/SceneCreation_03.webp" alt="Bouton « Voir » d'une carte de scène" width="168" height="47" loading="lazy" />
 
 Il sert uniquement à **visualiser** votre scène 3D dans le visualisateur DPO-Voyager.
 
 #### Le bouton "Editer"
 
-<img src="/assets/img/doc/SceneCreation_04.jpg" width="138" alt="bouton Editer sur une carte de scène" />
+<img class="shot-small" src="/assets/img/doc/SceneCreation_04.webp" alt="Bouton « Editer » d'une carte de scène" width="168" height="47" loading="lazy" />
 
 Il sert à **éditer** votre scène 3D pour y changer et ajouter du contenu. Dans l'éditeur, la fenêtre du milieu, dite "Explorer", affiche le modèle importé : avec votre souris, vous pouvez changer votre vue sur l'objet. Pour en savoir plus sur les options d'édition, reportez-vous à [ce point](#les-bases-pour-bien-paramètrer-sa-scène-rapidement).
 
 <a id="manage-scene-permissions"></a>
 #### Administrer sa scène
 
-<img src="/assets/img/doc/SceneCreation_05.jpg" width="319" alt="nom d'une scène dans sa carte" />
+<img class="shot-small" src="/assets/img/doc/SceneCreation_05.webp" alt="Carte d'une scène : vignette, nom, date et auteur" width="834" height="71" loading="lazy" />
 
 Pour administrer une scène, cliquez sur son **nom** dans la liste, ou ouvrez son "**Aperçu**". Vous arrivez sur la fiche de la scène, qui récapitule sa vignette, ses métadonnées et ses tags.
 
-<img src="/assets/img/doc/AdminSettings_01.jpg" width="100%" alt="fiche d'une scène dans l'interface d'administration" />
+<img class="shot" src="/assets/img/doc/AdminSettings_01.webp" alt="Fiche d'une scène : vignette, métadonnées, tags et menu de gauche" width="1440" height="900" loading="lazy" />
 
 Le menu de gauche de cette fiche donne accès à toutes les opérations : "**Aperçu**", "**Voir**", "**Editer**", "**Historique**", "**tâches**" et "**Paramètres**".
 
@@ -113,13 +113,13 @@ Deux règles générales s'appliquent à toute la scène :
 
 Pour donner des droits spécifiques à une personne, écrivez son nom d'utilisateur exact, choisissez le niveau, puis cliquez sur "**+**". Le bouton "**Ajouter un groupe**" fonctionne de la même façon avec un nom de groupe.
 
-<img src="/assets/img/doc/AdminSettings_03.jpg" width="100%" alt="ajout d'un utilisateur dans les droits d'accès d'une scène" />
+<img class="shot-small" src="/assets/img/doc/AdminSettings_03.webp" alt="Droits d'accès d'une scène : accès public, accès par défaut, groupes et utilisateurs" width="834" height="464" loading="lazy" />
 
 ##### Historique
 
 L'entrée "**Historique**" affiche chaque changement effectué sur la scène depuis sa création. Si une mauvaise version a été enregistrée, survolez une étape et cliquez sur "**restaurer**" pour revenir à cet état.
 
-<img src="/assets/img/doc/AdminSettings_02.jpg" width="90%" alt="historique d'édition d'une scène" />
+<img class="shot" src="/assets/img/doc/AdminSettings_02.webp" alt="Historique des modifications d'une scène, avec les boutons « Restaurer »" width="1440" height="900" loading="lazy" />
 
 **Attention, cliquer sur "restaurer" ne supprime pas les changements : de nouvelles entrées sont ajoutées à la date présente pour remettre la scène dans l'état où elle était à la date indiquée.**
 
@@ -138,7 +138,7 @@ Il est possible de créer et de gérer des collections de scènes eCorpus grâce
 
 Dans la page "**Paramètres**", le bloc "**Modifier les tags**" liste les tags actuels, et le champ "**Ajouter un tag**" permet d'en créer un nouveau.
 
-<img src="/assets/img/doc/AdminSettings_04.jpg" width="90%" alt="modification des tags d'une scène" />
+<img class="shot-small" src="/assets/img/doc/AdminSettings_04.webp" alt="Modification des tags d'une scène" width="834" height="182" loading="lazy" />
 
 * Pour rattacher la scène à **une collection existante**, commencez à saisir son nom : les tags déjà utilisés sont proposés au fur et à mesure ;
 * Pour créer **une collection qui n'existe pas encore**, saisissez son nom en entier puis cliquez sur "**+**" : le tag est créé et associé immédiatement à la scène.
@@ -184,7 +184,7 @@ Le panneau de gauche, "**Navigator**", liste les éléments de la scène (camér
 
 ####  Les contrôles de base
 
-<img src="/assets/img/doc/SceneEdition_01.jpg" width ="800" alt="illustration importation" />
+<img class="shot" src="/assets/img/doc/SceneEdition_01.webp" alt="Voyager Story : barre des tâches, Navigator et vue 3D de la scène" width="1440" height="900" loading="lazy" />
 
 
 * Restez appuyé sur clic gauche et bougez votre souris pour pivoter autour de l'objet.
@@ -199,13 +199,13 @@ Le tutoriel [Naviguer dans une scène](navigation.html) détaille toutes les com
 
 Vous noterez que le titre de la scène est affiché en haut à gauche de la vue 3D. Pour le changer, cliquez sur la tâche "**Collection**" dans la barre du haut : ses réglages s'affichent dans l'onglet "**Task**", sous le "**Navigator**".
 
-<img src="/assets/img/doc/SceneEdition_02.jpg" width ="800"  alt="illustration importation" />
+<img class="shot" src="/assets/img/doc/SceneEdition_02.webp" alt="Tâche Collection de Voyager Story : langue, titre, introduction et copyright" width="1440" height="900" loading="lazy" />
 
 Vous pourrez ici changer la langue de la scène, son titre, l'introduction qui s'affichera en pop-up à chaque ouverture de la scène par un utilisateur, et le copyright. Changer la langue ajoutera une nouvelle langue à la scène et ne supprimera _pas_ les changements faits sur la langue d'origine.
 
 _Vous pouvez donc avoir plusieurs langues sur une même scène._
 
-<img src="/assets/img/doc/SceneEdition_03.jpg" width ="800" alt="illustration importation" />
+<img class="shot-small" src="/assets/img/doc/SceneEdition_03.webp" alt="Boutons Capture, Sauvegarder, Télécharger et Quitter de Voyager Story" width="446" height="50" loading="lazy" />
 
 **Pour sauvegarder vos changements**, cliquez sur le bouton "**Sauvegarder**" en haut à droite.
 
@@ -213,11 +213,11 @@ _Vous pouvez donc avoir plusieurs langues sur une même scène._
 
 Pour **créer une miniature** de votre scène 3D, cliquez sur "**Capture**", en haut à droite, à côté de "**Sauvegarder**". Un cadre apparaît sur la vue 3D : il délimite la miniature.
 
-<img src="/assets/img/doc/SceneEdition_04.jpg" width ="800" alt="illustration importation" />
+<img class="shot" src="/assets/img/doc/SceneEdition_04.webp" alt="Tâche Capture de Voyager Story, avec le cadre de la miniature sur la vue 3D" width="1440" height="900" loading="lazy" />
 
 Les options de la capture s'affichent en bas à gauche de votre écran. Dans "**Miniature**", cliquez sur le bouton "**Take Screenshot**" pour que l'éditeur prenne une "photo" de la scène dans son état actuel. L'aperçu se met alors à jour dans "**Preview**". N'hésitez pas à orienter votre objet différemment et à le déplacer si besoin : vous pouvez recommencer la capture autant de fois que nécessaire.
 
-<img src="/assets/img/doc/SceneEdition_05.jpg" width ="200" alt="illustration importation" />
+<img class="shot-small" src="/assets/img/doc/SceneEdition_05.webp" alt="Panneau de la capture : Take Screenshot, Sauvegarder et aperçu de la miniature" width="318" height="573" loading="lazy" />
 
 Une fois que l'image vous convient, sauvegardez-la en cliquant sur le bouton "**Sauvegarder**" à côté de "**Take Screenshot**".
 
@@ -227,7 +227,7 @@ Une fois que l'image vous convient, sauvegardez-la en cliquant sur le bouton "**
 
 Lors de l'importation de votre modèle 3D, il se peut que l'emplacement du modèle ne soit pas le bon. Si vous remarquez que votre modèle est excentré dans la scène, ou que son centre de rotation ne semble pas correct, vous pouvez corriger son emplacement avec l'outil "**Pose**" : sélectionnez le modèle dans le "**Navigator**", puis cliquez sur le bouton "**Pose**" en haut de ses "**Paramètres**".
 
-<img src="/assets/img/doc/SceneEdition_07.jpg" width ="800" alt="illustration importation" />
+<img class="shot" src="/assets/img/doc/SceneEdition_07.webp" alt="Outil Pose de Voyager Story : la vue 3D divisée en quatre plans avec la grille" width="1440" height="900" loading="lazy" />
 
 La vue 3D est alors divisée en 4 plans, montrant respectivement une vue 3/4, une vue de dessus, une vue de côté et une vue de face de votre scène.
 
@@ -235,7 +235,7 @@ Vous remarquerez également l'apparition d'une grille virtuelle. Cette grille ne
 
 Le centre de cette grille correspond au centre de rotation de la scène. Nous vous conseillons donc de replacer votre objet de manière à ce que son centre de rotation soit placé au centre de cette grille.
 
-<img src="/assets/img/doc/SceneEdition_08.jpg" width ="300" alt="illustration importation" />
+<img class="shot-small" src="/assets/img/doc/SceneEdition_08.webp" alt="Panneau Pose : Reset, Tourner, Déplacer, Centrer, Recadrer, unités, position et rotation" width="318" height="276" loading="lazy" />
 
 Pour recentrer facilement votre modèle, cliquez sur le bouton "**Centrer**" du panneau "**Pose**". "**Tourner**" et "**Déplacer**" permettent d'ajuster le modèle à la souris dans la vue 3D, et "**Reset**" annule ces changements.
 
@@ -245,7 +245,7 @@ Il se peut que le recentrage automatique ne suffise pas à régler les problème
 
 Le bouton "**Import**", en haut du "**Navigator**", ouvre la fenêtre "**Importer un fichier**". Ajoutez-y vos fichiers avec "**Ajouter des fichiers**", ou déposez-les n'importe où dans la page.
 
-<img src="/assets/img/doc/SceneEdition_09.webp" width="400" alt="fenêtre d'import de fichiers de Voyager Story" />
+<img class="shot-small" src="/assets/img/doc/SceneEdition_09.webp" alt="Fenêtre « Importer un fichier » de Voyager Story : fichiers, nouveau modèle, qualités et optimisation" width="472" height="438" loading="lazy" />
 
 Pour un modèle 3D (.glb, .gltf, ou .obj avec ses matériaux) :
 

@@ -13,7 +13,7 @@ eCorpus is **open-source software** designed to preserve, annotate, and share 3D
 
 ## Exploring an eCorpus Scene
 
-<iframe src="https://pod.univ-lille.fr/video/40131-creer_scenemp4/?is_iframe=true" width="800" height="450" style="padding: 0; margin: 0; border:0" allowfullscreen title="creer_scene.mp4" ></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://pod.univ-lille.fr/video/40131-creer_scenemp4/?is_iframe=true" title="creer_scene.mp4" allowfullscreen loading="lazy"></iframe></div>
 
 ### Table of Contents
 
@@ -40,11 +40,11 @@ eCorpus is **open-source software** designed to preserve, annotate, and share 3D
 
 To **upload a 3D model** to your eCorpus account, go to the main page of your database. The logo in the top-left corner brings you back there at any time.
 
-<img src="/assets/img/doc/SceneCreation_01.jpg" width="800" alt="eCorpus database home page" />
+<img class="shot" src="/assets/img/doc/SceneCreation_01_en.webp" alt="eCorpus home page, with the &quot;upload&quot; link of the navigation bar" width="1440" height="900" loading="lazy" />
 
 In the navigation bar, click "**upload**". The page opens: it is used both to create a new scene and to update an existing one.
 
-<img src="/assets/img/doc/SceneCreation_06.jpg" width="100%" alt="scene upload page" />
+<img class="shot" src="/assets/img/doc/SceneCreation_06_en.webp" alt="Upload page with a model selected: scene name, language and optimization" width="1440" height="900" loading="lazy" />
 
 Drop your files into the area, or click inside it to browse your computer. Three fields then need filling in:
 
@@ -67,24 +67,24 @@ Each scene card offers two actions.
 
 #### The View Button
 
-<img src="/assets/img/doc/SceneCreation_03.jpg" width="138" alt="View button on a scene card" />
+<img class="shot-small" src="/assets/img/doc/SceneCreation_03_en.webp" alt="&quot;View&quot; button of a scene card" width="156" height="47" loading="lazy" />
 
 It only **displays** your 3D scene in the DPO-Voyager viewer.
 
 #### The Edit Button
 
-<img src="/assets/img/doc/SceneCreation_04.jpg" width="138" alt="Edit button on a scene card" />
+<img class="shot-small" src="/assets/img/doc/SceneCreation_04_en.webp" alt="&quot;Edit&quot; button of a scene card" width="156" height="47" loading="lazy" />
 
 It **edits** your 3D scene, to change and add content. In the editor, the central window called "Explorer" shows the imported model: with your mouse, you can change your view of the object. For more on editing options, see [this section](#scene-setup-essentials).
 
 <a id="manage-scene-permissions"></a>
 #### Manage Scene Permissions
 
-<img src="/assets/img/doc/SceneCreation_05.jpg" width="319" alt="scene name inside its card" />
+<img class="shot-small" src="/assets/img/doc/SceneCreation_05_en.webp" alt="A scene card: thumbnail, name, date and author" width="834" height="71" loading="lazy" />
 
 To manage a scene, click its **name** in the list, or open its "**Overview**". You land on the scene sheet, which summarises its thumbnail, metadata and tags.
 
-<img src="/assets/img/doc/AdminSettings_01.jpg" width="100%" alt="scene sheet in the administration interface" />
+<img class="shot" src="/assets/img/doc/AdminSettings_01_en.webp" alt="A scene's page: thumbnail, metadata, tags and left menu" width="1440" height="900" loading="lazy" />
 
 The left menu of that sheet gives access to every operation: "**Overview**", "**View**", "**Edit**", "**Scene History**", "**tasks**" and "**Settings**".
 
@@ -110,13 +110,13 @@ Two general rules apply to the whole scene:
 
 To give specific rights to a person, type their exact username, pick the level, then click "**+**". The "**Add group**" button works the same way with a group name.
 
-<img src="/assets/img/doc/AdminSettings_03.jpg" width="100%" alt="adding a user to a scene access rights" />
+<img class="shot-small" src="/assets/img/doc/AdminSettings_03_en.webp" alt="A scene's access rights: public access, default access, groups and users" width="834" height="464" loading="lazy" />
 
 ##### Scene History
 
 The "**Scene History**" entry lists every change made to the scene since its creation. If a wrong version was saved, hover over a step and click "**restore**" to go back to that state.
 
-<img src="/assets/img/doc/AdminSettings_02.jpg" width="90%" alt="scene editing history" />
+<img class="shot" src="/assets/img/doc/AdminSettings_02_en.webp" alt="A scene's edition history, with the &quot;Restore&quot; buttons" width="1440" height="900" loading="lazy" />
 
 **Careful: clicking "restore" does not delete changes. New entries are added at the present date to put the scene back in the state it was in at the stated date.**
 
@@ -135,7 +135,7 @@ Collections of eCorpus scenes are created and managed with **tags**.
 
 On the "**Settings**" page, the "**Edit tags**" block lists the current tags, and the "**Add a tag**" field creates a new one.
 
-<img src="/assets/img/doc/AdminSettings_04.jpg" width="90%" alt="editing the tags of a scene" />
+<img class="shot-small" src="/assets/img/doc/AdminSettings_04_en.webp" alt="Editing a scene's tags" width="834" height="182" loading="lazy" />
 
 * To attach the scene to **an existing collection**, start typing its name: tags already in use are suggested as you type;
 * To create **a collection that does not exist yet**, type its full name then click "**+**": the tag is created and attached to the scene straight away.
@@ -179,7 +179,7 @@ The left panel, "**Navigator**", lists the scene's elements (camera, lights, mod
 
 #### basic controls
 
-<img src="/assets/img/doc/SceneEdition_01.jpg" width ="800" alt="illustration importation" />
+<img class="shot" src="/assets/img/doc/SceneEdition_01_en.webp" alt="Voyager Story: task bar, Navigator and the scene's 3D view" width="1440" height="900" loading="lazy" />
 
 
 * Hold down left click and move your mouse to rotate around the object.
@@ -194,13 +194,13 @@ The [Navigating a Scene](navigation.html) tutorial details every control, with a
 
 You will notice that the scene title is displayed at the top left of the 3D view. To change it, click the "**Collection**" task in the top bar: its settings show in the "**Task**" tab, below the "**Navigator**".
 
-<img src="/assets/img/doc/SceneEdition_02.jpg" width ="800"  alt="illustration importation" />
+<img class="shot" src="/assets/img/doc/SceneEdition_02_en.webp" alt="Voyager Story's Collection task: language, title, introduction and copyright" width="1440" height="900" loading="lazy" />
 
 Here you can change the language of the scene, its title, the introduction which will be displayed in a pop-up each time a user opens the scene, and the copyright. Changing the language will add a new language to the scene and will _not_ remove changes made to the original language.
 
 _You can therefore have several languages on the same scene._
 
-<img src="/assets/img/doc/SceneEdition_03.jpg" width ="800" alt="illustration importation" />
+<img class="shot-small" src="/assets/img/doc/SceneEdition_03_en.webp" alt="Voyager Story's Capture, Save, Download and Exit buttons" width="370" height="50" loading="lazy" />
 
 **To save your changes**, click the "**Save**" button at the top right.
 
@@ -208,11 +208,11 @@ _You can therefore have several languages on the same scene._
 
 To **create a thumbnail** of your 3D scene, click "**Capture**", at the top right, next to "**Save**". A frame appears on the 3D view: it outlines the thumbnail.
 
-<img src="/assets/img/doc/SceneEdition_04.jpg" width ="800" alt="illustration importation" />
+<img class="shot" src="/assets/img/doc/SceneEdition_04_en.webp" alt="Voyager Story's Capture task, with the thumbnail frame on the 3D view" width="1440" height="900" loading="lazy" />
 
 The capture options show at the bottom left of your screen. In "**Thumbnail Images**", click the "**Take Screenshot**" button so that the editor takes a "photo" of the scene in its current state. The "**Preview**" then updates. Do not hesitate to orient your object differently and move it if necessary: you can repeat the capture as many times as necessary.
 
-<img src="/assets/img/doc/SceneEdition_05.jpg" width ="200" alt="illustration importation" />
+<img class="shot-small" src="/assets/img/doc/SceneEdition_05_en.webp" alt="Capture panel: Take Screenshot, Save and the thumbnail preview" width="318" height="573" loading="lazy" />
 
 Once you are satisfied with the image, save it by clicking the "**Save**" button next to "**Take Screenshot**".
 
@@ -222,7 +222,7 @@ Once you are satisfied with the image, save it by clicking the "**Save**" button
 
 When importing your 3D model, the model location may not be correct. If you notice that your model is off-center in the scene, or that its center of rotation does not seem correct, you can correct its location with the "**Pose**" tool: select the model in the "**Navigator**", then click the "**Pose**" button at the top of its "**Settings**".
 
-<img src="/assets/img/doc/SceneEdition_07.jpg" width ="800" alt="illustration importation" />
+<img class="shot" src="/assets/img/doc/SceneEdition_07_en.webp" alt="Voyager Story's Pose tool: the 3D view split into four views with the grid" width="1440" height="900" loading="lazy" />
 
 The 3D view is then divided into 4 planes, showing a 3/4 view, a top view, a side view, and a front view of your scene.
 
@@ -230,7 +230,7 @@ You will also notice the appearance of a virtual grid. This grid only serves as 
 
 The center of this grid corresponds to the center of rotation of the scene. We therefore advise you to reposition your object so that its center of rotation is placed in the center of this grid.
 
-<img src="/assets/img/doc/SceneEdition_08.jpg" width ="300" alt="illustration importation" />
+<img class="shot-small" src="/assets/img/doc/SceneEdition_08_en.webp" alt="Pose panel: Reset, Rotate, Move, Center, Zoom Extents, units, position and rotation" width="318" height="276" loading="lazy" />
 
 To recenter your model easily, click the "**Center**" button of the "**Pose**" panel. "**Rotate**" and "**Move**" adjust the model with the mouse in the 3D view, and "**Reset**" undoes those changes.
 
@@ -240,7 +240,7 @@ Auto-recentering may not be enough to resolve placement issues. To reposition yo
 
 The "**Import**" button, at the top of the "**Navigator**", opens the "**Import File**" window. Add your files with "**Add files**", or drop them anywhere in the page.
 
-<img src="/assets/img/doc/SceneEdition_09_en.webp" width="400" alt="Voyager Story's file import window" />
+<img class="shot-small" src="/assets/img/doc/SceneEdition_09_en.webp" alt="Voyager Story's &quot;Import File&quot; window: files, new model, qualities and optimization" width="472" height="438" loading="lazy" />
 
 For a 3D model (.glb, .gltf, or .obj with its materials):
 
