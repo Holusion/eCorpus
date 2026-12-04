@@ -37,25 +37,25 @@ Each eCorpus instance is independent and tied to a specific institution. To log 
 
 <img src="/assets/img/doc/Account_Connect_01.jpg" width="700" alt="Login illustration"/>
 
-Once on the eCorpus database URL, simply **enter your login credentials** in the designated fields to sign in. You may also be provided with a direct login link by your administrator.
+Once on the eCorpus database URL, click "**connection**", at the top right of the page or on the home page. On the login page, **enter your login credentials** in the designated fields, then click "**Sign in**". You may also be provided with a direct login link by your administrator.
 
-* If you’ve forgotten your credentials, click the "**Forgot Password**" link to receive an email with a login link to your account.
+* If you’ve forgotten your credentials, click the "**Forgotten password**" link to receive an email with a login link to your account.
 
 <img src="/assets/img/doc/Account_Connect_02.jpg" width="700" alt="Login illustration"/>
 
 Once logged in, you will have access to the 3D scenes you’ve created, as well as those shared with you by other users.
 
-You will see your username displayed in the top right corner of the page. Click on it to access your **user profile settings**, where you can update your username, email address, change your password, view archived scenes, and log out.
+You will see your username displayed in the top right corner of the page. Click on it to access your **user profile settings**, where you can update your username and email address, change your password, and log out. The left menu also leads to your groups, API tokens, archived scenes, tasks and notifications.
 
 ## Your eCorpus Account
 
 ### Password Recovery
 
-If you forget your password, you can request a new login link at any time by clicking on "Forgot Password" at the bottom right of the login panel.
+If you forget your password, you can request a new login link at any time by clicking on "**Forgotten password**" at the bottom right of the login form.
 
 <img src="/assets/img/doc/Account_Connect_04.jpg" width="400" alt="Password recovery illustration" />
 
-After clicking the link, simply enter either your eCorpus username or the email address associated with your account, and a new login form will be automatically sent to you by email.
+After clicking the link, simply enter either your eCorpus username or the email address associated with your account, then click "**Send a login link**": a direct login link is sent to you by email.
 
 * **Don’t forget to change your password afterward for security reasons.**
 
@@ -65,7 +65,7 @@ To **change your password**, go to your user settings by clicking on your userna
 
 On this page, you can update your username, email address, and password.
 
-You will also find a **Log Out** button at the bottom of the page.
+You will also find the "**Disconnect**" button at the bottom of the page.
 
 ### Uploading a 3D Model to Your eCorpus Account
 

@@ -37,24 +37,24 @@ Chaque instance eCorpus est indépendante et dédié à une instution. Pour vous
 
 <img src="/assets/img/doc/Account_Connect_01.jpg" width ="700" alt="illustration connexion"/>
 
-Arrivé sur l'URL de votre base de donnée eCorpus, il vous suffit de **rentrer vos identifiants** dans les espaces prévus à cet effet pour vous connecter. Vous pouvez également vous connecter directement via un lien de connexion fourni par votre administrateur.
+Arrivé sur l'URL de votre base de donnée eCorpus, cliquez sur "**connexion**", en haut à droite de la page ou sur la page d'accueil. Sur la page de connexion, **rentrez vos identifiants** dans les espaces prévus à cet effet, puis cliquez sur "**Connexion**". Vous pouvez également vous connecter directement via un lien de connexion fourni par votre administrateur.
 * Si vous ne vous rappelez plus de vos identifiants, vous pouvez cliquer sur le lien "**mot de passe oublié**" pour recevoir un mail de connexion à votre compte.
 
 <img src="/assets/img/doc/Account_Connect_02.jpg" width ="700" alt="illustration connexion"/>
 
 Une fois connecté, vous aurez accès aux scènes 3D que vous avez créées, ainsi que celles ayant été partagées avec vous par d'autres utilisateurs.
 
-Vous remarquerez que votre nom d'utilisateur s'affiche tout en haut à droite de la page. Cliquez dessus pour accèder aux **paramètres de votre profil utilisateur**. Vous pourrez y modifier votre nom d'utilisateur, votre adresse email associée au compte, changer votre mot de passe, accèder à vos scènes archivées et vous déconnecter.
+Vous remarquerez que votre nom d'utilisateur s'affiche tout en haut à droite de la page. Cliquez dessus pour accèder aux **paramètres de votre profil utilisateur**. Vous pourrez y modifier votre nom d'utilisateur et l'adresse email associée au compte, changer votre mot de passe et vous déconnecter. Le menu de gauche donne aussi accès à vos groupes, à vos jetons d'API, à vos scènes archivées, à vos tâches et à vos notifications.
 
 ## Votre compte eCorpus
 
 ### Récupération de mot de passe
 
-En cas d'oublie de mot de passe, vous pouvez demander à tout moment un nouveau lien de connexion en cliquant sur "mot de passe oublié" en bas à droite de l'onglet prévu pour y rentrer vos identifiants.
+En cas d'oublie de mot de passe, vous pouvez demander à tout moment un nouveau lien de connexion en cliquant sur "**Mot de passe oublié?**" en bas à droite du formulaire de connexion.
 <img src="/assets/img/doc/Account_Connect_04.jpg" width ="400" alt="illustration connexion" />
 
 
-Une fois cliqué, il vous suffira de rentrer, soit votre identifiant eCorpus, soit l'adresse email associée à votre compte, pour qu'un nouveau formulaire vous soit automatiquement envoyé par mail. 
+Une fois cliqué, il vous suffira de rentrer, soit votre identifiant eCorpus, soit l'adresse email associée à votre compte, puis de cliquer sur "**Envoyer un lien**" : un lien de connexion directe vous est envoyé par mail. 
 
 
 * **En cas de perte de mot de passe, n'oubliez de changer ce-dernier**
@@ -65,7 +65,7 @@ Pour **changer votre mot de passe**, ils vous suffit d'aller dans vos paramètre
 
 Sur cette page, il vous est possible de changer votre nom d'utilisateur, l'adresse email associé à votre compte, ainsi que votre mot de passe.
 
-Vous trouverez également un bouton pour vous **déconnecter** en bas de page.
+Vous trouverez également le bouton "**Déconnecter**" en bas de page.
 
 ### Charger un modèle 3D sur votre compte eCorpus
 
