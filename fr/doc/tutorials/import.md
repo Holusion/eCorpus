@@ -186,13 +186,15 @@ Le panneau de gauche, "**Navigator**", liste les éléments de la scène (camér
 <img src="/assets/img/doc/SceneEdition_01.jpg" width ="800" alt="illustration importation" />
 
 
-* Restez appuyé sur clic gauche et bouger votre souris pour pivoter l'objet.
+* Restez appuyé sur clic gauche et bougez votre souris pour pivoter autour de l'objet.
 
-* Restez appuyé sur la molette de la souris pour changer le zoom de l'objet. Avancer votre souris vous ferra zommer sur l'objet, la reculer aura l'effet inverse.
+* Utilisez la molette de la souris pour zoomer.
 
-* Restez appuyé sur clic droit et bouger votre souris pour déplacer l'objet dans l'espace.
+* Restez appuyé sur clic droit et bougez votre souris pour déplacer la vue.
 
+* Double-cliquez sur l'objet pour tourner autour de ce point.
 
+Le tutoriel [Naviguer dans une scène](navigation.html) détaille toutes les commandes, à la souris, au doigt et au clavier.
 
 Vous noterez que le titre de la scène est affiché en haut à gauche de la vue 3D. Pour le changer, cliquez sur la tâche "**Collection**" dans la barre du haut : ses réglages s'affichent dans l'onglet "**Task**", sous le "**Navigator**".
 

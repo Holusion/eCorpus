@@ -181,13 +181,15 @@ The left panel, "**Navigator**", lists the scene's elements (camera, lights, mod
 <img src="/assets/img/doc/SceneEdition_01.jpg" width ="800" alt="illustration importation" />
 
 
-* Hold down left click and move your mouse to rotate the object.
+* Hold down left click and move your mouse to rotate around the object.
 
-* Hold down the mouse wheel to change the zoom of the object. Moving your mouse forward will cause you to zoom in on the object, moving it back will have the opposite effect.
+* Use the mouse wheel to zoom.
 
-* Hold down right click and move your mouse to move the object in space.
+* Hold down right click and move your mouse to pan the view.
 
+* Double-click on the object to turn around that point.
 
+The [Navigating a Scene](navigation.html) tutorial details every control, with a mouse, a finger or the keyboard.
 
 You will notice that the scene title is displayed at the top left of the 3D view. To change it, click the "**Collection**" task in the top bar: its settings show in the "**Task**" tab, below the "**Navigator**".
 
