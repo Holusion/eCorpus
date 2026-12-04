@@ -33,7 +33,7 @@ The settings live on the scene **Settings** page.
 <img src="/assets/img/doc/Confidentialite_01_en.jpg" width="100%" alt="Settings page of a scene, access rights section" />
 
 1. Open the scene from your list of scenes.
-2. Click **Settings** in the scene toolbar, or click the scene name. The page address ends with `/settings`.
+2. Click its name to open the scene page, then **Settings** in the left menu. The page address ends with `/settings`.
 3. Look for the **Access rights** section: it is the table shown below.
 
 <img src="/assets/img/doc/Confidentialite_02_en.jpg" width="100%" alt="Access rights table: public access, default access, groups, users" />

@@ -33,7 +33,7 @@ Les réglages se trouvent dans la page **Paramètres** de la scène.
 <img src="/assets/img/doc/Confidentialite_01.jpg" width="100%" alt="Page de paramètres d'une scène, section Droits d'accès" />
 
 1. Ouvrez la scène depuis la liste de vos scènes.
-2. Cliquez sur **Paramètres** dans la barre d'outils de la scène, ou sur son nom. L'adresse de la page se termine par `/settings`.
+2. Cliquez sur son nom pour ouvrir sa fiche, puis sur **Paramètres** dans le menu de gauche. L'adresse de la page se termine par `/settings`.
 3. Cherchez la section **Droits d'accès** : c'est le tableau reproduit ci-dessous.
 
 <img src="/assets/img/doc/Confidentialite_02.jpg" width="100%" alt="Tableau des droits d'accès : accès public, accès par défaut, groupes, utilisateurs" />
