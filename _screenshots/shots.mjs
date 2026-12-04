@@ -884,4 +884,15 @@ export default [
       return span(page, "sv-task-panel", page.locator("sv-pose-task-view sv-property-view").last(), 6);
     },
   },
+
+  //////////////////////// doc home (index.html) ////////////////////////
+  {
+    name: "story_interface",
+    async run(page, { lang }) {
+      await openArticle(page, lang);
+      await page.locator(".sv-main-menu ff-button[icon=comment]").click();
+      await page.waitForTimeout(1500);
+      await blur(page);
+    },
+  },
 ];

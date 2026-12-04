@@ -1663,5 +1663,23 @@
   "stored": 159,
   "encoding": "lossy q82",
   "bytes": 1446
+ },
+ "story_interface": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 121452
+ },
+ "story_interface_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 104904
  }
 }
