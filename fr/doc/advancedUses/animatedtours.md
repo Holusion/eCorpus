@@ -10,7 +10,7 @@ Les visites guidées constituent un outil important de DPO-Voyager de par son ut
 
 Par essence, les visites guidées servent à donner une trame narrative à une scène eCorpus. Les étapes servent le plus souvent à mettre en évidence différents points de vue d'un même modèle, inciter la lecture d'articles ou d'annotation... Toutefois, il est également possible d'aller plus loin, en y animant des parties d'un objet afin de montrer son fonctionnement, par exemple.
 
-<iframe name="eCorpus Voyager" src="https://ecorpus.holusion.com/ui/scenes/Lock_Stator/view?lang=FR" width="800" height="450" allow="xr; xr-spatial-tracking; fullscreen"></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://ecorpus.holusion.com/ui/scenes/Lock_Stator/view?lang=FR" title="eCorpus Voyager" allow="xr; xr-spatial-tracking; fullscreen" loading="lazy"></iframe></div>
 
 
 
@@ -139,7 +139,7 @@ _Par exemple, un levier aura son point de pivot à sa base, tandis qu'une porte 
 
 Les points de pivots peuvent être changés sur **le fichier glb directement** via une application de modélisation, telle que Blender. Toutefois, ils sont **recalculés automatiquement en fonction de leur emplacement dans la scène** DPO-Voyager.
 
-_On notera une différence entre le point de pivot "local" de l'objet, qui influe les paramètres de translation dans l'onglet Pose, et le point de pivot "global" de l'objet qui est définit par son orientation et sa position dans l'onglet Pose._
+_On notera une différence entre le point de pivot "local" de l'objet, qui influe les paramètres de translation dans le panneau Pose, et le point de pivot "global" de l'objet qui est définit par son orientation et sa position dans le panneau Pose._
 
 ##### Comment repositionner correctement le point de pivot de son objet
 
@@ -149,11 +149,11 @@ Par conséquent, centrer un objet au centre de la scène dans sa configuration i
 
 <!-- Insérer des images d'illustration montrant différents placements de Pose d'un objet et l'emplacement conséquentiel de son point de pivot-->
 
-**A noter** ce changement de configuration se fait uniquement dans l'onglet **"Pose"** du mode Edit de DPO-Voyager. Vous pouvez en savoir plus sur cet outil dans [ce guide](..//tutorials/import). 
+**A noter** ce changement de configuration se fait uniquement dans le panneau **"Pose"** du mode Edit de DPO-Voyager. Vous pouvez en savoir plus sur cet outil dans [ce guide](..//tutorials/import). 
 
 **Astuce** Si vous souhaitez repositionner le point de pivot sur votre objet sans pour autant changement son emplacement dans la scène, vous pouvez "compenser" les modifications apportés par les changements de **Pose** en éditant les **Paramètres** de Position de votre objet.
 
-_Exemple: Si vous déplacez votre objet de 0,5 sur un axe dans l'onglet Pose, ajout la valeur inverse, ici -0,5 dans le bon axe de l'onglet Paramètre de l'objet._
+_Exemple: Si vous déplacez votre objet de 0,5 sur un axe dans le panneau Pose, ajout la valeur inverse, ici -0,5 dans le bon axe de l'onglet Paramètre de l'objet._
 
 * Si vous souhaitez améliorer **la rotation** de votre objet, veuillez à changer son positionement par rapport au centre de la scène.
 
@@ -214,13 +214,13 @@ Cet état est **animable dans les visites guidées**, ce qui peut-être fort pra
 
 Par défaut, les annotations n'ont pas de Tags quand elles sont crées. Le conteneur prévu pour recevoir cette information est vide.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_24.jpg" width ="400" alt="Paramètre de Tag dans une annotation" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_24.jpg" alt="Paramètre de Tag dans une annotation" width="400" height="776" loading="lazy" />
 
 Pour ajouter des Tags, pas besoin d'étape de création particulière. Sélectionner l'annotation voulue et écrivez le nom du Tag de votre choix dans le conteneur prévu à cet effet.
 
 Vous remarquerez l'apparition de ce Tag dans un petit volet en bas de l'Explorer, comme présenté dans l'exemple ci-dessous.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_23.jpg" width ="700" alt="Exemple d'une annotation et de son Tag affiché dans l'Explorer" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_23.jpg" alt="Exemple d'une annotation et de son Tag affiché dans l'Explorer" width="1683" height="806" loading="lazy" />
 
 **Attention** le nom d'un Tag constitue une catégorie d'annotation à afficher visible par tous les spectateurs de la scène. Veuillez donc à faire en sorte que **ce nom reflète au mieux la catégorie** qu'il représente.
 
@@ -252,15 +252,15 @@ Grâce à ce système, il est donc possible de **faire apparaitre ou disparaitre
 
 Dans un soucis de simplifier la création d'étape des Visites Guidées, toutes les fonctionnalités pouvant être prises en compte dans l'animation de ces-dernières ne sont pas activées par défaut. Par exemple, si vous souhaitez changer la couleur de votre modèle d'une étape à une autre, il vous faudra activer la fonction correspondante dans les **paramètres de visites guidées** au préalable.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_09.jpg" width ="700" alt="Onglet Visites Guidées en surbrillance" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09.jpg" alt="Onglet Visites Guidées en surbrillance" width="1003" height="93" loading="lazy" />
 
 Ces **Paramètres** sont disponibles dans l'onglet **"Visites"** en haut de l'Explorer. En bas à gauche, dans la liste des visites guidées créées est disponible une série d'icônes. 
 
-<img src="/assets/img/doc/AnimatedTour_Exo_11.jpg" width ="400" alt="Onglet Paramètres de Visite Guidée en surbrillance" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11.jpg" alt="Onglet Paramètres de Visite Guidée en surbrillance" width="400" height="408" loading="lazy" />
 
 L'icône des paramètres des visites guidéees est représenté par trois barres horizontales, tout à droite de la ligne.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_12.jpg" width ="400" alt="Onglet Paramètres de Visite Guidée en surbrillance" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12.jpg" alt="Onglet Paramètres de Visite Guidée en surbrillance" width="400" height="331" loading="lazy" />
 
 Vous remarquerez que trois icônes sont dores et déjà actifs dans cette liste: Reader, Viewer et Navigation. **Il est déconseillé de les désactiver** pour ne pas créer d'erreur dans l'application.
 
@@ -298,11 +298,11 @@ A titre d'exemple pratique, voici un exercice que nous expliquerons pas à pas a
 
 **Si vous ne possèdez pas encore de base ou de compte eCorpus, vous pouvez tout de même participer à cet exercice via une scène [StandAlone](https://ecorpus.fr-scv.fr/ui/standalone)**
 
-<iframe name="eCorpus Voyager" src="https://ecorpus.fr-scv.fr/ui/standalone?lang=FR" width="800" height="450" allow="xr; xr-spatial-tracking; fullscreen"></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://ecorpus.fr-scv.fr/ui/standalone?lang=FR" title="eCorpus Voyager" allow="xr; xr-spatial-tracking; fullscreen" loading="lazy"></iframe></div>
 
 Voici ce que donne la scène une fois cet exercice terminé:
 
-<iframe name="eCorpus Voyager" src="https://ecorpus.holusion.com/ui/scenes/eCorpusTutorial_AnimatedTours/view?lang=FR" width="800" height="450" allow="xr; xr-spatial-tracking; fullscreen"></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://ecorpus.holusion.com/ui/scenes/eCorpusTutorial_AnimatedTours/view?lang=FR" title="eCorpus Voyager" allow="xr; xr-spatial-tracking; fullscreen" loading="lazy"></iframe></div>
 
 #### Etape 1: Définir la fragmentation de son modèle 3D
 
@@ -341,21 +341,21 @@ _Attention, le nom choisi sera visible dans le lien de la scène. Il est donc im
 
 Si vous utilisez la scène StandAlone, vous n'aurez pas besoin de passer par cette étape de création de scène.
 
-Une fois votre scène créée, passez-là en mode édition, et glissez déponsez le reste des modèles.
+Une fois votre scène créée, passez-là en mode édition, et importez le reste des modèles un par un : glissez-déposez chaque fichier dans la page, ou cliquez sur le bouton "**Import**" du Navigator. La fenêtre "**Importer un fichier**" s'ouvre.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_01.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_01.webp" alt="Fenêtre « Importer un fichier » avec le fichier Lock_Ressort2.glb" width="472" height="438" loading="lazy" />
 
-Pour chaque modèle, pensez à choisir une qualité de Dérivative (privilégié High).
+Pour chaque modèle, pensez à choisir sa qualité dans "**Qualités**" (privilégiez High).
 
-<img src="/assets/img/doc/AnimatedTour_Exo_02.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_02.webp" alt="Import d'un nouveau modèle nommé « Ressort 2 », en qualité High" width="472" height="438" loading="lazy" />
 
-* Si vous souhaitez remplacer un objet dans votre scène, selectionnez le nom de l'objet à remplacer dans ce menu.
+* Si vous souhaitez remplacer un objet dans votre scène, choisissez "**Modèle existant**", puis l'objet à remplacer.
 
-* Si vous souhaitez ajouter un nouvel objet dans la scène, cliquer sur le cadre intitulé "Ajouter un modèle" et nommez-le de façon à le reconnaitre facilement.
+* Si vous souhaitez ajouter un nouvel objet dans la scène, choisissez "**Nouveau modèle**" et nommez-le de façon à le reconnaitre facilement.
 
-Vous pouvez ensuite cliquer sur "Importer un modèle" pour finir l'importation de votre modèle.
+Vous pouvez ensuite cliquer sur "**Importer le modèle**" pour finir l'importation de votre modèle.
 
-_En haut de ce menu se trouve le nom du fichier que vous essayez d'importer. Suivant cette image d'exemple, nous essayons d'importer le fichier Lock_Ressort1.glb. La qualité choisie est en High, le paramètre "ajouter un modèle" est sélectionné et nommé "Ressort" en conséquence._
+_En haut de ce menu se trouve le nom du fichier que vous essayez d'importer. Suivant cette image d'exemple, nous essayons d'importer le fichier Lock_Ressort1.glb. La qualité choisie est High, "Nouveau modèle" est sélectionné et nommé "Ressort" en conséquence._
 
 **Vous ne voyez pas vos modèles apparaitre sur la scène ?** C'est normal, nous verrons au point suivant comment règler ce problème.
 
@@ -365,17 +365,17 @@ Entre l'export et l'import de modèle 3D, il arrive très fréquement que les un
 
 Pour vérifier les unités de mesures de votre modèle, nous allons nous rendre dans les paramètres de nos objets.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_04.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_04.webp" alt="La clef sélectionnée : ses paramètres s'affichent sous le Navigator" width="1440" height="900" loading="lazy" />
 
 Selectionnons ensuite la clef, soit en cliquant sur son modèle 3D dans l'Explorer, soit en cliquant sur son nom dans le Navigateur.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_03.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_03.webp" alt="Navigator de la scène de l'exercice, avec la clef sélectionnée" width="318" height="331" loading="lazy" />
 
 Dans les paramètres de l'objet se trouve l'option "Local Units". Il s'agit de l'unité de mesure courante de l'objet selectionné. 
 
 Notez bien que la clef a des unités de mesure spécifiée en mètre (m).
 
-<img src="/assets/img/doc/AnimatedTour_Exo_05.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_05.webp" alt="Paramètres de la clef : transformation, modèle, objet et matériau" width="320" height="600" loading="lazy" />
 
 En vérifiant le reste des objets, on peut remarquer que leurs unités de mesure sont définies en centimètres (cm).
 
@@ -387,11 +387,11 @@ Désormais, tous les objets de la scènes sont trop petits. Les scènes DPO-Voya
 
 Si les LocalUnits définissent l'unité de mesure d'un objet, les GlobalUnits définissent l'unité de mesure de la scène.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_06.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_06.webp" alt="Bouton Pose en haut des paramètres de la clef" width="320" height="56" loading="lazy" />
 
-Ce paramètre se trouve dans l'onglet Pose en haut de l'Explorer.
+Ce paramètre se trouve dans le panneau Pose : sélectionnez un modèle dans le Navigator, puis cliquez sur le bouton **Pose** en haut de ses **Paramètres**.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_07.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_07.webp" alt="Panneau Pose : Global Units et Item Units" width="318" height="276" loading="lazy" />
 
 Dans **Global Units** changer les unités en mètres (m) pour des centimètres (cm). Si ce n'est pas déjà fait, vous pouvez aussi en profiter pour changer les unités de l'objet en cm dans ItemUnits (paramètre juste en dessous de GlobalUnits).
 
@@ -399,7 +399,7 @@ Dans **Global Units** changer les unités en mètres (m) pour des centimètres (
 
 Dans cette étape, nous allons vérifier, objet par objet, leurs paramètres, leurs bons axes de rotations, ainsi que modifier leur matériau pour leur attribuer une couleur.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_04.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_04.webp" alt="La clef sélectionnée : ses paramètres s'affichent sous le Navigator" width="1440" height="900" loading="lazy" />
 
 Dans l'onglet **Paramètres**, sélectionner chaque objet pour vous assurer qu'ils fonctionnent comme vous le souhaitez. Voici les étapes de vérifications pour vous aider:
 
@@ -409,7 +409,7 @@ Premièrement, nous vérifions le stator. Cette partie cache les pièces les plu
 
 * **Transform** Si vous vous souvenez de [l'étape 1](#etape-1-définir-la-fragmentation-de-son-modèle-3d), le stator ne bouge pas, aucune vérification n'est donc nécessaire à ce niveau-là
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** Ces paramètres servent à changer l'aspect visuel de l'objet
 
@@ -433,7 +433,7 @@ Nous vérifions ensuite la clef:
 
     * La rotation la plus importante est celle où la clef effectue un roulement pour actionner le barillet. Après vérification, ce mouvement se fait sans problème sur l'axe Z.  
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** Ces paramètres servent à changer l'aspect visuel de l'objet.
 
@@ -453,7 +453,7 @@ Nous vérifions ensuite le Barillet et la Panneton (tous deux dans le même obje
 
     * La rotation la plus importante est celle où le barillet effectue un roulement par un actionnement de la clef. Après vérification, ce mouvement se fait sans problème sur l'axe Z.  
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** Ces paramètres servent à changer l'aspect visuel de l'objet.
 
@@ -475,7 +475,7 @@ Nous vérifions ensuite une à une les Goupilles:
 
     * La rotation la plus importante est celle où la goupille effectue un roulement par un actionnement de la clef et du barillet. Après vérification, ce mouvement se fait sans problème sur l'axe Z.  
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** Ces paramètres servent à changer l'aspect visuel de l'objet.
 
@@ -496,7 +496,7 @@ Nous vérifions ensuite une à une les Contre-Goupilles:
     * Le mouvement le plus important est celui où la contre-goupille monte et descend en fonction de si la clef est introduite dans le stator ou non. Après vérification, ce mouvement se fait sans problème sur l'axe Y.  
 
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** Ces paramètres servent à changer l'aspect visuel de l'objet.
 
@@ -524,7 +524,7 @@ Pour être le plus pratique possible, nous souhaitons que le ressort garde un po
 
 Pour en savoir plus sur le repositionnement d'un point de pivot, veuillez vous rendre sur [ce guide](#comment-repositionner-correctement-le-point-de-pivot-de-son-objet).
 
-Dans l'onglet Pose, nous allons repositionner chaque ressort de manière à ce que sa partie la plus basse doit positionnée au centre de la scène (au point de croisement des trois axes colorés). Pour plus de visibilité, n'hésitez pas à rendre invisible les autres objets.
+Dans le panneau Pose, nous allons repositionner chaque ressort de manière à ce que sa partie la plus basse doit positionnée au centre de la scène (au point de croisement des trois axes colorés). Pour plus de visibilité, n'hésitez pas à rendre invisible les autres objets.
 
 **Pour rappel** Une fois l'objet repositionné, notez ses nouvelles valeurs de position. Dans les paramètres de l'objet, inscrivez les valeurs opposées dans les axes correspondant (_exemple_: si Y = 10 dans la Pose, Y = -10 dans les paramètres de l'objet).
 
@@ -547,7 +547,7 @@ Voici les bonnes valeurs pour chaque ressort (le ressort 1 est le plus proche du
     * **Paramètres** X = 0 / Y = -0.26 / Z = 0.18
 
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** Ces paramètres servent à changer l'aspect visuel de l'objet.
 
@@ -563,19 +563,19 @@ Voici les bonnes valeurs pour chaque ressort (le ressort 1 est le plus proche du
 
 Une fois toutes ces préparations terminées, nous pouvons passer à la création de la visite guidée. 
 
-<img src="/assets/img/doc/AnimatedTour_Exo_09.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09.jpg" alt="illustration Media Voyager" width="1003" height="93" loading="lazy" />
 
 Dans l'onglet **Visites** (en haut de l'Explorer).
 
-<img src="/assets/img/doc/AnimatedTour_Exo_10.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_10.jpg" alt="illustration Media Voyager" width="400" height="408" loading="lazy" />
 
 Créer une nouvelle visite guidée. 
 
-<img src="/assets/img/doc/AnimatedTour_Exo_11.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11.jpg" alt="illustration Media Voyager" width="400" height="408" loading="lazy" />
 
 Ouvrez les paramètres de Visite Guidée en cliquant sur l'icône formant trois barres horizontales, tout à droite.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_12.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12.jpg" alt="illustration Media Voyager" width="400" height="331" loading="lazy" />
 
 Pour cet exercice, nous aurons besoin de sélectionner les paramètres:
 
@@ -587,7 +587,7 @@ Dans les **Paramètres**, sélectionnez le Stator et rendez-le de nouveau visibl
 
 **N'oubliez pas de sauvegarder votre scène régulièrement**, sauf si vous utilisez le mode standalone.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_13.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_13.jpg" alt="illustration Media Voyager" width="600" height="125" loading="lazy" />
 
 Nous allons ensuite créer la première étape de notre visite guidée. La création de ces étapes ne se font pas toujours dans l'ordre chronologique, mais dans l'ordre dans lequel il est le plus logique de les créer. De ce fait, il est conseiller de renommer ses étapes seulement à la toute fin, quand elles ont finies d'être créées et que la composition de la visite est sûre de convenir.
 
@@ -605,27 +605,27 @@ Ici, nous allons utiliser une autre méthode: avec un seul modèle, celui du sta
 
 Durant l'étape 4, nous avons activé le Paramètre de visite guidée **Slicer** qui permet l'animation de cet outil dans les visites guidées. Nous pouvons donc indiquer dans l'étape quels sont les objets qui seront affectés par cet outil.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_14.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_14.jpg" alt="illustration Media Voyager" width="1247" height="549" loading="lazy" />
 
 Nous allons afficher les Outils de la scène en cliquant sur l'icône correspondant à gauche de l'Explorer. Un onglet s'ouvre alors en bas de de l'Explorer.
 
 En sélectionnant l'Option **Coupe** vous accèderez à l'Outil correspondant. 
 
-<img src="/assets/img/doc/AnimatedTour_Exo_15.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_15.jpg" alt="illustration Media Voyager" width="1247" height="549" loading="lazy" />
 
 Nous activons tout d'abord l'Outil Coupe en cliquant sur le bouton "Off" pour le faire passer en "On". L'Axe X est l'axe de découpe sélectionné par défaut, il s'agit également du bon axe pour cet exercice. Le levier intitulé "Position" défini l'état de la découpe. Positionner-le au milieu pour que le stator soit découpé de moitié.
 
 Le reste des objets sont également affectés par cet Outil. 
 
-<img src="/assets/img/doc/AnimatedTour_Exo_04.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_04.webp" alt="La clef sélectionnée : ses paramètres s'affichent sous le Navigator" width="1440" height="900" loading="lazy" />
 
 Pour y remédier, allez dans l'onglet Paramètre.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_16.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_16.jpg" alt="illustration Media Voyager" width="400" height="424" loading="lazy" />
 
 Désactiver l'Option SlicerEnabled dans les paramètres de tous les objets, à l'exception du Stator.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_17.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_17.jpg" alt="illustration Media Voyager" width="906" height="120" loading="lazy" />
 
 Nous penserons bien à mettre l'étape à jour en cliquant sur le bouton "Mettre à jour" du **Tour Editor** en bas de l'Explorer.
 
@@ -633,7 +633,7 @@ _Pourquoi ne pas l'avoir paramétré avant ?_: l'état de cet option est paramé
 
 _Pourquoi ne pas le paramétrer après ?_: Les nouvelles étapes reprennent l'état exact de la scène et des paramètres au moment de leur création. Si l'option une option est active par défaut, elle le sera dans toutes les étapes. Changer un paramètre signifierait donc mettre à jour toutes les étapes déjà créée.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_18.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_18.jpg" alt="illustration Media Voyager" width="1032" height="490" loading="lazy" />
 
 Enfin, nous pouvons créer une nouvelle étape qui animera cette découpe. 
 
@@ -649,7 +649,7 @@ _Si jamais il vous arrive de Mettre à jour par mégarde une étape en bougeant 
 
 Cette étape servira d'introduction à la viste guidée. Actuellement, elle est placée en seconde position dans la liste d'éape. Afin de la placer à la première place, cliquer sur l'icône "Déplacer vers le haut".
 
-<img src="/assets/img/doc/AnimatedTour_Exo_21.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_21.jpg" alt="illustration Media Voyager" width="600" height="61" loading="lazy" />
 
 Désactivez ensuite l'Outil de Coupe en cliquant sur le bouton pour le placer en "Off". 
 
@@ -660,7 +660,7 @@ Vous remarquerez que le curseur se déplace entre les deux étapes: il s'agit de
 
 Dans la première étape de la visite, celle où le stator est montré plein, nous allons déplacer la clef de manière à ce qu'elle soit en dehors du stator.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_19.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_19.jpg" alt="illustration Media Voyager" width="400" height="366" loading="lazy" />
 
 Dans les paramètres de l'objet Clef, nous ajusterons Son Transform de Position dans l'Axe Z, pour le passer à 0.5.
 
@@ -672,7 +672,7 @@ Nous nommerons cette nouvelle étape: **étape C**.
 
 Nous aurons besoin de changer la rotation de la clef, du barillet et des quatre goupille. Ces objets sont entrainés par la même action, ils auront par conséquent la même rotation.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_20.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_20.jpg" alt="illustration Media Voyager" width="400" height="366" loading="lazy" />
 
 Dans les **Paramètres** d'objet, changez la rotation de l'axe Z pour une valeur de 45. Répéter ce changement pour les objets cités juste avant.
 
@@ -722,13 +722,13 @@ Ici, nous verrons comment utiliser les Tags d'annotation pour annoter la scène 
 
 Pour les besoin de cet exercice, nous voulons placer les annotations à l'étape B et D. Nous commençons tout d'abord par sélectionner l'étape B.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_22.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_22.jpg" alt="illustration Media Voyager" width="989" height="96" loading="lazy" />
 
 Rendez-vous dans l'onglet **Annotation**, en haut de l'Explorer. Nous commencerons par créer les annotations pour le mécanisme externe.
 
 Sélectionnons tout d'abord le Stator. Pour cet exercice, seul le titre de l'annotation ainsi que son tag seront changés. N'hésitez pas à aller plus loin si vous le souhaitez: _pourquoi ne pas essayer de passer vos annotations en Extended et y ajouter des descriptions ?_
 
-<img src="/assets/img/doc/AnimatedTour_Exo_23.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_23.jpg" alt="illustration Media Voyager" width="1683" height="806" loading="lazy" />
 
 En cliquant sur l'icône "Créer", puis sur le stator, une annotation se crée. Dans ses paramètres, nous changeons son titre pour "Stator", et indiquons son Tag en "Mécanisme Extérieur". 
 
