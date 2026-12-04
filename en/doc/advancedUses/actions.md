@@ -1,293 +1,109 @@
 ---
-title: Using eCorpus Tools
-description: Learn to use the Tools and settings of DPO-Voyager
-rank: 8
+title: Creating actions
+description: Play animations, sounds or state changes on a click, on load or during a tour
+rank: 9
 ---
 
-## Learning to use the Tools and settings of a DPO-Voyager scene
+# Creating actions
 
-Not to be confused with the scene editing settings, **the tools and settings form a set of features** available to the user both in editing mode and in **viewing mode**.
+An **action** makes something happen in the scene when an event occurs: play a model's animation when it's clicked, start an audio track when an annotation opens, show an annotation at a guided tour step…
 
-With them, you can, among other things, change the camera's point of view (switch from a perspective to an orthographic view), modify the scene's lighting, slice the model along an axis, or measure it with a ruler tool.
-
-
-
+Actions are created in Voyager Story's {% include sv_button.html name="Action" icon="tape" %} task, and belong to a **model**: each model of the scene has its own list of actions.
 
 ### Summary
 
-* [Understanding scene tools and settings](#understanding-what-a-scenes-tools-and-settings-are)
-* [List of available tools](#the-view-tool)
-    * [The View tool](#the-view-tool)
-        * [Creating an orthophoto](#creating-an-orthophoto-with-the-view-tool)
-    * [The Texture tool](#the-material-tool)
-    * [The Environment tool](#the-environment-tool)
-    * [The Lighting tool](#the-lights-tool)
-    * [The Measurement tool](#the-measurement-tool)
-        * [Changing a scene's units of measurement](#changing-a-scenes-units-of-measurement)
-    * [The Slice tool](#the-slice-tool)
+* [Creating an action](#creating-an-action)
+* [The trigger](#the-trigger)
+* [The action type](#the-action-type)
+    * [Playing an animation](#playing-an-animation)
+    * [Playing a sound](#playing-a-sound)
+    * [Showing or hiding an annotation](#showing-or-hiding-an-annotation)
+    * [Changing the scene's state](#changing-the-scenes-state)
+    * [Enabling or disabling another action](#enabling-or-disabling-another-action)
+* [Good to know](#good-to-know)
 
-### Understanding what a scene's tools and settings are
+## Creating an action
 
-These **non-destructive** tools are used to quickly change a scene's display settings, such as the camera's point of view (switching from a perspective to an orthographic viewpoint), the environment, or the lighting.
+1. Open the scene in edit mode, then select a **model** in the "**Navigator**". As long as no model is selected, the task shows "Please select a model node to edit its actions."
+2. Click the "**Action**" task in the top bar.
+3. Click "**Create**". An action named "Action0" shows in the list, with its type and trigger ("PlayAnimation/OnClick" by default).
 
-They have the advantage of being easily accessible, while also offering the possibility of being **staged during a guided tour**. **Be aware** that not all features can be animated in a guided tour. These specifics are noted for each function in the tools listed below.
+<img class="shot" src="/assets/img/doc/Actions_01_en.webp" alt="Voyager Story's Action task: an action that plays the model's animation on click" width="1440" height="900" loading="lazy" />
 
-Generally speaking, most of the functions found in these settings can also be found in the scene settings within DPO-Voyager's editing mode.
+Select an action in the list to show its settings, below it:
 
-* **Changing the scene settings in DPO-Voyager editing mode** and saving those changes will modify the default display of your scene.
+<img class="shot-small" src="/assets/img/doc/Actions_02_en.webp" alt="An action's settings: Name, Trigger, Type, Style, Speed, Animation, ClampOnEnd and Enabled" width="318" height="573" loading="lazy" />
 
-* **Changing the scene display settings from the settings icon** will not change the default display values of your scene. The changes will therefore be local and will be replaced by the default values as soon as the page is refreshed in your browser.
+* **Name**: the action's name, shown in the list;
+* **Trigger**: the event that triggers the action (see below);
+* **Type**: what the action does (see below). The settings that follow depend on the type;
+* **Enabled**: a disabled action doesn't trigger. Other actions can enable or disable it.
 
-<img class="shot" src="/assets/img/doc/Tools_01_en.webp" alt="The viewer with its tool bar open on the View tool" width="1440" height="900" loading="lazy" />
+The "**Delete**" button deletes the selected action. Like the rest of the scene, click "**Save**" to keep your actions.
 
-To **bring up these tools**, simply click the corresponding icon on the left side of the Explorer.
+## The trigger
 
-### The View tool
+| Trigger | The action runs… | Related settings |
+|---|---|---|
+| **OnClick** | when the visitor clicks the model | |
+| **OnLoad** | when the scene loads | |
+| **OnAnnotation** | when the visitor opens an annotation | **AnnotationT**: the annotation |
+| **OnTourStep** | when a guided tour reaches a step | **Tour** and **TourStep**: the tour and the step |
+| **OnActionEnd** | when another action ends | **Action**: the action it follows |
+| **OnActionBegin** | when another action begins | **Action**: the action it goes with |
 
-|Function| Sub-function| Description | Animatable in Guided Tours |
-|:----------|----------|----------|-----------:|
-|**Projection**| Perspective| Reproduces the human eye's point of view: distant objects appear smaller| No|
-| | Orthographic| No notion of depth, objects are seen at the same scale| No|
-|**View**| Front| Reorients the point of view to the front of the scene| No|
-| | Back| Reorients the point of view to the back of the scene| No|
-| | Left| Reorients the point of view to the left of the scene| No|
-| | Right| Reorients the point of view to the right of the scene| No|
-| | Top| Reorients the point of view above the scene| No|
-| | Bottom| Reorients the point of view below the scene| No|
-|**Center**| Center| Recenters the view on the scene's models| No|
+*OnActionEnd* and *OnActionBegin* chain actions: for example, a second animation that starts when the first one ends.
 
-**Note** the points of view are fixed relative to the **scene**. If your object does not appear at the correct angle when you select a specific view, it means the object is poorly oriented relative to the scene.
+## The action type
 
-To **reorient the object**, select the model in the Navigator, then click the **Pose** button at the top of its Settings. To learn more, you can consult [this guide](../tutorials/import).
+### Playing an animation
 
-#### Creating an orthophoto with the View tool
+**PlayAnimation** plays an animation stored in the model's file. Animations are made in 3D software (Blender, for example) and exported with the model as .glb: see [Preparing your 3D model](models/model.html).
 
-You can **create orthophotos** with a DPO-Voyager scene using the View tool described above.
+* **Animation**: the animation to play, among the model's;
+* **Style**: *Single* plays it once, *PingPong* plays it forward then backward, *Loop* repeats it;
+* **Speed**: the playback speed (1 = normal speed);
+* **ClampOnEnd** (*Single* style only): leaves the model as it is at the end of the animation, instead of going back to its starting position.
 
-<img class="shot" src="/assets/img/doc/Tools_02_en.webp" alt="View tool: projection and viewpoints" width="962" height="101" loading="lazy" />
+A looping animation that is already playing isn't restarted by a new trigger.
 
-To do this, enable the toolbar in the scene Editing mode. Then go to the settings of the **View** tool.
+### Playing a sound
 
-<img class="shot" src="/assets/img/doc/Tools_03_en.webp" alt="View tool in orthographic projection" width="962" height="101" loading="lazy" />
+**PlayAudio** plays one of the scene's audio elements (see [Adding audio](../tutorials/audio.html)).
 
-By default, the projection is set to **Perspective**. Click on **Orthographic** right next to the Perspective button.
+* **Audio**: the audio element to play;
+* **SyncWith**: an animation to keep the sound in sync with.
 
-Once in orthographic projection, select the desired view (from the 5 available).
+Browsers block sounds that start without an action from the visitor: a sound isn't played by the *OnLoad* trigger. Story also warns that a sound triggered by *OnLoad* or *OnTourStep* is an accessibility problem.
 
-<img class="shot-small" src="/assets/img/doc/Tools_04_en.webp" alt="Capture panel, Take Screenshot button" width="318" height="573" loading="lazy" />
+### Showing or hiding an annotation
 
-Then go to the **"Capture"** tab at the top of the Explorer. Click **"Capture"** to take a screenshot of the desired orthographic view.
+**ShowAnnotation**, **HideAnnotation** and **ToggleAnnotation** show, hide or toggle the annotations chosen in the **Annotation** setting.
 
-<img class="shot-small" src="/assets/img/doc/Tools_05_en.webp" alt="Capture panel after the shot, Download button" width="318" height="573" loading="lazy" />
+### Changing the scene's state
 
-Once the screenshot is taken, a preview will appear at the bottom of the tab. If the resulting image does not suit you, repeat the process until you obtain the desired photo.
+**StateChange** applies a *state*: a set of changes to the scene's settings (a model's visibility, material, position…), played as a transition.
 
-Once satisfied with your capture, click the **"Download"** button to download the resulting image.
+<img class="shot" src="/assets/img/doc/Actions_03_en.webp" alt="A StateChange action: the states panel opens below the 3D view" width="1440" height="900" loading="lazy" />
 
-**Be careful**: it is not necessary to click "Save" during this process. This operation is only useful if you want the screenshot to become the thumbnail of your scene.
+When the *StateChange* type is chosen, the states panel opens below the 3D view:
 
-### The Material tool
+* "**Record**" starts recording: make your changes to the scene, then click "**Record**" again; the differences become a new state;
+* "**View**" applies the selected state, to check it;
+* "**Default State**" brings the scene back to its original state;
+* "**Delete**" deletes the selected state.
 
-<img class="shot" src="/assets/img/doc/Tools_06_en.webp" alt="Material tool and its materials" width="962" height="101" loading="lazy" />
+Then pick the state to apply in the action's **State** setting.
 
-|Function| Sub-function| Description | Animatable in Guided Tours |
-|:----------|----------|----------|-----------:|
-|**Texture**| Default| Displays your object according to the display settings of its source file| Yes|
-| | Clay| Displays your object with a rendering that mimics the visual properties of clay| Yes|
-| | X-ray| Displays your object as transparent, mimicking a "ghostly" look| Yes|
-| | Normals| Displays your object by coloring it according to how light interacts with it ([see advanced guide](models/model))| Yes|
-| | Wireframe| Displays your object as transparent, only the model's 3D mesh is visible| Yes|
+For changes tied to the steps of a guided tour, Story recommends using the tour's own steps instead (see [Animated guided tours](animatedtours.html)): a *StateChange* triggered by *OnTourStep* can have unexpected effects.
 
-**Be aware** that Materials can only be animated through the Texture tool. An object's "Shader" setting, which fulfills a function similar to the Texture tool, cannot be animated.
+### Enabling or disabling another action
 
-#### Default material
+**EnableAction** and **DisableAction** enable or disable the action chosen in the **ActionTarget** setting. For example, an animation can disable clicks on the model while it plays, and another action, triggered by *OnActionEnd*, enable them again at the end.
 
-<img class="shot-small" src="/assets/img/doc/Tools_07.webp" alt="The statue with its default material" width="600" height="750" loading="lazy" />
+## Good to know
 
-Displays the scene's 3D models with the same material information as the source .glb files.
-
-It is the only material in the list that displays so-called "Albedo" texture information.
-
-#### Clay material
-
-<img class="shot-small" src="/assets/img/doc/Tools_08.webp" alt="The statue with the Clay material" width="600" height="750" loading="lazy" />
-
-Displays the scene's 3D models with a material that mimics the visual properties of clay.
-
-Widely used in 3D sculpture, this material makes it possible to assess the quality of the model's surface.
-
-An object's Albedo texture can sometimes be misleading. It is said to "fake", to mimic volume information that the model does not actually incorporate.
-
-Its absence therefore makes it possible to appreciate the proper definition of the volumes and their true interaction with the scene's lights.
-
-#### X-ray material
-
-<img class="shot-small" src="/assets/img/doc/Tools_09.webp" alt="The statue with the X-Ray material" width="600" height="750" loading="lazy" />
-
-Displays the scene's 3D models with a semi-transparent material, mimicking a "ghostly" visual appearance.
-
-It is mainly useful for staging aspects of Guided Tours, to represent a scanner effect, for example.
-
-#### Normal material
-
-<img class="shot-small" src="/assets/img/doc/Tools_10.webp" alt="The statue with the Normals material" width="600" height="750" loading="lazy" />
-
-Displays the scene's 3D models with a material that shows the normals in a visual form.
-
-This material is useful for checking that a Normal Map is properly present in your objects. As a reminder, a Normal Map makes it possible to artificially add surface micro-details without touching the object's geometry. If you wish, you can learn more by following [this guide](models/model).
-
-#### Wireframe material
-
-<img class="shot-small" src="/assets/img/doc/Tools_11.webp" alt="The statue in Wireframe: a dense mesh looks solid" width="600" height="750" loading="lazy" />
-
-Displays the scene's 3D models with a transparent material, showing only the edges and vertices of the 3D meshes.
-
-**Be careful**: since this material is based on your 3D model's mesh, it may not have the expected effect if your object's mesh is too dense.
-
-In the example of the Nu au Fardeau, the object's mesh is so dense that the Wireframe material gives it a solid appearance. You have to zoom in more than reasonably to see the edges and vertices appear.
-
-For comparison, here is how the Wireframe material behaves with another model, with a lighter mesh:
-
-<p class="shot-pair"><img class="shot-small" src="/assets/img/doc/Tools_12.webp" alt="A model with a lighter mesh, default material" width="500" height="600" loading="lazy" /> <img class="shot-small" src="/assets/img/doc/Tools_13.webp" alt="The same model in Wireframe" width="500" height="600" loading="lazy" /></p>
-
-### The Environment tool
-
-<img class="shot" src="/assets/img/doc/Tools_14_en.webp" alt="Environment tool: background, grid, floor and environment map" width="962" height="101" loading="lazy" />
-
-This tool focuses mainly on the scene's environment, that is, **the space surrounding the imported models**.
-
-It therefore serves to showcase them properly, and can be modified to match established graphic charters.
-
-|Function| Sub-function| Description | Animatable in Guided Tours |
-|:----------|----------|----------|-----------:|
-|**Background**| Solid| Colors the background with a solid color. Only color 1 is used for this change| No|
-| | Linear| Colors the background with a horizontal gradient. Color 1 is at the bottom, color 2 is at the top.| No|
-| | Radial| Colors the background with a radial gradient. Color 1 is at the center, color 2 is on the outside| No|
-| | Color 1| Allows you to change the primary background color| **Yes** - Option: _Background_|
-| | Color 2| Allows you to change the secondary background color| **Yes** - Option: _Background_|
-|**Grid**| Grid| Displays a grid as the scene's floor. The square to its right represents its color setting| No|
-|**Floor**| Floor| Displays a radial gradient as the scene's floor. The square to its right represents its color setting| No|
-|**Env Map**| Env Map| Allows you to change the scene's Environment Map. It determines the metallic reflections adopted by objects with a Metallic value greater than 0| No|
-
-### The Lights tool
-
-<img class="shot" src="/assets/img/doc/Tools_15_en.webp" alt="Lights tool: intensity, color and light selection" width="962" height="159" loading="lazy" />
-
-As its name suggests, this tool allows you to modify the lighting settings present in the scene. By default, a Voyager scene includes 4 lights, based on the principles of photo studio lighting, described below.
-
-**Note** the lights follow the camera's movements. For example, the secondary light oriented to the left will always illuminate the left of the Explorer, regardless of whether you are viewing the front or the back of the object.
-
-|Function| Sub-function| Description | Animatable in Guided Tours |
-|:----------|----------|----------|-----------:|
-|**Lighting**| Main| Allows you to adjust the intensity and color of the scene's main light| **Yes** - Option: _Lights_|
-| | Fill 1| Allows you to adjust the intensity and color of the right-oriented secondary light of the scene| **Yes** - Option: _Lights_|
-| | Fill 2| Allows you to adjust the intensity and color of the left-oriented secondary light of the scene| **Yes** - Option: _Lights_|
-| | Backlight| Allows you to adjust the intensity and color of the scene's Rim light| **Yes** - Option: _Lights_|
-
-#### Main lighting
-
-The **Main light**, also called the **Key Light**, is the most important in the scene. It is the one that emits the most light. It is always placed in front of the camera.
-
-Generally, its color is white, so as not to influence the actual color of the illuminated object. A main light can be colored to give the scene specific moods (e.g., blue to recreate a day-for-night effect).
-
-#### Secondary lighting
-
-The **Secondary light**, also called the **Fill Light**, is an optional but favored light. It is traditionally placed toward the front of the subject, oriented to the left or the right.
-
-Their role is to complement the area of light emitted by the main light. They are often slightly colored to create softer, more interesting shadows in photography.
-
-Here, DPO-Voyager scenes are by default composed of two secondary lights. Fill #1 is oriented to the right of the screen, whereas Fill #2 is oriented to the left of the screen.
-
-It is customary to use warm colors for these lights, or to alternate a warm color on one side and a cool color on the other.
-
-#### Backlighting
-
-The **Backlight**, also called the **Rim Light**, is the most optional of all the lights presented. Traditionally placed behind the subject, they serve to create a halo of light on its contours in order to showcase it.
-
-In the scene, the backlight is placed in the background, to the right of the screen.
-
-It is customary for this light to be colored so as not to contradict the Main Light. Cool colors are favored, to contrast with the generally warm colors of the Secondary Lights.
-
-### The Measurement tool
-
-<img class="shot" src="/assets/img/doc/Tools_16_en.webp" alt="Measure tool, off" width="962" height="97" loading="lazy" />
-
-The measurement tool allows you to **measure the distance between two points selected in the scene**. How it works is described below.
-
-|Function| Sub-function| Description | Animatable in Guided Tours |
-|:----------|----------|----------|-----------:|
-|Measurement| Activation| Enables the ability to measure a distance between two points defined by the user| No|
-
-To use this tool, first select it from the list of Tool settings.
-
-<img class="shot" src="/assets/img/doc/Tools_17_en.webp" alt="Measure tool on" width="1440" height="900" loading="lazy" />
-
-Then, click the "Off" button to switch it to "On".
-
-As long as the Measurement tool is active, you will be able to click on any part of the scene, as long as you land on a visible 3D model.
-
-<img class="shot-small" src="/assets/img/doc/Tools_18_en.webp" alt="A first measuring point on the statue" width="440" height="560" loading="lazy" />
-
-The first click will place a first point in the form of a pin.
-
-<img class="shot-small" src="/assets/img/doc/Tools_19_en.webp" alt="The distance measured between two points" width="440" height="560" loading="lazy" />
-
-Following the same logic, the second click will place a second point, which will cause a line to appear between the first and last point.
-
-For now, **there cannot be more than one distance displayed**. A third click will erase the previous points and create a new one.
-
-The units of measurement displayed by the distance are tied to the scene's **Global Unit** setting.
-
-##### Changing a scene's units of measurement
-
-To **change this unit of measurement**, select a model in the Navigator, on the left of the Explorer, then click the **"Pose"** button at the top of its Settings: the units are set in the panel that opens.
-
-<img class="shot-small" src="/assets/img/doc/Tools_26_en.webp" alt="Pose panel: global units and item units" width="318" height="276" loading="lazy" />
-
-A tab will then appear at the bottom left of the Explorer. Click the arrow in the container of the Global Units setting.
-
-### The Slice tool
-
-<img class="shot" src="/assets/img/doc/Tools_20_en.webp" alt="Slice tool on" width="1440" height="900" loading="lazy" />
-
-Last on the list, but by no means least, the Slice tool allows you to **section a 3D model along a given axis**. One part of the model remains intact while the other disappears. The hole in the model created by the slice is filled in and automatically colored blue.
-
-**As a reminder**: these settings are non-destructive. Using the Slice tool will not affect your 3D file's mesh, only its display. You can therefore use the Slice tool without fear of altering your source model.
-
-|Function| Sub-function| Description | Animatable in Guided Tours |
-|:----------|----------|----------|-----------:|
-|**Slice Tool**| Slice Tool| Enables the activation of the Tool. One of the three axes will always be selected by default| **Yes** - Option: _Slicer_|
-|**Axis**| X| Slices your models along their width| **Yes** - Option: _Slicer_|
-| | Y| Slices your models along their height| **Yes** - Option: _Slicer_|
-| | Z| Slices your models along their depth| **Yes** - Option: _Slicer_|
-
-**Note**: you can reverse the direction of the slice by clicking again on the desired axis.
-
-**Important** You can choose which object is affected by this tool or not. This choice is made in the object's settings under the Material category: **SlicerEnabled**.
-
-#### The X Axis
-
-<img class="shot" src="/assets/img/doc/Tools_22_en.webp" alt="Slicing along the X axis" width="960" height="900" loading="lazy" />
-
-Assuming the object is placed in the same orientation as the scene: slices the object along an X axis, representing here the length (left/right).
-
-**Note**: you can reverse the direction of the slice by clicking again on the desired axis.
-
-#### The Y Axis
-
-<img class="shot" src="/assets/img/doc/Tools_23_en.webp" alt="Slicing along the Y axis" width="960" height="900" loading="lazy" />
-
-Assuming the object is placed in the same orientation as the scene: slices the object along a Y axis, representing here the height (top/bottom).
-
-**Note**: you can reverse the direction of the slice by clicking again on the desired axis.
-
-#### The Z Axis
-
-<img class="shot" src="/assets/img/doc/Tools_24_en.webp" alt="Slicing along the Z axis" width="960" height="900" loading="lazy" />
-
-Assuming the object is placed in the same orientation as the scene: slices the object along a Z axis, representing here the depth (front/back).
-
-**Note**: you can reverse the direction of the slice by clicking again on the desired axis.
-
-
-* [Return to the top of the page](#learning-to-use-the-tools-and-settings-of-a-dpo-voyager-scene)
+* Clicking an annotation doesn't trigger the *OnClick* actions of the model it sits on, and the measure tool suspends them while it's on.
+* During a guided tour, the *OnClick* and *OnAnnotation* triggers are ignored: the tour drives the scene. When the tour moves to the next step, running animations jump to their end.
+* If the annotation of an *OnAnnotation* trigger has a saved view, the action waits for the camera to finish moving.
+* The Action task's interface isn't translated: its labels stay in English.

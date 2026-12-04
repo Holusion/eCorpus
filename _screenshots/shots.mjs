@@ -101,6 +101,20 @@ const toolbar = page => around(page, [page.locator("sv-tool-bar .sv-blue-bar").f
 /** the statue, without the tool bar */
 const statue = rect(420, 50, 600, 750);
 
+/** The Action task on the biface, whose model carries an animation, with a new action selected */
+const ACTIONS = "02_Inrap_Biface Acheuleen";
+async function newAction(page, lang) {
+  await voyager(page, ACTIONS, lang);
+  await page.locator("sv-node-tree .ff-header").filter({ has: page.locator(".sv-icon-model") }).first().click();
+  await page.waitForTimeout(600);
+  await task(page, "Action");
+  await page.locator("sv-task-panel ff-button[icon=create]").click();
+  await page.waitForTimeout(800);
+  // the action's selects, in order: Trigger, Type, then the type's own (Style, Animation for an animation)
+  const order = { Trigger: 0, Type: 1, Style: 2, Animation: 3 };
+  return name => ({ locator: () => null, select: page.locator("sv-task-panel sv-property-view select").nth(order[name]) });
+}
+
 async function openArticle(page, lang) {
   await voyager(page, RICH, lang);
   await task(page, "Articles");
@@ -973,4 +987,34 @@ export default [
   })),
   // AnimatedTour_Exo_08/14/15/16/18/23/24/25 show the exercise half-way (materials, slices, transforms):
   // not recaptured, they keep their images.
+
+  //////////////////////// advancedUses/actions: Story's Action task ////////////////////////
+  {
+    name: "Actions_01",
+    async run(page, { lang }) {
+      const prop = await newAction(page, lang);
+      await prop("Animation").select.selectOption({ index: 1 });
+      await page.waitForTimeout(600);
+      await blur(page);
+    },
+  },
+  {
+    name: "Actions_02",
+    async run(page, { lang }) {
+      const prop = await newAction(page, lang);
+      await prop("Animation").select.selectOption({ index: 1 });
+      await page.waitForTimeout(600);
+      await blur(page);
+      return around(page, "sv-task-panel", 0);
+    },
+  },
+  {
+    name: "Actions_03",
+    async run(page, { lang }) {
+      const prop = await newAction(page, lang);
+      await prop("Type").select.selectOption({ label: "StateChange" });
+      await page.waitForTimeout(1500);
+      await blur(page);
+    },
+  },
 ];

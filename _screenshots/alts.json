@@ -107,7 +107,10 @@
   "AnimatedTour_Exo_21": "Barre d'outils de l'éditeur de visite, bouton « Metre à jour »",
   "AnimatedTour_Exo_22": "Barre des tâches de Voyager Story, tâche Annotations active",
   "AnimatedTour_Exo_19": "Paramètres de la clef : position Z à 0,5",
-  "AnimatedTour_Exo_20": "Paramètres de la clef : rotation Z à 45"
+  "AnimatedTour_Exo_20": "Paramètres de la clef : rotation Z à 45",
+  "Actions_01": "Tâche Action de Voyager Story : une action qui joue l'animation du modèle au clic",
+  "Actions_02": "Paramètres d'une action : Name, Trigger, Type, Style, Speed, Animation, ClampOnEnd et Enabled",
+  "Actions_03": "Action de type StateChange : le panneau des états s'ouvre sous la vue 3D"
  },
  "en": {
   "Account_Connect_01": "eCorpus login page, with the username and password filled in",
@@ -217,6 +220,9 @@
   "AnimatedTour_Exo_21": "Tour editor toolbar, Update button",
   "AnimatedTour_Exo_22": "Voyager Story's task bar, with the Annotations task active",
   "AnimatedTour_Exo_19": "The key's settings: Z position at 0.5",
-  "AnimatedTour_Exo_20": "The key's settings: Z rotation at 45"
+  "AnimatedTour_Exo_20": "The key's settings: Z rotation at 45",
+  "Actions_01": "Voyager Story's Action task: an action that plays the model's animation on click",
+  "Actions_02": "An action's settings: Name, Trigger, Type, Style, Speed, Animation, ClampOnEnd and Enabled",
+  "Actions_03": "A StateChange action: the states panel opens below the 3D view"
  }
 }

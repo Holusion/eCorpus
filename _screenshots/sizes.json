@@ -71,6 +71,60 @@
   "encoding": "palette 128",
   "bytes": 4074
  },
+ "Actions_01": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 78232
+ },
+ "Actions_01_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 77212
+ },
+ "Actions_02": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 9324
+ },
+ "Actions_02_en": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 9314
+ },
+ "Actions_03": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 64852
+ },
+ "Actions_03_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 63776
+ },
  "AdminSettings_01": {
   "css": [
    1440,
