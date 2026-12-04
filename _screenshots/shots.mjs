@@ -48,6 +48,23 @@ async function uploadSelected(page, lang) {
 const RICH = "Calice_8K";
 /** The scene of the audio tutorial: a French narration */
 const AUDIO = "Monument_aux_masques";
+/** The scene of the tools page: the Nu au fardeau statue */
+const TOOLS = "Nu_au_fardeau_CSAKY";
+/** The animated tours exercise: the lock, built from the models of /assets/3d/ExerciceTuto.zip */
+const LOCK = "Exercice_serrure";
+const LOCK_DIR = path.join(MODELS, "lock");
+const LOCK_MODELS = [["Lock_Stator.glb", "Stator"], ["Lock_Panneton_Barillet.glb", "Barillet"], ["Lock_Goupille1.glb", "Goupille 1"],
+  ["Lock_ContreGoupille1.glb", "Contre-goupille 1"], ["Lock_Ressort1.glb", "Ressort 1"]];
+
+/** Opens Story's Import menu with a file in it */
+async function importMenu(page, file) {
+  await page.locator("sv-navigator-panel ff-button", { hasText: "Import" }).first().click();
+  const chooser = page.waitForEvent("filechooser");
+  await page.locator("story-import-menu .add-files button").first().click();
+  await (await chooser).setFiles(file);
+  await page.locator("story-import-menu .status").filter({ hasText: /^(Envoyé|Sent)$/ }).first().waitFor({ timeout: 60000 });
+  await page.waitForTimeout(400);
+}
 
 /** Selects an annotation in the Annotations task's list; the camera moves to its view */
 async function annotation(page, t, fr, en) {
@@ -63,6 +80,26 @@ async function audioScene(page, lang, opts = {}) {
   await page.waitForTimeout(800);
   await blur(page);
 }
+
+/** Explorer of the tools page's scene with its tool bar open on a tool */
+async function tool(page, lang, label, { edit = false } = {}) {
+  await voyager(page, TOOLS, lang, { edit });
+  await page.locator(".sv-main-menu ff-button[icon=tools]").click();
+  await page.waitForTimeout(600);
+  if (label) await page.locator("sv-tool-bar").getByText(label).filter({ visible: true }).first().click();
+  await page.waitForTimeout(800);
+  await blur(page);
+}
+/** Clicks an option of the open tool */
+async function option(page, label) {
+  const b = page.locator("sv-tool-bar ff-button").filter({ hasText: label }).filter({ visible: true }).first();
+  await b.click({ timeout: 5000 }).catch(() => b.click({ force: true }));
+  await page.waitForTimeout(1200);
+  await blur(page);
+}
+const toolbar = page => around(page, [page.locator("sv-tool-bar .sv-blue-bar").first(), page.locator("sv-tool-bar .sv-blue-bar").last()], 0);
+/** the statue, without the tool bar */
+const statue = rect(420, 50, 600, 750);
 
 async function openArticle(page, lang) {
   await voyager(page, RICH, lang);
@@ -132,6 +169,44 @@ export default [
       meta.collection = { ...meta.collection, titles: { FR: "Monument aux quatre-vingts masques, Armand Bloch, 1913", EN: "Monument with eighty masks, Armand Bloch, 1913" } };
       const put = await api(page, "PUT", `/scenes/${AUDIO}/scene.svx.json`, doc, { "Content-Type": "application/si-dpo-3d.document+json" });
       if (!put.ok()) throw new Error(`svx PUT ${put.status()}`);
+    },
+  },
+
+  {
+    name: "prep:lock-scene",
+    prep: true,
+    async run(page, { lang }) {
+      if (!(await api(page, "GET", `/scenes/${LOCK}`, undefined, { Accept: "application/json" })).ok()) {
+        await ui(page, "/ui/upload", lang);
+        await page.locator("upload-manager input[type=file]").setInputFiles(path.join(LOCK_DIR, "Lock_Key.glb"));
+        await page.waitForFunction(() => document.querySelector("#sceneName")?.value?.length > 0, null, { timeout: 60000 });
+        await page.waitForTimeout(1500);
+        await page.locator("#sceneName").fill(LOCK);
+        await page.getByRole("button", { name: "créer une scène" }).click();
+        for (let i = 0; i < 60 && !(await api(page, "GET", `/scenes/${LOCK}/scene.svx.json`)).ok(); i++) await page.waitForTimeout(1000);
+        await page.waitForTimeout(4000);
+      }
+      const names = async () => (await (await api(page, "GET", `/scenes/${LOCK}/scene.svx.json`)).json()).nodes.map(n => n.name);
+      for (const [file, name] of LOCK_MODELS) {
+        if ((await names()).includes(name)) continue;
+        await voyager(page, LOCK, lang);
+        await importMenu(page, path.join(LOCK_DIR, file));
+        const input = page.locator("story-import-menu .panel input[type=text]");
+        await input.fill(name);
+        await page.locator("story-import-menu .optimize input").uncheck();
+        await page.locator("story-import-menu button", { hasText: /^(Importer le modèle|Import Model)$/ }).click();
+        await page.locator("story-import-menu .menu").waitFor({ state: "detached", timeout: 120000 }).catch(() => {});
+        await page.waitForTimeout(3000);
+        await page.locator("sv-task-bar ff-button.sv-save-button").click();
+        await page.waitForTimeout(3000);
+        console.log("  imported", name, (await names()).includes(name));
+      }
+      // the key's node: name it like the others
+      const doc = await (await api(page, "GET", `/scenes/${LOCK}/scene.svx.json`)).json();
+      let changed = false;
+      for (const n of doc.nodes) if (n.model !== undefined && /key/i.test(n.name) && n.name !== "Clef") { n.name = "Clef"; changed = true; }
+      if (changed) await api(page, "PUT", `/scenes/${LOCK}/scene.svx.json`, doc, { "Content-Type": "application/si-dpo-3d.document+json" });
+      await markAllRead(page);
     },
   },
 
@@ -657,6 +732,93 @@ export default [
     name: "UserManagement",
     async run(page, { lang }) {
       await ui(page, "/ui/admin/users", lang);
+    },
+  },
+
+  //////////////////////// advancedUses/tools (and actions, its copy) ////////////////////////
+  { name: "Tools_01", async run(page, { lang }) { await tool(page, lang, /^(Vue|View)$/); } },
+  { name: "Tools_02", async run(page, { lang }) { await tool(page, lang, /^(Vue|View)$/); return toolbar(page); } },
+  { name: "Tools_03", async run(page, { lang }) { await tool(page, lang, /^(Vue|View)$/); await option(page, /^(Orthographique|Orthographic)$/); return toolbar(page); } },
+  ...[["Tools_04", "Take Screenshot", false], ["Tools_05", /^(Télécharger|Download)$/, true]].map(([name, button, take]) => ({
+    name,
+    async run(page, { lang }) {
+      await voyager(page, TOOLS, lang);
+      await task(page, "Capture");
+      if (take) { await page.getByText("Take Screenshot", { exact: true }).click(); await page.waitForTimeout(2500); }
+      await page.locator("sv-task-panel").getByText(button).first().hover();
+      return around(page, "sv-task-panel", 0);
+    },
+  })),
+  { name: "Tools_06", async run(page, { lang }) { await tool(page, lang, /^(Texture|Material)$/); return toolbar(page); } },
+  ...[["Tools_07", /^(Defaut|Défaut|Default)$/], ["Tools_08", /^(Argile|Clay)$/], ["Tools_09", /^(Rayons X|X-Ray|XRay)$/], ["Tools_10", /^(Normales|Normals)$/], ["Tools_11", /^(Fil de fer|Wireframe)$/]].map(([name, material]) => ({
+    name,
+    shared: true,
+    async run(page, { lang }) { await tool(page, lang, "Texture"); await option(page, material); return statue; },
+  })),
+  ...[["Tools_12", /^(Defaut|Défaut|Default)$/], ["Tools_13", /^(Fil de fer|Wireframe)$/]].map(([name, material]) => ({
+    name,
+    shared: true,
+    // a lighter mesh than the statue's
+    async run(page, { lang }) {
+      await voyager(page, NEW, lang, { edit: false });
+      await page.locator(".sv-main-menu ff-button[icon=tools]").click();
+      await page.locator("sv-tool-bar").getByText("Texture").first().click();
+      await option(page, material);
+      return rect(470, 150, 500, 600);
+    },
+  })),
+  { name: "Tools_14", async run(page, { lang }) { await tool(page, lang, /^(Environnement|Environment)$/); return toolbar(page); } },
+  { name: "Tools_15", async run(page, { lang }) { await tool(page, lang, /^(Éclairage|Light|Lights|Lighting)$/); return toolbar(page); } },
+  { name: "Tools_16", async run(page, { lang }) { await tool(page, lang, /^(Mesure|Measure|Tape)$/); return toolbar(page); } },
+  {
+    name: "Tools_17",
+    async run(page, { lang }) { await tool(page, lang, /^(Mesure|Measure|Tape)$/); await option(page, /^Off$/); },
+  },
+  ...[["Tools_18", 1], ["Tools_19", 2]].map(([name, clicks]) => ({
+    name,
+    async run(page, { lang }) {
+      await tool(page, lang, /^(Mesure|Measure|Tape)$/);
+      await option(page, /^Off$/);
+      await page.mouse.click(745, 520); await page.waitForTimeout(800);
+      if (clicks > 1) { await page.mouse.click(700, 180); await page.waitForTimeout(1200); }
+      await page.mouse.move(1300, 400);
+      return rect(520, 100, 440, 560);
+    },
+  })),
+  {
+    name: "Tools_26",
+    async run(page, { lang }) {
+      await voyager(page, TOOLS, lang);
+      await page.locator("sv-node-tree .ff-header").filter({ has: page.locator(".sv-icon-model") }).first().click();
+      await page.waitForTimeout(600);
+      await page.locator(".sv-pose-button").click();
+      await page.waitForTimeout(1500);
+      await page.locator("sv-pose-task-view sv-property-view").filter({ hasText: /Global Units/ }).first().hover();
+      return span(page, "sv-task-panel", page.locator("sv-pose-task-view sv-property-view").last(), 6);
+    },
+  },
+  { name: "Tools_20", async run(page, { lang }) { await tool(page, lang, /^(Coupe|Slice)$/); await option(page, /^Off$/); } },
+  ...[["Tools_22", "X"], ["Tools_23", "Y"], ["Tools_24", "Z"]].map(([name, axis]) => ({
+    name,
+    async run(page, { lang }) {
+      await tool(page, lang, /^(Coupe|Slice)$/);
+      await option(page, /^Off$/);
+      await option(page, new RegExp(`^${axis}$`));
+      return rect(240, 0, 960, 900);
+    },
+  })),
+
+  //////////////////////// advancedUses/setup ////////////////////////
+  {
+    name: "scene_node",
+    shared: true,
+    async run(page, { lang }) {
+      await voyager(page, NEW, lang);
+      const row = page.locator("sv-node-tree .ff-header").filter({ hasText: "VScene" }).first();
+      await row.click();
+      await page.mouse.move(700, 600);
+      const b = await row.boundingBox();
+      return rect(b.x, b.y, 106, b.height); // icon and label, for an inline image
     },
   },
 ];
