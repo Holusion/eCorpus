@@ -40,7 +40,7 @@ This format is free, it is defined by the Consotirum Khronos. Its documentation 
 
 The models use a PBR (*Physically Based Rendering*) system allowing renderings to be as photorealistic as possible.
 
-<img src="/assets/img/doc/gltf_maps.jpg" width="100%" alt="types de textures supportées sur gltf" />
+<img class="shot" src="/assets/img/doc/gltf_maps.jpg" alt="types de textures supportées sur gltf" width="1405" height="952" loading="lazy" />
 
 
 
@@ -105,7 +105,7 @@ To import a 3D model, please go to the tab bar at the very top of the applicatio
 
 * File> Import> Select the format corresponding to the model to import
 
-<img src="/assets/img/doc/ExportSTLtoGLB_01.jpg" width ="500" height="500" alt="illustration models" />
+<img class="shot-small" src="/assets/img/doc/ExportSTLtoGLB_01.jpg" alt="illustration models" width="500" height="470" loading="lazy" />
 
 
 ##### Add an add-on
@@ -286,7 +286,7 @@ Once your model is imported and edited on Blender, you can easily export it by f
 * Select the object(s) to export (Shift + Left click to add objects to your selection);
 * Go to File> Export> glTF 2.0 (.glb/.glft).
 
-<img src="/assets/img/doc/ExportSTLtoGLB_02.jpg" width ="500" height="500" alt="illustration models"/>
+<img class="shot-small" src="/assets/img/doc/ExportSTLtoGLB_02.jpg" alt="illustration models" width="500" height="470" loading="lazy" />
 
 #### If the GLB extension does not appear in the list
 
@@ -296,7 +296,7 @@ It is possible that the glTF extension does not appear in the list of formats av
 
 Once the glTF export button is clicked, a pop-up will appear asking you in which folder and under what name your file will be saved. You will also find export settings to the right of this new window.
 
-<img src="/assets/img/doc/ExportGLB_00.jpg" width ="300" height="700" alt="illustration models"/>
+<img class="shot-small" src="/assets/img/doc/ExportGLB_00.jpg" alt="illustration models" width="296" height="789" loading="lazy" />
 
 Here are the recommended settings for your GLB exports. 
 

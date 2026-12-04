@@ -7,7 +7,7 @@ rank: 10
 
 
 
-<img  src="/assets/img/doc/AR_nu_fardeau.jpg" title="3D model through Augmented Reality" class="fluid" alt="3D model through Augmented Reality">
+<img class="shot" src="/assets/img/doc/AR_nu_fardeau.jpg" alt="3D model through Augmented Reality" width="1333" height="750" loading="lazy" />
 
 The **Augmented Reality** (AR) feature allows for the overlay of a digital object into a real-world environment.
 
@@ -102,7 +102,7 @@ curl -L -XPUT -H "Authorization: Bearer ${TOKEN}" --data-binary @${FILENAME}.usd
 
 The scene will now offer an AR option for iOS devices with access to ARKit.
 
-<img  src="/assets/img/doc/AR.jpg" title="AR option enabled on mobile" class="fluid" alt="AR option enabled on mobile">
+<img class="shot-small" src="/assets/img/doc/AR.jpg" alt="AR option enabled on mobile" width="750" height="1086" loading="lazy" />
 
 
 ### Smartphone (Android)
@@ -202,4 +202,4 @@ curl -L -XPUT -H "Authorization: Bearer ${TOKEN}" --data-binary @${FILENAME}.usd
 
 The scene will now offer an AR option for Android mobiles with a compatible browser.
 
-<img  src="/assets/img/doc/AR.jpg" title="AR option enabled on mobile" class="fluid" alt="AR option enabled on mobile">
+<img class="shot-small" src="/assets/img/doc/AR.jpg" alt="AR option enabled on mobile" width="750" height="1086" loading="lazy" />

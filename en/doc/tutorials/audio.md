@@ -204,7 +204,7 @@ To do this, select the annotation to which you would like to add an audio elemen
 
 Click on the arrow in the **Audio** container, within the annotation parameters, to bring up a drop-down list containing the created audio elements. Then select the desired element.
 
-<img class="shot" src="/assets/img/doc/Audio_08.jpg" alt="illustration Media Voyager" width="802" height="507" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/Audio_08.jpg" alt="illustration Media Voyager" width="802" height="507" loading="lazy" />
 
 Once the annotation is saved, an audio playback bar should appear in the annotation.
 

@@ -213,7 +213,7 @@ Pour ce faire, sélectionnez l'annotation dans laquelle vous souhaiteriez ajoute
 
 Cliquer sur la flêche dans le conteneur **Audio**, dans les paramètres de l'annotation, pour faire apparaître une liste déroulante contenant les éléments audio créés. Sélectionnez ensuite l'élément voulu.
 
-<img class="shot" src="/assets/img/doc/Audio_08.jpg" alt="illustration Media Voyager" width="802" height="507" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/Audio_08.jpg" alt="illustration Media Voyager" width="802" height="507" loading="lazy" />
 
 Une fois l'annotation sauvegardé, une piste de lecture audio devrait s'afficher dans l'annotation.
 

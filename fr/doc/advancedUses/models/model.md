@@ -61,7 +61,7 @@ ndfort PLY (.PLY)](#a-partir-dun-format-ply)
 
 Les modèles utilisent un système de PBR (*Physically Based Rendering*) permettant des rendus aussi photoréalistes que possible.
 
-<img src="/assets/img/doc/gltf_maps.jpg" width="100%" alt="types de textures supportées sur gltf" />
+<img class="shot" src="/assets/img/doc/gltf_maps.jpg" alt="types de textures supportées sur gltf" width="1405" height="952" loading="lazy" />
 
 
 
@@ -126,7 +126,7 @@ Pour importer un modèle 3D, veuillez vous rendre dans la barre d'onglets tout e
 
 * File> Import> Sélectionner le format correspondant au modèle à importer
 
-<img src="/assets/img/doc/ExportSTLtoGLB_01.jpg" width ="500" height="500" alt="illustration models" />
+<img class="shot-small" src="/assets/img/doc/ExportSTLtoGLB_01.jpg" alt="illustration models" width="500" height="470" loading="lazy" />
 
 
 ##### Ajouter un add-on
@@ -305,7 +305,7 @@ Une fois votre modèle importé et édité sur Blender, vous pouvez l'exporter f
 * Selectionnez le ou les objets à exporter (Shift + clic Gauche pour ajouter des objets à votre sélection);
 * Allez dans File> Export> glTF 2.0 (.glb/.glft).
 
-<img src="/assets/img/doc/ExportSTLtoGLB_02.jpg" width ="500" height="500" alt="illustration models"/>
+<img class="shot-small" src="/assets/img/doc/ExportSTLtoGLB_02.jpg" alt="illustration models" width="500" height="470" loading="lazy" />
 
 #### Si l'extension GLB n'apparait pas dans la liste
 
@@ -315,7 +315,7 @@ Il est possible que l'extention glTF n'apparaisse pas dans la liste de format di
 
 Une fois le bouton d'export glTF cliqué, un pop-up apparaitra pour vous demander dans quel dossier et sous quel nom votre fichier sera enregistré. Vous trouverez également des paramètres d'export à droite de cette nouvelle fenêtre.
 
-<img src="/assets/img/doc/ExportGLB_00.jpg" width ="300" height="700" alt="illustration models"/>
+<img class="shot-small" src="/assets/img/doc/ExportGLB_00.jpg" alt="illustration models" width="296" height="789" loading="lazy" />
 
 Voici les paramètres recommandés pour vos exports en GLB. 
 
