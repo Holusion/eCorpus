@@ -252,15 +252,15 @@ Grâce à ce système, il est donc possible de **faire apparaitre ou disparaitre
 
 Dans un soucis de simplifier la création d'étape des Visites Guidées, toutes les fonctionnalités pouvant être prises en compte dans l'animation de ces-dernières ne sont pas activées par défaut. Par exemple, si vous souhaitez changer la couleur de votre modèle d'une étape à une autre, il vous faudra activer la fonction correspondante dans les **paramètres de visites guidées** au préalable.
 
-<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09.jpg" alt="Onglet Visites Guidées en surbrillance" width="1003" height="93" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09.webp" alt="Barre des tâches de Voyager Story, tâche Visites active" width="1440" height="47" loading="lazy" />
 
 Ces **Paramètres** sont disponibles dans l'onglet **"Visites"** en haut de l'Explorer. En bas à gauche, dans la liste des visites guidées créées est disponible une série d'icônes. 
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11.jpg" alt="Onglet Paramètres de Visite Guidée en surbrillance" width="400" height="408" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11.webp" alt="Tâche Visites : bouton de configuration des visites, à droite" width="318" height="573" loading="lazy" />
 
 L'icône des paramètres des visites guidéees est représenté par trois barres horizontales, tout à droite de la ligne.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12.jpg" alt="Onglet Paramètres de Visite Guidée en surbrillance" width="400" height="331" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12.webp" alt="Paramètres animés par la visite : Interface, Reader, Viewer, Navigation… Slicer, Models" width="318" height="573" loading="lazy" />
 
 Vous remarquerez que trois icônes sont dores et déjà actifs dans cette liste: Reader, Viewer et Navigation. **Il est déconseillé de les désactiver** pour ne pas créer d'erreur dans l'application.
 
@@ -563,19 +563,19 @@ Voici les bonnes valeurs pour chaque ressort (le ressort 1 est le plus proche du
 
 Une fois toutes ces préparations terminées, nous pouvons passer à la création de la visite guidée. 
 
-<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09.jpg" alt="illustration Media Voyager" width="1003" height="93" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09.webp" alt="Barre des tâches de Voyager Story, tâche Visites active" width="1440" height="47" loading="lazy" />
 
 Dans l'onglet **Visites** (en haut de l'Explorer).
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_10.jpg" alt="illustration Media Voyager" width="400" height="408" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_10.webp" alt="Tâche Visites : bouton de création d'une visite" width="318" height="573" loading="lazy" />
 
 Créer une nouvelle visite guidée. 
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11.jpg" alt="illustration Media Voyager" width="400" height="408" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11.webp" alt="Tâche Visites : bouton de configuration des visites, à droite" width="318" height="573" loading="lazy" />
 
 Ouvrez les paramètres de Visite Guidée en cliquant sur l'icône formant trois barres horizontales, tout à droite.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12.jpg" alt="illustration Media Voyager" width="400" height="331" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12.webp" alt="Paramètres animés par la visite : Interface, Reader, Viewer, Navigation… Slicer, Models" width="318" height="573" loading="lazy" />
 
 Pour cet exercice, nous aurons besoin de sélectionner les paramètres:
 
@@ -587,7 +587,7 @@ Dans les **Paramètres**, sélectionnez le Stator et rendez-le de nouveau visibl
 
 **N'oubliez pas de sauvegarder votre scène régulièrement**, sauf si vous utilisez le mode standalone.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_13.jpg" alt="illustration Media Voyager" width="600" height="125" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_13.webp" alt="Éditeur de visite d'une visite encore sans étape" width="1120" height="257" loading="lazy" />
 
 Nous allons ensuite créer la première étape de notre visite guidée. La création de ces étapes ne se font pas toujours dans l'ordre chronologique, mais dans l'ordre dans lequel il est le plus logique de les créer. De ce fait, il est conseiller de renommer ses étapes seulement à la toute fin, quand elles ont finies d'être créées et que la composition de la visite est sûre de convenir.
 
@@ -625,7 +625,7 @@ Pour y remédier, allez dans l'onglet Paramètre.
 
 Désactiver l'Option SlicerEnabled dans les paramètres de tous les objets, à l'exception du Stator.
 
-<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_17.jpg" alt="illustration Media Voyager" width="906" height="120" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_17.webp" alt="Barre d'outils de l'éditeur de visite, bouton Créer" width="1120" height="40" loading="lazy" />
 
 Nous penserons bien à mettre l'étape à jour en cliquant sur le bouton "Mettre à jour" du **Tour Editor** en bas de l'Explorer.
 
@@ -649,7 +649,7 @@ _Si jamais il vous arrive de Mettre à jour par mégarde une étape en bougeant 
 
 Cette étape servira d'introduction à la viste guidée. Actuellement, elle est placée en seconde position dans la liste d'éape. Afin de la placer à la première place, cliquer sur l'icône "Déplacer vers le haut".
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_21.jpg" alt="illustration Media Voyager" width="600" height="61" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_21.webp" alt="Barre d'outils de l'éditeur de visite, bouton « Metre à jour »" width="1120" height="40" loading="lazy" />
 
 Désactivez ensuite l'Outil de Coupe en cliquant sur le bouton pour le placer en "Off". 
 

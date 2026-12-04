@@ -240,15 +240,15 @@ Thanks to this system, it is therefore possible to **make several 3D models appe
 
 In order to simplify the creation of Guided Tour steps, not all features that can be taken into account in their animation are activated by default. For example, if you wish to change the color of your model from one step to another, you will first need to activate the corresponding function in the **guided tour parameters**.
 
-<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09.jpg" alt="Highlighted Guided Tours tab" width="1003" height="93" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09_en.webp" alt="Voyager Story's task bar, with the Tours task active" width="1440" height="47" loading="lazy" />
 
 These **Parameters** are available in the **"Tours"** tab at the top of the Explorer. In the lower left, in the list of created guided tours, a series of icons is available.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11.jpg" alt="Highlighted Guided Tour Parameters tab" width="400" height="408" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11_en.webp" alt="Tours task: the tour settings button, on the right" width="318" height="573" loading="lazy" />
 
 The guided tour parameters icon is represented by three horizontal bars, on the far right of the line.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12.jpg" alt="Highlighted Guided Tour Parameters tab" width="400" height="331" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12_en.webp" alt="Settings the tour animates: Interface, Reader, Viewer, Navigation… Slicer, Models" width="318" height="573" loading="lazy" />
 
 You will notice that three icons are already active in this list: Reader, Viewer, and Navigation. **It is not recommended to deactivate them** to avoid creating errors in the application.
 
@@ -267,7 +267,7 @@ They correspond to the data to be taken into account when creating guided tour s
 |**Model**| Quality| Allows you to change the Derivative of your model. Changes the model based on the quality chosen during its import| Models |
 |**Object** | Visible| Allows you to make your object appear or disappear| Models |
 |**Material**| Override| Decides whether the changes defined in these parameters are visible or not| Models|
-| | Slicer Enabled| Decides whether the object is affected by the Cut Tool| Models |
+| | Slicer Enabled| Decides whether the object is affected by the Slice Tool| Models |
 | | Base Color| Adds a definable tint to your model's texture by multiplication| Models |
 | | Opacity| Defines your model's transparency (only visible with a Default Shader) | Models |
 | | Roughness| Defines your model's shininess (a low value defines a shiny object)| Models |
@@ -550,31 +550,31 @@ Here are the correct values for each spring (spring 1 is closest to the cylinder
 
 Once all these preparations are complete, we can move on to creating the guided tour.
 
-<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09.jpg" alt="illustration Media Voyager" width="1003" height="93" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09_en.webp" alt="Voyager Story's task bar, with the Tours task active" width="1440" height="47" loading="lazy" />
 
 In the **Tours** tab (at the top of the Explorer).
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_10.jpg" alt="illustration Media Voyager" width="400" height="408" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_10_en.webp" alt="Tours task: the button that creates a tour" width="318" height="573" loading="lazy" />
 
 Create a new guided tour.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11.jpg" alt="illustration Media Voyager" width="400" height="408" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11_en.webp" alt="Tours task: the tour settings button, on the right" width="318" height="573" loading="lazy" />
 
 Open the Guided Tour parameters by clicking on the icon forming three horizontal bars, on the far right.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12.jpg" alt="illustration Media Voyager" width="400" height="331" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12_en.webp" alt="Settings the tour animates: Interface, Reader, Viewer, Navigation… Slicer, Models" width="318" height="573" loading="lazy" />
 
 For this exercise, we will need to select the parameters:
 
 * **Models** to animate the change of object parameters (their visibility, material properties, etc.);
 
-* **Slicers** to allow the stator to be cut using the Cut Tool.
+* **Slicers** to allow the stator to be cut using the Slice Tool.
 
 In the **Parameters**, select the Stator and make it visible again.
 
 **Remember to save your scene regularly**, unless you are using standalone mode.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_13.jpg" alt="illustration Media Voyager" width="600" height="125" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_13_en.webp" alt="Tour editor of a tour with no step yet" width="1120" height="257" loading="lazy" />
 
 Next, we will create the first step of our guided tour. The creation of these steps is not always done in chronological order, but in the order in which it is most logical to create them. Therefore, it is advisable to rename your steps only at the very end, when they have finished being created and the tour's composition is sure to be suitable.
 
@@ -582,13 +582,13 @@ This created step is a perfect example: the key, the pin-related mechanisms, etc
 
 For the purposes of this exercise, we will call it **step A**.
 
-Before creating a new step, it is important to prepare the object parameters to prepare the animation of the Cut Tool.
+Before creating a new step, it is important to prepare the object parameters to prepare the animation of the Slice Tool.
 
-##### Animating the Cut Tool
+##### Animating the Slice Tool
 
 The stator is here represented as solid: it is therefore impossible to see the internal mechanism. In the Lock scene presented in the introduction of this page, the stator is present in the form of two distinct models: a solid stator, and a stator cut in half. The two objects alternate as needed via the **Visible** Options in the object parameters.
 
-Here, we will use another method: with a single model, that of the solid stator, we will be able to obtain a stator cut in half via the **Cut Tool**.
+Here, we will use another method: with a single model, that of the solid stator, we will be able to obtain a stator cut in half via the **Slice Tool**.
 
 During step 4, we activated the **Slicer** guided tour parameter, which allows the animation of this tool in guided tours. We can therefore indicate in the step which objects will be affected by this tool.
 
@@ -596,11 +596,11 @@ During step 4, we activated the **Slicer** guided tour parameter, which allows t
 
 We will display the Scene Tools by clicking on the corresponding icon to the left of the Explorer. A tab will then open at the bottom of the Explorer.
 
-By selecting the **Cut** Option, you will access the corresponding Tool.
+By selecting the **Slice** option, you will access the corresponding Tool.
 
 <img class="shot" src="/assets/img/doc/AnimatedTour_Exo_15.jpg" alt="illustration Media Voyager" width="1247" height="549" loading="lazy" />
 
-First, we activate the Cut Tool by clicking on the "Off" button to switch it to "On". The X-axis is the default cutting axis selected, it is also the correct axis for this exercise. The slider labeled "Position" defines the state of the cut. Position it in the middle so that the stator is cut in half.
+First, we activate the Slice Tool by clicking on the "Off" button to switch it to "On". The X-axis is the default cutting axis selected, it is also the correct axis for this exercise. The slider labeled "Position" defines the state of the cut. Position it in the middle so that the stator is cut in half.
 
 The rest of the objects are also affected by this Tool.
 
@@ -612,7 +612,7 @@ To remedy this, go to the Parameters tab.
 
 Deactivate the SlicerEnabled Option in the parameters of all objects, except the Stator.
 
-<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_17.jpg" alt="illustration Media Voyager" width="906" height="120" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_17_en.webp" alt="Tour editor toolbar, Create button" width="1120" height="40" loading="lazy" />
 
 We will remember to update the step by clicking on the "Update" button in the **Tour Editor** at the bottom of the Explorer.
 
@@ -636,9 +636,9 @@ _If you accidentally update a step by slightly moving the viewpoint, creating an
 
 This step will serve as an introduction to the guided tour. Currently, it is placed in the second position in the step list. To place it in the first place, click on the "Move up" icon.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_21.jpg" alt="illustration Media Voyager" width="600" height="61" loading="lazy" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_21_en.webp" alt="Tour editor toolbar, Update button" width="1120" height="40" loading="lazy" />
 
-Then deactivate the Cut Tool by clicking on the button to set it to "Off".
+Then deactivate the Slice Tool by clicking on the button to set it to "Off".
 
 **Tip**: to obtain a better transition effect between these two steps: place the "Position" slider all the way to the right. Remember to update the step to save these changes.
 You will notice that the cursor moves between the two steps: this is the Transition between steps which interpolates the states of the two steps. Note that this visually animates the cutting effect.
@@ -697,7 +697,7 @@ It is still possible to check locations without fear: zoom in space, place a par
 
 * You can apply the changes from step D to step B, namely update the Position of the pins and counter-pins, as well as the scale of the springs;
 
-* Steps B and D only have one difference: the state of the Cut tool. You can therefore delete step B, create a new step from step D (to start again with a similar step), place it at the top of the list, and deactivate the Cut Tool.
+* Steps B and D only have one difference: the state of the Cut tool. You can therefore delete step B, create a new step from step D (to start again with a similar step), place it at the top of the list, and deactivate the Slice Tool.
 
 The two methods described are optional and lead to the same result. The first is more reliable, as it does not require deletion or list changes in the Tour Editor. The second is faster, especially when it is necessary to modify many objects at once.
 
