@@ -8,7 +8,7 @@
 import path from "node:path";
 import { ui, voyager, task, node, around, span, rect, settle, enc, closeIntro, blur, growTaskPanel } from "./helpers.mjs";
 
-const MODELS = process.env.MODELS_DIR ?? "/tmp/claude-1000/docs-screenshots/models";
+const MODELS = process.env.MODELS_DIR ?? path.resolve(import.meta.dirname, "out/models");
 const model = name => path.join(MODELS, name);
 
 /** The scene the scene-creation tutorial creates and follows. Its model comes from a public Inrap scene. */
