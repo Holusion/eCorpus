@@ -15,6 +15,8 @@ L'outil de gestion des utilisateurs est diponible dans l'onglet
 
 - Pour **ajouter des nouveaux utilisateurs**, utiliser le bouton "Créer" en haut à droite. 
 
+- Pour **modifier le profil** d'un utilisateur (nom, email, mot de passe), cliquer sur son nom d'utilisateur : sa page de paramètres s'ouvre, avec ses groupes, ses jetons d'API et ses scènes archivées.
+
 - Pour **générer un lien de connexion rapide**, cliquer sur l'icône  <svg width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 96 960 960"><path d="M280 640.614q-26.846 0-45.73-18.884-18.884-18.884-18.884-45.73 0-26.846 18.884-45.73 18.884-18.884 45.73-18.884 26.846 0 45.73 18.884 18.884 18.884 18.884 45.73 0 26.846-18.884 45.73-18.884 18.884-45.73 18.884Zm0 155.385q-91.538 0-155.768-64.231-64.23-64.23-64.23-155.768t64.23-155.768q64.23-64.231 155.768-64.231 64.307 0 116.307 33.193 52 33.192 79.384 86.807h360.078L935.767 576 781.923 729.075l-74.23-55.769-76.154 56.538-78.076-53.845h-77.772q-27.384 53.23-79.384 86.615T280 795.999ZM280 736q57.539 0 99.654-34.769 42.115-34.77 54.961-85.231h137.694l57.615 39.846 78.154-57.153L776 650.615 850.616 576l-40-40H434.615q-12.846-50.461-54.961-85.231Q337.539 416 280 416q-66 0-113 47t-47 113q0 66 47 113t113 47Z"></path></svg> présente à droite de chaque utilisateur. Le lien de connexion rapide pour cet utilisateur est copié dans le presse-papier.
 
 - Pour **modifier le rôle** d'un utilisateur, utiliser le menu déroulant de la ligne correspondante. Voir les [tableaux récapitulatifs](#tableaux-récapitulatifs) ci-dessous pour le détail des permissions accordées en fonction des rôles (utilisateur, créateur, éditeur, administrateur).
