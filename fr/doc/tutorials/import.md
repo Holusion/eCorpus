@@ -14,7 +14,7 @@ eCorpus est un **logiciel libre** permettant de conserver, annoter et diffuser d
 
 ## Découverte d'une scène eCorpus
 
-<iframe src="https://pod.univ-lille.fr/video/40131-creer_scenemp4/?is_iframe=true" width="800" height="450" style="padding: 0; margin: 0; border:0" allowfullscreen title="creer_scene.mp4" ></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://pod.univ-lille.fr/video/40131-creer_scenemp4/?is_iframe=true" title="creer_scene.mp4" allowfullscreen loading="lazy"></iframe></div>
 
 
 ### Sommaire
@@ -29,6 +29,7 @@ eCorpus est un **logiciel libre** permettant de conserver, annoter et diffuser d
     * [Les contrôles de base](#les-contrôles-de-base)
     * [Créer une image de miniature](#créer-une-image-de-miniature)
     * [Recentrer un objet dans la scène](#centrer-son-modèle-automatiquement)
+    * [Importer des fichiers dans la scène](#importer-des-fichiers-dans-la-scène)
 * [Partager facilement sa scène](#pouvoir-partager-facilement-sa-scène-ecorpus)
     * [Implémenter la scène sur une page Web](#permettre-laffichage-de-la-scène-sur-une-page-web)
 * [En savoir plus](#en-savoir-plus)
@@ -39,133 +40,108 @@ eCorpus est un **logiciel libre** permettant de conserver, annoter et diffuser d
 ### Créer une scène eCorpus
 
 #### Comment générer et mettre en ligne votre modèle 3D
-Pour **charger un modèle 3D** sur votre compte eCorpus, il vous suffit de vous rendre la page principal de votre base de donnée. Vous pouvez notamment vous y rendre en cliquant sur le logo affiché en haut à gauche de la page.
 
-<img src="/assets/img/doc/SceneCreation_01.jpg" width ="800" alt="illustration connexion" />
+Pour **charger un modèle 3D** sur votre compte eCorpus, rendez-vous sur la page d'accueil de votre base de données. Le logo affiché en haut à gauche de la page y ramène à tout moment.
 
-Vous trouverez un onglet "**Tools**" en haut à gauche dans lequel s'imbrique 3 boutons. Cliquez sur le bouton "**Créer une scène**". La page changera pour afficher les paramètres de création de scènes eCorpus.
+<img class="shot" src="/assets/img/doc/SceneCreation_01.webp" alt="Page d'accueil d'eCorpus, avec le lien « créer » de la barre de navigation" width="1440" height="900" loading="lazy" />
 
-<img src="/assets/img/doc/SceneCreation_06.jpg" width ="100%" alt="paramètre création de scène" />
+Dans la barre de navigation, cliquez sur "**créer**". La page de téléversement s'ouvre : elle sert à créer une nouvelle scène comme à mettre à jour une scène existante.
 
-Une fois rendu, cliquez sur le bouton "**Choisir un fichier**". Un pop-up apparaîtra vous demandant de sélectionnier dans vos documents le fichiers à téléverser sur la base de données.
+<img class="shot" src="/assets/img/doc/SceneCreation_06.webp" alt="Page de téléversement avec un modèle sélectionné : nom de la scène, langue et optimisation" width="1440" height="900" loading="lazy" />
 
-* *Vous pouvez également glisser déposer le fichier à téléverser directement sur l'onglet*
+Déposez vos fichiers dans la zone prévue, ou cliquez dans cette zone pour parcourir vos documents. Il reste ensuite à renseigner trois éléments :
 
-Enfin, nommez votre scène (ce nom sera directement visible dans l'URL, par conséquent, veuillez éviter les caractères spéciaux), sélectionner la langue par défaut de votre, et cliquer sur le bouton "**créer une scène**" pour lancer l'import de votre modèle 3D dans la base de données.
+* le **nom de la scène**, prérempli à partir du nom du fichier. Ce nom apparaît dans l'URL de la scène : évitez les caractères spéciaux ;
+* la **langue par défaut** de la scène ;
+* l'option "**Optimiser les modèles**", à laisser activée pour les fichiers volumineux. La conversion s'exécute alors en tâche d'arrière-plan et la scène se charge plus vite dans les visualisateurs.
 
+Cliquez enfin sur "**créer une scène**" pour lancer l'import du modèle.
 
-* Seule l'extension .glb est utilisable sur l'editeur eCorpus. Pour apprendre à exporter un modèle en .glb, veuillez vous réferrer [au point suivant](#découvrir-les-options-de-gestion-de-scène).
-* Si vous êtes administrateur sur votre base de données eCorpus, il vous est possible d'importer des scènes eCorpus (préalablement téléchargement d'une autre base de données eCorpus, par exemple) directement sous format .zip. Pous savoir comment télécharger une scène sous format .zip, veuillez vous rendre sur [ce point](#télécharger-la-scène).
+* Les formats **.glb** et **.gltf** sont utilisés par l'éditeur eCorpus, ainsi que **.obj** accompagné de ses matériaux (.mtl et textures associées). Pour apprendre à exporter un modèle en .glb, reportez-vous à [Préparer son modèle 3D](../advancedUses/models/model.html).
+* Si vous êtes administrateur de la base de données, vous pouvez aussi déposer une **archive .zip** contenant une ou plusieurs scènes eCorpus complètes (modèles, articles, annotations, vignettes). Le bouton "**extraire**" reconstruit alors les scènes telles qu'elles ont été exportées. Pour obtenir une telle archive, reportez-vous à [Télécharger la scène](#télécharger-la-scène).
 
 ### Découvrir les options de gestion de scène
 
-Après avoir chargé votre modèle 3D, préparer vos collaborateurs d'édition, la langue de votre projet, la licence et les informations clés comme l'auteur, le site où l'oeuvre est conservée, la date de réalisation...
+Après avoir chargé votre modèle 3D, vous pouvez préparer vos collaborateurs d'édition, la langue de votre projet, la licence et les informations clés comme l'auteur, le site où l'œuvre est conservée ou la date de réalisation.
 
-<img src="/assets/img/doc/SceneCreation_01.jpg" width ="800" alt="illustration importation" />
+Le modèle apparaît dans "**mes scènes**" une fois l'importation terminée. Par défaut, la scène affiche une miniature représentant un cube en fil de fer, en attendant que vous en définissiez une depuis l'éditeur.
 
+Chaque carte de scène propose deux actions.
 
-Le modèle apparait directement dans l'onglet "**Mes Scènes**" une fois son importation terminée. Par défaut, votre scène arborera une miniature représentant un cube en fil de fer. 
-Vous remarquerez **2 boutons cliquables** en dessous de votre scène. 
+#### Le bouton "Voir"
 
-#### Le bouton "Voir" 
-<img src="/assets/img/doc/SceneCreation_03.jpg" alt="illustration importation" width ="200" />
+<img class="shot-small" src="/assets/img/doc/SceneCreation_03.webp" alt="Bouton « Voir » d'une carte de scène" width="168" height="47" loading="lazy" />
 
+Il sert uniquement à **visualiser** votre scène 3D dans le visualisateur DPO-Voyager.
 
-Il sert uniquement à **visualiser** votre scène 3D.
+#### Le bouton "Editer"
 
+<img class="shot-small" src="/assets/img/doc/SceneCreation_04.webp" alt="Bouton « Editer » d'une carte de scène" width="168" height="47" loading="lazy" />
 
-#### Le bouton "Editer" 
+Il sert à **éditer** votre scène 3D pour y changer et ajouter du contenu. Dans l'éditeur, la fenêtre du milieu, dite "Explorer", affiche le modèle importé : avec votre souris, vous pouvez changer votre vue sur l'objet. Pour en savoir plus sur les options d'édition, reportez-vous à [ce point](#les-bases-pour-bien-paramètrer-sa-scène-rapidement).
 
-
-<img src="/assets/img/doc/SceneCreation_04.jpg" alt="illustration importation" width ="200" />
-
-
-Il sert à **éditer** votre scène 3D pour y changer et ajouter du contenu. Dans l'éditeur, vous remarquerez d'abord la fenêtre du milieu, dite "Explorer". Dans celle-ci se trouve le modèle 3D que vous avez importé. Avec votre souris, vous pouvez changer votre vue sur l'objet. Pour en savoir plus sur les options d'édition, [veuillez vous rendre sur ce point](#les-bases-pour-bien-paramètrer-sa-scène-rapidement).
-
-
+<a id="manage-scene-permissions"></a>
 #### Administrer sa scène
 
+<img class="shot-small" src="/assets/img/doc/SceneCreation_05.webp" alt="Carte d'une scène : vignette, nom, date et auteur" width="834" height="71" loading="lazy" />
 
-> **Attention : cette section décrit une ancienne version de l'interface.** Les libellés et les captures ci-dessous ne correspondent plus tout à fait à l'écran actuel. Le fonctionnement à jour, avec les trois niveaux de visibilité (publique, réservée aux utilisateurs connectés, privée) et l'usage des groupes, est expliqué pas à pas dans [Confidentialité des scènes](../explainers/permissions.html).
+Pour administrer une scène, cliquez sur son **nom** dans la liste, ou ouvrez son "**Aperçu**". Vous arrivez sur la fiche de la scène, qui récapitule sa vignette, ses métadonnées et ses tags.
 
+<img class="shot" src="/assets/img/doc/AdminSettings_01.webp" alt="Fiche d'une scène : vignette, métadonnées, tags et menu de gauche" width="1440" height="900" loading="lazy" />
 
-<img src="/assets/img/doc/SceneCreation_05.jpg" width ="200" alt="illustration importation" />
+Le menu de gauche de cette fiche donne accès à toutes les opérations : "**Aperçu**", "**Voir**", "**Editer**", "**Historique**", "**tâches**" et "**Paramètres**".
 
+Les droits d'accès, les tags, le renommage et l'archivage se trouvent dans "**Paramètres**". La page réunit trois blocs :
 
-Pour gérer l'administration de votre scène, cliquez directement sur le nom de cette-dernière. Dans la catégorie "**Droit d'accès**", à droite, vous trouverez une liste de différents utilisateurs ainsi que leurs droits attribués.
+* "**Droits d'accès**" : le niveau d'accès public, le niveau par défaut des utilisateurs connectés, puis les droits accordés à des groupes ou à des utilisateurs nommés ;
+* "**Modifier les tags**" : les collections auxquelles la scène appartient ;
+* en bas de page, "**Renommer**", "**Archiver**" et "**Télécharger la scène**".
 
-Voyons d'abord les différents status de droit que vous pouvez attribuer à chacun des utilisateurs.
-<img src="/assets/img/doc/AdminSettings_01.jpg" width ="100%" alt="illustration importation" />
+Le détail des niveaux de visibilité, de l'accès public, de l'accès par défaut et des groupes est expliqué pas à pas dans [Confidentialité des scènes](../explainers/permissions.html).
 
+Voyons d'abord les différents niveaux de droit que vous pouvez attribuer à un utilisateur.
 
-* **Aucun**: Un utilisateur ayant ce droit ne pourra pas accèder à votre scène.
+* **aucun** : la scène n'est pas accessible ;
+* **lecture** : l'utilisateur voit la scène dans le visualisateur, sans pouvoir la modifier ;
+* **écriture** : l'utilisateur voit et édite la scène 3D ;
+* **administration** : l'utilisateur voit, édite et modifie les droits d'accès de cette scène. Ce niveau n'existe que pour un utilisateur nommé.
 
-* **Lecture**: Un utilisateur ayant ce droit aura accès au visualisateur de votre scène, mais ne pourra pas la modifier.
+Deux règles générales s'appliquent à toute la scène :
 
-* **Ecriture**: Un utilisateur ayant ce droit pourra voir et éditer votre scène 3D.
+* "**Accès public**" concerne tous les visiteurs, y compris les personnes non identifiées. Deux valeurs seulement : "aucun" ou "lecture". Pour qu'un lien de scène soit visible par tous, réglez-le sur "**lecture**" ;
+* "**Accès par défaut**" concerne tous les membres ayant un compte sur la base de données : "aucun", "lecture" ou "écriture". Il ne peut pas être plus restrictif que l'accès public.
 
-* **Admin**: Un utilisateur ayant ce droit pourra voir, éditer, et changer les droit d'administrateur de cette scène.
+Pour donner des droits spécifiques à une personne, écrivez son nom d'utilisateur exact, choisissez le niveau, puis cliquez sur "**+**". Le bouton "**Ajouter un groupe**" fonctionne de la même façon avec un nom de groupe.
 
-
-
-Maintenant, concentrons nous sur les différents utilisateurs listés:
-
-* **Accès Public**: Concerne tous les visiteurs du lien, y compris les personnes non identifiées sur la base de donnée.
-
-_Si votre scène est visible en public, nous vous conseillons de lui attribuer un droit "Lecture"_
-
-* **Utilisateur Authentifié**: Concerne tous les membres ayant un compte sur votre base de donnée
-
-Vous pouvez ajouter un nom d'utilisateur pour lui donner des droits spécifiques. Il suffit d'écrire son nom d'utilisateur exacte et de cliquer sur "**+**".
-
-
-<img src="/assets/img/doc/AdminSettings_03.jpg" width ="100%" alt="illustration importation" />
-
-
-Enfin, vous remarquerez la présence de **4 boutons** à gauche.
-
-##### Editer
-
-Il permet d'**éditer** votre scène eCorpus. Pour en savoir plus sur l'édition de scène, [veuillez vous rendre sur ce point](#les-bases-pour-bien-paramètrer-sa-scène-rapidement).
-
-##### Voir
-
-Il permet de **visualiser** votre scène eCorpus. 
-
-##### Télécharger la scène
-
-Il permet de télécharger la scène sous format de dossier compressé (.zip), contenant notamment votre scène eCorpus sous format .json, les modèles 3D .glb ainsi que les informations d'articles, d'annotations et de visite guidés présents au moment du téléchargement.
-
-Télécharger votre scène eCorpus permet, par exemple:
-
-* de récupérer les modèles de votre base de donnée pour une utilisation quelquonque (impression 3D, édition du modèle, etc...);
-* de copier votre scène sur une autre base de données eCorpus;
+<img class="shot-small" src="/assets/img/doc/AdminSettings_03.webp" alt="Droits d'accès d'une scène : accès public, accès par défaut, groupes et utilisateurs" width="834" height="464" loading="lazy" />
 
 ##### Historique
 
-Il permet d'avoir accès à l'historique d'édition de la scène. 
+L'entrée "**Historique**" affiche chaque changement effectué sur la scène depuis sa création. Si une mauvaise version a été enregistrée, survolez une étape et cliquez sur "**restaurer**" pour revenir à cet état.
 
-Il témoigne de chaque changement effectué sur la scène depuis sa création. 
-Si vous avez sauvegardé une mauvaise version de votre scène, vous pouvez restaurer une version précédente à cette modification en survolant une étape de l'historique et en cliquant sur "restaurer".
+<img class="shot" src="/assets/img/doc/AdminSettings_02.webp" alt="Historique des modifications d'une scène, avec les boutons « Restaurer »" width="1440" height="900" loading="lazy" />
 
+**Attention, cliquer sur "restaurer" ne supprime pas les changements : de nouvelles entrées sont ajoutées à la date présente pour remettre la scène dans l'état où elle était à la date indiquée.**
 
+##### Télécharger la scène
 
+Le bouton "**Télécharger la scène**", en bas de la page "**Paramètres**", exporte la scène dans une archive .zip contenant la scène au format .json, les modèles .glb et les informations d'articles, d'annotations et de visites guidées présentes au moment du téléchargement.
 
-<img src="/assets/img/doc/AdminSettings_02.jpg" width ="90%" alt="illustration importation" />
+Télécharger une scène eCorpus permet, par exemple :
 
-**Attention, cliquer sur "restaurer à" ne supprimera pas les changements: de nouvelles entrées seront ajoutées à la date présente pour restaurer la scène dans l'état ou elle était à la date indiquée**
+* de récupérer les modèles de votre base de données pour un autre usage (impression 3D, édition du modèle, etc.) ;
+* de copier votre scène sur une autre base de données eCorpus, en déposant l'archive sur la page de téléversement.
 
 ##### Ajouter sa scène dans une collection précise
 
-Il est tout à fait possible de créer et de gérer des collections de scènes eCorpus en fonction des besoins, grâce à la création et à la gestion de **Tags**. 
+Il est possible de créer et de gérer des collections de scènes eCorpus grâce aux **tags**.
 
+Dans la page "**Paramètres**", le bloc "**Modifier les tags**" liste les tags actuels, et le champ "**Ajouter un tag**" permet d'en créer un nouveau.
 
-En haut à droite de la fenêtre de gestion des Droits d'accès ([comme illustré dans ce point](#administrer-sa-scène)) se trouve le lien cliquable **"Modifier les tags"**. Il vous suffit de cliquer dessus pour y faire apparaître un bouton vous permettant de modifier les tags associés à cette scène.
+<img class="shot-small" src="/assets/img/doc/AdminSettings_04.webp" alt="Modification des tags d'une scène" width="834" height="182" loading="lazy" />
 
-<img src="/assets/img/doc/AdminSettings_04.jpg" width ="90%" alt="illustration création tag" />
-
-* Si vous souhaitez inclure la scène dans **une collection déjà existante**, cliquez sur la flêche du menu déroulant et sélectionnez le nom correspondant au tag que vous souhaitez associer.
-* Si vous souhaitez inclure la scène dans une **collection qui n'existe pas encore**, cliquez directement dans la barre du menu déroulant pour y entrer le nom souhaité pour votre collection. Une fois le nom entré, cliquer sur l'icône **+** juste à droite pour créer la collection et y associé d'emblé la scène.
+* Pour rattacher la scène à **une collection existante**, commencez à saisir son nom : les tags déjà utilisés sont proposés au fur et à mesure ;
+* Pour créer **une collection qui n'existe pas encore**, saisissez son nom en entier puis cliquez sur "**+**" : le tag est créé et associé immédiatement à la scène.
 
 ### Les bases pour bien paramètrer sa scène rapidement
 
@@ -173,20 +149,24 @@ En haut à droite de la fenêtre de gestion des Droits d'accès ([comme illustr�
 
 Les différentes options sont détaillée au fil des sections qui suivent.
 
-##### pour éditez votre scène
+##### pour éditer votre scène
+
+La barre du haut de Voyager Story regroupe les tâches d'édition :
 
 <div class="section">
   <ul>
-    <li>{% include sv_button.html name="pose" icon="move" %} Positionner et redimensionner le modèle.</li>
-    <li>{% include sv_button.html name="capture" icon="camera" %} Prendre des captures d'écran et enregistrer l'état de la scène.</li>
-    <li>{% include sv_button.html name="derivatives" icon="hierarchy" %} Gérer les dérivés (différents niveaux de détail).</li>
-    <li>{% include sv_button.html name="annotations" icon="comment" %} Créer et modifier des annotations.</li>
-    <li>{% include sv_button.html name="articles" icon="file" %} Créer et éditer des articles.</li>
-    <li>{% include sv_button.html name="visites" icon="globe" %}  Créer et modifier des visites guidées.</li>
-    <li>{% include sv_button.html name="parametres" icon="eye" %}  Éditer les paramètres de la scène.</li>
+    <li>{% include sv_button.html name="Collection" icon="file" %} Titre, introduction, langues et copyright de la scène.</li>
+    <li>{% include sv_button.html name="Annotations" icon="comment" %} Créer et modifier des annotations.</li>
+    <li>{% include sv_button.html name="Articles" icon="file" %} Créer et éditer des articles.</li>
+    <li>{% include sv_button.html name="Visites" icon="globe" %} Créer et modifier des visites guidées.</li>
+    <li>{% include sv_button.html name="Audio" icon="audio" %} Ajouter et organiser des fichiers audio.</li>
+    <li>{% include sv_button.html name="Action" icon="tape" %} Lancer des animations ou des sons au clic, au chargement ou pendant une visite.</li>
   </ul>
 </div>
 
+À droite de cette barre se trouvent {% include sv_button.html name="Capture" icon="camera" %} pour créer la miniature, {% include sv_button.html name="Sauvegarder" icon="save" %}, {% include sv_button.html name="Télécharger" icon="download" %} et {% include sv_button.html name="Quitter" icon="exit" %}.
+
+Le panneau de gauche, "**Navigator**", liste les éléments de la scène (caméra, lumières, modèles). Sélectionnez-en un pour afficher ses **Paramètres** en dessous. Pour un modèle, le bouton {% include sv_button.html name="Pose" icon="move" %} permet de le positionner, et l'onglet "**Assets**" gère ses fichiers (niveaux de détail). Le bouton "**Import**" ajoute des fichiers à la scène.
 
 ##### pour explorer votre scène
   
@@ -204,77 +184,78 @@ Les différentes options sont détaillée au fil des sections qui suivent.
 
 ####  Les contrôles de base
 
-<img src="/assets/img/doc/SceneEdition_01.jpg" width ="800" alt="illustration importation" />
+<img class="shot" src="/assets/img/doc/SceneEdition_01.webp" alt="Voyager Story : barre des tâches, Navigator et vue 3D de la scène" width="1440" height="900" loading="lazy" />
 
 
-* Restez appuyé sur clic gauche et bouger votre souris pour pivoter l'objet.
+* Restez appuyé sur clic gauche et bougez votre souris pour pivoter autour de l'objet.
 
-* Restez appuyé sur la molette de la souris pour changer le zoom de l'objet. Avancer votre souris vous ferra zommer sur l'objet, la reculer aura l'effet inverse.
+* Utilisez la molette de la souris pour zoomer.
 
-* Restez appuyé sur clic droit et bouger votre souris pour déplacer l'objet dans l'espace.
+* Restez appuyé sur clic droit et bougez votre souris pour déplacer la vue.
 
+* Double-cliquez sur l'objet pour tourner autour de ce point.
 
+Le tutoriel [Naviguer dans une scène](navigation.html) détaille toutes les commandes, à la souris, au doigt et au clavier.
 
-Vous noterez que le nom de la scène est affiché en haut à gauche de cette fenêtre. Pour le changer, il vous faut vous rendre dans la fenêtre tout à gauche, dans "**Collection**" (la fenêtre affiche "**Navigator**" par défaut). 
+Vous noterez que le titre de la scène est affiché en haut à gauche de la vue 3D. Pour le changer, cliquez sur la tâche "**Collection**" dans la barre du haut : ses réglages s'affichent dans l'onglet "**Task**", sous le "**Navigator**".
 
+<img class="shot" src="/assets/img/doc/SceneEdition_02.webp" alt="Tâche Collection de Voyager Story : langue, titre, introduction et copyright" width="1440" height="900" loading="lazy" />
 
-<img src="/assets/img/doc/SceneEdition_02.jpg" width ="800"  alt="illustration importation" />
-
-
-Vous pourrez ici changer la langue de la scène, son titre et l'introduction qui s'affichera en pop-up à chauque ouverture de la scène par un utilisateur. Changer la langue ajoutera une nouvelle langue à la scène et ne supprimera _pas_ les changements faits sur la langue d'origine. 
-
+Vous pourrez ici changer la langue de la scène, son titre, l'introduction qui s'affichera en pop-up à chaque ouverture de la scène par un utilisateur, et le copyright. Changer la langue ajoutera une nouvelle langue à la scène et ne supprimera _pas_ les changements faits sur la langue d'origine.
 
 _Vous pouvez donc avoir plusieurs langues sur une même scène._
 
+<img class="shot-small" src="/assets/img/doc/SceneEdition_03.webp" alt="Boutons Capture, Sauvegarder, Télécharger et Quitter de Voyager Story" width="446" height="50" loading="lazy" />
 
-<img src="/assets/img/doc/SceneEdition_03.jpg" width ="800" alt="illustration importation" />
-
-
-**Pour sauvegarder vos changements** cliquez sur le bouton "**Save**" en haut à droite. 
+**Pour sauvegarder vos changements**, cliquez sur le bouton "**Sauvegarder**" en haut à droite.
 
 #### Créer une image de miniature
 
-Pour **créer une miniature** à votre scène 3D, rendez-vous dans l'onglet "**Capture**", juste au dessous de la fenêtre "**Explorer**". 
+Pour **créer une miniature** de votre scène 3D, cliquez sur "**Capture**", en haut à droite, à côté de "**Sauvegarder**". Un cadre apparaît sur la vue 3D : il délimite la miniature.
 
+<img class="shot" src="/assets/img/doc/SceneEdition_04.webp" alt="Tâche Capture de Voyager Story, avec le cadre de la miniature sur la vue 3D" width="1440" height="900" loading="lazy" />
 
-<img src="/assets/img/doc/SceneEdition_04.jpg" width ="800" alt="illustration importation" />
+Les options de la capture s'affichent en bas à gauche de votre écran. Dans "**Miniature**", cliquez sur le bouton "**Take Screenshot**" pour que l'éditeur prenne une "photo" de la scène dans son état actuel. L'aperçu se met alors à jour dans "**Preview**". N'hésitez pas à orienter votre objet différemment et à le déplacer si besoin : vous pouvez recommencer la capture autant de fois que nécessaire.
 
+<img class="shot-small" src="/assets/img/doc/SceneEdition_05.webp" alt="Panneau de la capture : Take Screenshot, Sauvegarder et aperçu de la miniature" width="318" height="573" loading="lazy" />
 
-Une fois l'onglet cliqué, vous remarquerez de nouvelles options tout en bas à gauche de votre écran. Dans "**Scene State**", cliquer sur le bouton "**Capture**" pour que l'éditeur prenne une "photo" de la scène dans son état actuel.
-<img src="/assets/img/doc/SceneEdition_05.jpg" width ="200" alt="illustration importation" />
+Une fois que l'image vous convient, sauvegardez-la en cliquant sur le bouton "**Sauvegarder**" à côté de "**Take Screenshot**".
 
-
- Une prévisualisation se met alors à jour dans la "**Preview**". N'hésitez pas à orienter votre objet différement et à le déplacer si besoin. Vous pouvez recommencer la capture autant de fois que nécessaire.
-
-<img src="/assets/img/doc/SceneEdition_06.jpg" width ="200" alt="illustration importation" />
-
-
-Une fois que l'image vous convient, vous pouvez la sauvegarder en cliquant sur le bouton "**Save**" en dessous du bouton "**Capture**".
-
-**Attention, sauvegarder la scène sans avoir sauvegarder la miniature dans l'onglet Capture ne suffit pas, vous risquez de perdre votre image de miniature.**
+**Attention : le bouton "Sauvegarder" de la barre du haut enregistre la scène, pas la miniature. Pensez à sauvegarder la miniature dans le panneau de la capture, sans quoi vous risquez de la perdre.**
 
 #### Centrer son modèle automatiquement
 
-Lors de l'importation de votre modèle 3D, il se peut que l'emplacement du modèle ne soit pas le bon. Si vous remarquez que votre modèle est excentré dans la scène, ou que son centre de rotation ne semble pas correcte, vous pouvez corriger son emplacement via l'onglet "**Pose**", en haut de l'Explorer.
-<img src="/assets/img/doc/SceneEdition_07.jpg" width ="800" alt="illustration importation" />
+Lors de l'importation de votre modèle 3D, il se peut que l'emplacement du modèle ne soit pas le bon. Si vous remarquez que votre modèle est excentré dans la scène, ou que son centre de rotation ne semble pas correct, vous pouvez corriger son emplacement avec l'outil "**Pose**" : sélectionnez le modèle dans le "**Navigator**", puis cliquez sur le bouton "**Pose**" en haut de ses "**Paramètres**".
 
+<img class="shot" src="/assets/img/doc/SceneEdition_07.webp" alt="Outil Pose de Voyager Story : la vue 3D divisée en quatre plans avec la grille" width="1440" height="900" loading="lazy" />
 
-En cliquant sur "**Pose**" vous noterez un changement dans l'Explorer. La vu 3D est désormais divisée en 4 plans, montrant respectivant une vue 3/4, une vue de dessus, un vue de côté, et enfin une vue de face de votre scène.
+La vue 3D est alors divisée en 4 plans, montrant respectivement une vue 3/4, une vue de dessus, une vue de côté et une vue de face de votre scène.
 
 Vous remarquerez également l'apparition d'une grille virtuelle. Cette grille ne sert que de repère pour repositionner votre modèle, elle n'apparaîtra donc pas sur votre scène finale.
 
 Le centre de cette grille correspond au centre de rotation de la scène. Nous vous conseillons donc de replacer votre objet de manière à ce que son centre de rotation soit placé au centre de cette grille.
 
-<img src="/assets/img/doc/SceneEdition_08.jpg" width ="300" alt="illustration importation" />
+<img class="shot-small" src="/assets/img/doc/SceneEdition_08.webp" alt="Panneau Pose : Reset, Tourner, Déplacer, Centrer, Recadrer, unités, position et rotation" width="318" height="276" loading="lazy" />
 
+Pour recentrer facilement votre modèle, cliquez sur le bouton "**Centrer**" du panneau "**Pose**". "**Tourner**" et "**Déplacer**" permettent d'ajuster le modèle à la souris dans la vue 3D, et "**Reset**" annule ces changements.
 
-Vous recentrer facilement votre modèle, il vous suffit de cliquer sur le bouton "Center", tout à droit de l'onglet.
+Il se peut que le recentrage automatique ne suffise pas à régler les problèmes de placement. Pour replacer votre modèle manuellement, changez les valeurs de "**Position**" et de "**Rotation**".
 
+#### Importer des fichiers dans la scène
 
-Il se peut que le recentrage automatique ne suffise pas à règler les problèmes de placement. Pour replacer votre modèle manuellement, il vous suffit de changer les valeurs dans les emplacements de Position. 
+Le bouton "**Import**", en haut du "**Navigator**", ouvre la fenêtre "**Importer un fichier**". Ajoutez-y vos fichiers avec "**Ajouter des fichiers**", ou déposez-les n'importe où dans la page.
 
-Un tutoriel avancé sur l'édition du point de pivot de votre objet sera bientôt disponible sur la plateforme.
+<img class="shot-small" src="/assets/img/doc/SceneEdition_09.webp" alt="Fenêtre « Importer un fichier » de Voyager Story : fichiers, nouveau modèle, qualités et optimisation" width="472" height="438" loading="lazy" />
 
+Pour un modèle 3D (.glb, .gltf, ou .obj avec ses matériaux) :
+
+* "**Nouveau modèle**" l'ajoute à la scène, sous le nom indiqué ; "**Modèle existant**" remplace les fichiers d'un modèle déjà présent dans la scène ;
+* "**Qualités**" indique les niveaux de détail que fournira ce fichier, de "Thumb" à "Highest", plus "AR" pour la [réalité augmentée](../advancedUses/augmented_reality.html). Une qualité déjà présente dans le modèle est remplacée ;
+* "**Optimiser**", coché par défaut, compresse le modèle pour qu'il se charge plus vite. Décoché, la qualité la plus haute garde le fichier original.
+
+Cliquez enfin sur "**Importer le modèle**".
+
+Une image peut servir de carte d'environnement, de carte de superposition ou de plan image. Les autres fichiers (articles, audio, sous-titres…) sont ajoutés tels quels aux fichiers de la scène.
 
 ## Pouvoir partager facilement sa scène eCorpus
 
@@ -284,7 +265,7 @@ Une fois votre scène créée et paramétrée selon votre souhait, il vous ait p
 
 La première solution est également la plus simple: il s'agit de se rendre sur le visualisateur de la scène eCorpus (bouton **"Voir"**) et de copier coller le lien pour le partager ensuite sur des publications de réseau sociaux (type LinkedIn).
 
-**Attention: afin que la scène soit visible au public non identifié, veuillez à bien indiquer "Lecture" dans les droits d'accès intitulé "Accès Public" de la scène en question**
+**Attention : pour que la scène soit visible par le public non identifié, réglez "Accès public" sur "lecture" dans les "Paramètres" de la scène.**
 
 #### Permettre l'affichage de la scène sur une page Web
 
@@ -293,11 +274,11 @@ Cette solution permet l'affichage d'une scène eCorpus dans une page Web. Chaque
 
 Il suffit donc de récupérer de copier coller ce colle dans le code de votre page, à l'endroit souhaité.
 
-**Attention: afin que la scène soit visible au public non identifié, veuillez à bien indiquer "Lecture" dans les droits d'accès intitulé "Accès Public" de la scène en question**
+**Attention : pour que la scène soit visible par le public non identifié, réglez "Accès public" sur "lecture" dans les "Paramètres" de la scène.**
 
 #### Partager la scène à ses collègues vient les droits d'administration
 
-Si ils possèdent un compte sur votre base de données eCorpus, il est tout à fait possible de partager votre scène à vos collègue pour une lecture seule. Il vous suffit simplement de changer les **droits d'accès** de votre scène en y ajoutant le nom d'utilisateur de la personne souhaité, comme [montré dans ce point](#administrer-sa-scène).
+Si vos collègues possèdent un compte sur votre base de données eCorpus, vous pouvez partager votre scène avec eux en lecture seule. Il suffit d'ajouter le nom d'utilisateur de la personne dans les **droits d'accès** de la scène, avec le niveau "lecture", comme [montré dans ce point](#administrer-sa-scène). Les groupes y remplacent avantageusement les ajouts individuels quand plusieurs personnes doivent recevoir les mêmes droits.
 
 La scène s'affichera alors dans la liste de cet utilisateur.
 

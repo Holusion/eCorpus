@@ -19,7 +19,7 @@ Utiliser la commande : `npm run watch` pour activer la recompilation automatique
 ### Tests unitaires
 La partie serveur du code est testée avec [mocha](https://mochajs.org/){:target="_blank"} et [chai](https://www.chaijs.com/){:target="_blank"}. Voir `source/server/**/*.test.js`.
 
-Lancer les tests unitaires avec :
+Les tests créent leurs propres bases de données : ils ont besoin d'un serveur PostgreSQL local qui autorise l'utilisateur courant à en créer (par exemple via `pg_virtualenv`, du paquet `postgresql-common`). Lancer les tests unitaires avec :
 
 ```
 npm test

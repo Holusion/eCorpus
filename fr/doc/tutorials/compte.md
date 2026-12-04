@@ -9,7 +9,7 @@ rank: 1
 
 Ce guide vous décrira pas à pas comment vous connecter pour la première fois sur votre base de donnée eCorpus, et vous expliquera les principales fonctionnalités lié à votre compte utilisateur.
 
-<iframe src="https://pod.univ-lille.fr/video/40132-connexion-sur-une-base-ecorpus/?is_iframe=true" width="800" height="450" style="padding: 0; margin: 0; border:0" allowfullscreen title="Connexion sur une base eCorpus" ></iframe>    
+<div class="media ratio ratio-16x9"><iframe src="https://pod.univ-lille.fr/video/40132-connexion-sur-une-base-ecorpus/?is_iframe=true" title="Connexion sur une base eCorpus" allowfullscreen loading="lazy"></iframe></div>
   
 ### Sommaire
 
@@ -35,58 +35,51 @@ Si votre organisation possède un serveur eCorpus, rapprochez-vous de votre réf
 
 Chaque instance eCorpus est indépendante et dédié à une instution. Pour vous connecter, utiliser l'URL communiquée par votre administrateur.
 
-<img src="/assets/img/doc/Account_Connect_01.jpg" width ="700" alt="illustration connexion"/>
+<img class="shot" src="/assets/img/doc/Account_Connect_01.webp" alt="Page de connexion d'eCorpus, avec le nom d'utilisateur et le mot de passe saisis" width="1440" height="900" loading="lazy" />
 
-Arrivé sur l'URL de votre base de donnée eCorpus, il vous suffit de **rentrer vos identifiants** dans les espaces prévus à cet effet pour vous connecter. Vous pouvez également vous connecter directement via un lien de connexion fourni par votre administrateur.
+Arrivé sur l'URL de votre base de donnée eCorpus, cliquez sur "**connexion**", en haut à droite de la page ou sur la page d'accueil. Sur la page de connexion, **rentrez vos identifiants** dans les espaces prévus à cet effet, puis cliquez sur "**Connexion**". Vous pouvez également vous connecter directement via un lien de connexion fourni par votre administrateur.
 * Si vous ne vous rappelez plus de vos identifiants, vous pouvez cliquer sur le lien "**mot de passe oublié**" pour recevoir un mail de connexion à votre compte.
 
-<img src="/assets/img/doc/Account_Connect_02.jpg" width ="700" alt="illustration connexion"/>
+<img class="shot" src="/assets/img/doc/Account_Connect_02.webp" alt="Page d'accueil après connexion : mes scènes, collections et scènes modifiées récemment" width="1440" height="900" loading="lazy" />
 
 Une fois connecté, vous aurez accès aux scènes 3D que vous avez créées, ainsi que celles ayant été partagées avec vous par d'autres utilisateurs.
 
-Vous remarquerez que votre nom d'utilisateur s'affiche tout en haut à droite de la page. Cliquez dessus pour accèder aux **paramètres de votre profil utilisateur**. Vous pourrez y modifier votre nom d'utilisateur, votre adresse email associée au compte, changer votre mot de passe, accèder à vos scènes archivées et vous déconnecter.
+Vous remarquerez que votre nom d'utilisateur s'affiche tout en haut à droite de la page. Cliquez dessus pour accèder aux **paramètres de votre profil utilisateur**. Vous pourrez y modifier votre nom d'utilisateur et l'adresse email associée au compte, changer votre mot de passe et vous déconnecter. Le menu de gauche donne aussi accès à vos groupes, à vos jetons d'API, à vos scènes archivées, à vos tâches et à vos notifications.
 
 ## Votre compte eCorpus
 
 ### Récupération de mot de passe
 
-En cas d'oublie de mot de passe, vous pouvez demander à tout moment un nouveau lien de connexion en cliquant sur "mot de passe oublié" en bas à droite de l'onglet prévu pour y rentrer vos identifiants.
-<img src="/assets/img/doc/Account_Connect_04.jpg" width ="400" alt="illustration connexion" />
+En cas d'oublie de mot de passe, vous pouvez demander à tout moment un nouveau lien de connexion en cliquant sur "**Mot de passe oublié?**" en bas à droite du formulaire de connexion.
+<img class="shot-small" src="/assets/img/doc/Account_Connect_04.webp" alt="Formulaire de connexion et lien « Mot de passe oublié? »" width="632" height="416" loading="lazy" />
 
 
-Une fois cliqué, il vous suffira de rentrer, soit votre identifiant eCorpus, soit l'adresse email associée à votre compte, pour qu'un nouveau formulaire vous soit automatiquement envoyé par mail. 
+Une fois cliqué, il vous suffira de rentrer, soit votre identifiant eCorpus, soit l'adresse email associée à votre compte, puis de cliquer sur "**Envoyer un lien**" : un lien de connexion directe vous est envoyé par mail. 
 
 
 * **En cas de perte de mot de passe, n'oubliez de changer ce-dernier**
 
 Pour **changer votre mot de passe**, ils vous suffit d'aller dans vos paramètres utilisateurs, en cliquant sur votre nom d'utilisateur en haut à droite de la page.
-<img src="/assets/img/doc/Account_Connect_03.jpg" width ="800"  alt="illustration connexion"/>
+<img class="shot" src="/assets/img/doc/Account_Connect_03.webp" alt="Page des paramètres de l'utilisateur : profil, mot de passe et déconnexion" width="1440" height="900" loading="lazy" />
 
 
 Sur cette page, il vous est possible de changer votre nom d'utilisateur, l'adresse email associé à votre compte, ainsi que votre mot de passe.
 
-Vous trouverez également un bouton pour vous **déconnecter** en bas de page.
+Vous trouverez également le bouton "**Déconnecter**" en bas de page.
 
 ### Charger un modèle 3D sur votre compte eCorpus
 
 #### Comment générer et mettre en ligne votre modèle 3D
-Pour **charger un modèle 3D** sur votre compte eCorpus, il vous suffit de vous rendre la page principal de votre base de donnée. Vous pouvez notamment vous y rendre en cliquant sur le logo affiché en haut à gauche de la page.
 
-<img src="/assets/img/doc/SceneCreation_01.jpg" width ="800" alt="illustration connexion" />
+Pour **charger un modèle 3D** sur votre compte eCorpus, rendez-vous sur la page d'accueil de votre base de données. Le logo affiché en haut à gauche de la page y ramène à tout moment.
 
-Vous trouverez un onglet "**Tools**" en haut à gauche dans lequel s'imbrique 3 boutons. Cliquez sur le bouton "**Créer une scène**". La page changera pour afficher les paramètres de création de scènes eCorpus.
+Dans la barre de navigation, cliquez sur "**créer**". La page de téléversement s'ouvre : déposez vos fichiers dans la zone prévue, ou cliquez dans cette zone pour parcourir vos documents.
 
-<img src="/assets/img/doc/SceneCreation_06.jpg" width ="100%" alt="paramètre création de scène" />
+<img class="shot" src="/assets/img/doc/SceneCreation_06.webp" alt="Page de téléversement avec un modèle sélectionné : nom de la scène, langue et optimisation" width="1440" height="900" loading="lazy" />
 
-Une fois rendu, cliquez sur le bouton "**Choisir un fichier**". Un pop-up apparaîtra vous demandant de sélectionnier dans vos documents le fichiers à téléverser sur la base de données.
+Renseignez le **nom de la scène** (il apparaît dans l'URL, évitez les caractères spéciaux) et sa **langue par défaut**, puis cliquez sur "**créer une scène**" pour lancer l'import du modèle.
 
-* *Vous pouvez également glisser déposer le fichier à téléverser directement sur l'onglet*
-
-Enfin, nommez votre scène (ce nom sera directement visible dans l'URL, par conséquent, veuillez éviter les caractères spéciaux), sélectionner la langue par défaut de votre, et cliquer sur le bouton "**créer une scène**" pour lancer l'import de votre modèle 3D dans la base de données.
-
-
-* Seule l'extension .glb est utilisable sur l'editeur eCorpus. Pour apprendre à exporter un modèle en .glb, veuillez vous réferrer à ce guide: <a href="../advancedUses/models/model">Préparer son modèle 3D</a>.
-
+* Les formats **.glb** et **.gltf** sont utilisés par l'éditeur eCorpus, ainsi que **.obj** accompagné de ses matériaux. Pour apprendre à exporter un modèle en .glb, reportez-vous à ce guide : <a href="../advancedUses/models/model">Préparer son modèle 3D</a>.
 
 ## Tester eCorpus
 

@@ -19,7 +19,7 @@ Des modèles au format [USD](https://openusd.org/release/intro.html){:target="_b
     <p> Cliquez sur <b>File > Export > glTF 2.0</b> pour ouvrir la fenêtre d'export</p>
     <p>Vous pouvez choisir de n'exporter que la sélection courante ou toute la scène.</p>
     <figure>
-      <img alt="capture d'écran du menu d'import-export de blender" src="/assets/img/doc/blender_export_gltf.webp"/>
+<img class="shot-small" src="/assets/img/doc/blender_export_gltf.webp" alt="capture d'écran du menu d'import-export de blender" width="485" height="586" loading="lazy" />
       <figcaption>Le menu d'export de Blender</figcaption>
     </figure>
 </div>
@@ -27,7 +27,7 @@ Des modèles au format [USD](https://openusd.org/release/intro.html){:target="_b
 <h3>Options d'export</h3>
 <div>
     <figure>
-      <img alt="capture d'écran des options d'export au format glTF dans blender" src="/assets/img/doc/blender_export_gltf_options.webp"/>
+<img class="shot-small" src="/assets/img/doc/blender_export_gltf_options.webp" alt="capture d'écran des options d'export au format glTF dans blender" width="249" height="544" loading="lazy" />
       <figcaption>Les options d'export</figcaption>
     </figure>
     <p>Retrouvez la documentation complète du plugin sur <a href="https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html" target="_blank">doc.blender.org</a>.</p>

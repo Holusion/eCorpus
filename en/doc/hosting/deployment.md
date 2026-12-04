@@ -33,7 +33,9 @@ curl -XPOST -H "Content-Type: application/json" \
 
  > Replace `<...>` with your desired username, password, and email address.
 
-Other accounts can then be created via the web interface.
+This request is only accepted while the instance has no user. The password must be at least 8 characters long.
+
+Other accounts can then be created via the web interface, on the "**users**" page of the [administration](/en/doc/advancedUses/userAdministration).
 
 ### Going further
 
@@ -90,6 +92,8 @@ volumes:
   postgres_data:
   app_data:
 ```
+
+In the Docker image, `PUBLIC` is `false`: new scenes are not public by default. Docker also sets `HOSTNAME` to the container's ID, which is used for the emails' sender address: add `HOSTNAME` or `CONTACT_EMAIL` to the `app` environment to use your domain name. See [Configure an instance](/en/doc/hosting/configuration).
 
 ### Setup a reverse proxy
 
@@ -168,17 +172,44 @@ postgres://host.docker.internal:5432/mydatabase?user=myuser&sslmode=verify-full&
 socket:///var/run/postgresql/?db=mydatabase
 ```
 
+### Installing the 3D tools
+
+eCorpus uses [mesh2gltf](https://holusion.github.io/mesh2gltf/){:target="_blank"} to convert uploaded models to glTF, and [meshtinker](https://holusion.github.io/meshtinker/){:target="_blank"} to inspect and optimize them. Both must be in the eCorpus process's `PATH`. The Docker image already includes them.
+
+On Linux x86_64, install the versions listed in the [requirements](./requirements#software-requirements) in `/usr/local`:
+
+```bash
+MESH2GLTF_VERSION=v0.2.0
+curl -fL "https://github.com/Holusion/mesh2gltf/releases/download/$MESH2GLTF_VERSION/mesh2gltf-$MESH2GLTF_VERSION-x86_64-unknown-linux-gnu.tar.gz" \
+  | sudo tar -xz -C /usr/local/bin --strip-components=1 --wildcards '*/mesh2gltf'
+
+MESHTINKER_VERSION=v0.1.0
+curl -fL "https://github.com/Holusion/meshtinker/releases/download/$MESHTINKER_VERSION/meshtinker-linux-x86_64.tar.gz" \
+  | sudo tar -xz -C /usr/local --strip-components=1
+
+command -v mesh2gltf meshtinker # both should be found
+```
+
+* meshtinker installs a `meshtinker` command in `bin/`, plus one `meshtinker-<command>` executable per command: keep them in the same folder. It runs on RHEL 8, Debian 10, Ubuntu 20.04 and later. On ARM, replace `x86_64` with `arm64`.
+* mesh2gltf is a single executable. The Linux build needs glibc 2.34 or later: Debian 12, Ubuntu 22.04, RHEL 9 and later. There is no Linux ARM build: build it from source with Cargo.
+* Without root, install them in `~/.local` (`-C ~/.local/bin` for mesh2gltf, `-C ~/.local` for meshtinker) without `sudo`, and add `~/.local/bin` to the service's `PATH`.
+
+To update, install the new release over the old one. The tools' documentation covers other systems, checksums, building from source and each command: [holusion.github.io/mesh2gltf](https://holusion.github.io/mesh2gltf/){:target="_blank"} and [holusion.github.io/meshtinker](https://holusion.github.io/meshtinker/){:target="_blank"}.
+
 ### Use the latest release
 
 See the list of [releases](https://github.com/Holusion/eCorpus/releases/) on GitHub.
 
 ```bash
-curl -XGET -L https://github.com/Holusion/eCorpus/releases/download/v0.1.0/eCorpus-v0.1.0.zip
-unzip eCorpus.zip
+VERSION=v0.4.1 # the latest release
+curl -fL -o eCorpus.zip https://github.com/Holusion/eCorpus/releases/download/$VERSION/eCorpus-$VERSION.zip
+unzip eCorpus.zip -d eCorpus
 cd eCorpus
-npm i --omit=dev
-npm start
+npm ci --omit=dev
+NODE_ENV=production DIST_DIR="$PWD/client" npm start
 ```
+
+The archive holds the server (`dist/`), the user interface (`client/`, hence `DIST_DIR`), the `migrations/` and the `templates/`. The [mesh2gltf and meshtinker](#installing-the-3d-tools) tools must be installed separately.
 
 Optionally, configure a `systemd` service to run the application in the background:
 
@@ -188,6 +219,8 @@ Description=Ecorpus instance
 After=network.target
 
 [Service]
+Environment=NODE_ENV=production
+Environment=DIST_DIR=/path/to/eCorpus/client
 WorkingDirectory=/path/to/eCorpus
 ExecStart=npm start
 
@@ -210,3 +243,14 @@ npm run build-ui # build the client JS bundle
 npm run build-server # Transpile the server down to javascript
 npm start # start your new eCorpus instance
 ```
+
+`npm start` runs the instance with `EXPERIMENTAL=1` and `ROOT_DIR` at the repository root: it is a development setting. The [3D tools](#installing-the-3d-tools) are needed here too.
+
+## Upgrading an instance
+
+Back up the database and the files folder first (the `app_data` volume with Docker). Then:
+
+* with Docker, fetch the new image (`docker compose pull`) and restart (`docker compose up -d`);
+* without Docker, replace the archive's contents with the new release's, run `npm ci --omit=dev` again, update [mesh2gltf and meshtinker](#installing-the-3d-tools) if the [requirements](./requirements) changed, then restart the service.
+
+Database migrations are applied automatically on startup.

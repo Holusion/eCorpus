@@ -12,6 +12,7 @@ rank: 1
 * [Guide avancé sur les matériaux](models/materials)
 * [Guide avance sur les visites guidées](animatedtours)
 * [Guide sur les outils Voyager](tools)
+* [Créer des actions](actions)
 
 
 ## Gestion de vos données

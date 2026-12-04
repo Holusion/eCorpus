@@ -7,7 +7,7 @@ rank: 7
 
 A 3D object is made of digital data intended to recreate a surface in relief. This surface is rendered by a mesh composed of polygons, in particular triangles and <span style="text-decoration: underline dotted; cursor: help;" title="A quad is a polygonal structure made of 4 sides, that is two triangles">**quads**</span>.
 
-<img src="/assets/img/doc/Blender_Mesh_01.jpg" width ="35%" alt="diagram of the composition of a 3D polygon"/>
+<img class="shot-small" src="/assets/img/doc/Blender_Mesh_01.jpg" alt="diagram of the composition of a 3D polygon" width="469" height="339" loading="lazy" />
 
 A mesh is therefore made of faces, <span style="text-decoration: underline dotted; cursor: help;" title="An edge corresponds to the ridge of a shape">**edges**</span> and <span style="text-decoration: underline dotted; cursor: help;" title="A vertex corresponds to the corner of a shape">**vertices**</span>, and can be more or less complex depending on the number of polygons it is made of.
 

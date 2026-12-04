@@ -11,7 +11,7 @@ If, as we saw in the previous tutorial, annotations are the perfect tool to sema
 
 ## Feature Overview
 
-<iframe src="https://pod.univ-lille.fr/video/40136-creation-darticles-ecorpus/?is_iframe=true" width="800" height="450" style="padding: 0; margin: 0; border:0" allowfullscreen title="Création d'articles eCorpus" ></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://pod.univ-lille.fr/video/40136-creation-darticles-ecorpus/?is_iframe=true" title="Création d'articles eCorpus" allowfullscreen loading="lazy"></iframe></div>
 
 
 ### Summary
@@ -35,16 +35,16 @@ The principle of creating an article is quite similar to that of [creating annot
 
 
 
-<img src="/assets/img/doc/Article_01.jpg" width ="800"  alt="illustration articles"/>
+<img class="shot" src="/assets/img/doc/Article_01_en.webp" alt="Voyager Story's Articles task, with an article open in the editor" width="1440" height="900" loading="lazy" />
 
 
 
-To create articles, first click the **Articles** button at the top of the Explorer. The "**Task**" tab at the bottom left will then display the list of articles created on the selected model.
+To create articles, first click the **Articles** button at the top of the Explorer. The "**Task**" tab at the bottom left will then display the list of the scene's articles.
 
 
 
 ### Create an Article
-<img src="/assets/img/doc/Article_04.jpg" width ="400" alt="illustration articles"/>
+<img class="shot-small" src="/assets/img/doc/Article_04_en.webp" alt="List of articles and settings of the selected article" width="318" height="573" loading="lazy" />
 
 
 To create an article, simply click on the **Create** button in the "**Task**" Tab on the left of the Explorer.
@@ -60,9 +60,9 @@ If you wish to change the content of the article, please refer to the following 
 
 ### Edit Articles
 
-<img src="/assets/img/doc/Article_05.jpg" width ="800" alt="illustration articles"/>
+<img class="shot" src="/assets/img/doc/Article_05_en.webp" alt="Article editor below the 3D view" width="1118" height="256" loading="lazy" />
 
-To **change the content of the article**, you must go to the **Article Editor**, available below the Explorer.
+To **change the content of the article**, select it in the list: the **Article Editor** opens below the Explorer.
 
 
 The editor allows you to create an article in the classic way, as well as to enhance it with HTML code.
@@ -73,14 +73,14 @@ An article generally consists of a title and a body. You can add images, video l
 **Remember to save your article before exiting it!** Any unsaved changes in the article editor will be lost, even if the scene has been saved beforehand.
 
 #### Save your modifications
-<img src="/assets/img/doc/Article_06.jpg" width ="600" alt="illustration articles"/>
+<img class="shot-small" src="/assets/img/doc/Article_06_en.webp" alt="Article editor toolbar, with the Save button" width="520" height="35" loading="lazy" />
 
 To **save your article**, click the **Save** button in the Article Editor.
 
 If you leave your article without saving it, a warning pop-up will open to warn you. You can then choose whether or not to save your modifications.
 
 #### Delete an article
-<img src="/assets/img/doc/Article_07.jpg" width ="300" alt="illustration articles"/>
+<img class="shot-small" src="/assets/img/doc/Article_07_en.webp" alt="List of articles and the Delete button" width="318" height="242" loading="lazy" />
 
 
 To **delete an article**, select it from the list in the "Task" tab on the left of Explorer. Then click on the **Delete** button.
@@ -95,7 +95,7 @@ If you delete an article by mistake, you can refresh the page to undo the change
 ### Show list of Articles
 
 Just like annotations, an **Article** icon is automatically displayed if articles have been created in the scene.
-<img src="/assets/img/doc/Article_02.jpg" width ="50" alt="illustration articles"/>
+<img class="shot-small" src="/assets/img/doc/Article_02_en.webp" alt="Viewer menu: tours, articles, annotations, share, fullscreen and tools" width="52" height="264" loading="lazy" />
 
 
 To display the articles in a scene viewer, simply click on this icon. A list will be displayed giving access to all the articles saved in the scene.
@@ -107,7 +107,7 @@ Therefore, please ensure that the language of your articles always matches that 
 
 ### Change your scene's language
 
-<img src="/assets/img/doc/Article_03.jpg" width ="800" alt="illustration articles"/>
+<img class="shot" src="/assets/img/doc/Article_03_en.webp" alt="Choosing the scene's language in the viewer" width="1440" height="900" loading="lazy" />
 
 
 You can check the language of your scene at the bottom right of the Explorer window. By clicking on it, you can change the language of your scene depending on the available languages

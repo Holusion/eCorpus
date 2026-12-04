@@ -10,6 +10,9 @@ rank: 2
 * [Preparing a 3D model](models/model)
 * [Optimizing a 3D model](models/optimizing_models)
 * [Advanced guide on materials](models/materials)
+* [Advanced guide on guided tours](animatedtours)
+* [Guide to the Voyager tools](tools)
+* [Creating actions](actions)
 
 ## Managing your data
 

@@ -12,7 +12,7 @@ Thanks to its advanced annotation feature, eCorpus allows you to link a precise 
 
 ## Presentation of the Annotation tool
 
-<iframe src="https://pod.univ-lille.fr/video/40135-gestion-des-annotations-ecorpus/?is_iframe=true" width="800" height="450" style="padding: 0; margin: 0; border:0" allowfullscreen title="Gestion des annotations eCorpus" ></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://pod.univ-lille.fr/video/40135-gestion-des-annotations-ecorpus/?is_iframe=true" title="Gestion des annotations eCorpus" allowfullscreen loading="lazy"></iframe></div>
 
 
 ### Summary
@@ -43,7 +43,7 @@ If annotations have been added in a 3D scene, an **annotation icon** will be vis
 _Please note that each annotation is linked to a 3D model. Therefore, there cannot be an annotation placed "in an empty space"._
 
 
-<img src="/assets/img/doc/Annotation_01.jpg" width ="800" alt="illustration annotations" /> 
+<img class="shot" src="/assets/img/doc/Annotation_01_en.webp" alt="A scene with its annotations shown in the viewer" width="1440" height="900" loading="lazy" />
 
 
 To create these annotations, go to the **edition mode** of your 3D scene. 
@@ -57,21 +57,21 @@ When a model is selected, a yellow frame will appear around it. **Beware, this f
 
 Once the model is selected, click on the"**Annotation**" tab, on top of the Explorer window.
 
-<img src="/assets/img/doc/Annotation_02.jpg" width ="800" alt="illustration annotations"/>
+<img class="shot" src="/assets/img/doc/Annotation_02_en.webp" alt="Voyager Story's Annotations task" width="1440" height="900" loading="lazy" />
 
 A window will open on the bottom left. This is the Annotation Editor. This editor has 4 buttons which we will detail below.
 
 #### Select 
 
 
-<img src="/assets/img/doc/Annotation_03.jpg" width ="300" alt="illustration annotations"/>
+<img class="shot-small" src="/assets/img/doc/Annotation_03_en.webp" alt="Annotation editor, Select button" width="318" height="325" loading="lazy" />
 
 
 The **Select** button is the button selected by default when you open the annotation editing menu. It allows you to select annotations from the Explorer when they are visible.
 
 #### Move
 
-<img src="/assets/img/doc/Annotation_04.jpg" width ="300" alt="illustration annotations"/>
+<img class="shot-small" src="/assets/img/doc/Annotation_04_en.webp" alt="Annotation editor, Move button" width="318" height="269" loading="lazy" />
 
 
 The **Move** button allows you to **modify the location** of the selected annotations.
@@ -82,7 +82,7 @@ If you wish to move the annotation to another model, you will need to delete the
 
 #### Create
 
-<img src="/assets/img/doc/Annotation_05.jpg" width ="300" alt="illustration annotations"/>
+<img class="shot-small" src="/assets/img/doc/Annotation_05_en.webp" alt="Annotation editor, Create button" width="318" height="325" loading="lazy" />
 
 
 The **Create** button allows you to **create an annotation** by clicking directly on its desired location on the model in the Explorer. If the annotation is not placed in the right place, you can modify its location using the **Move** tool, seen previously.
@@ -90,9 +90,9 @@ The **Create** button allows you to **create an annotation** by clicking directl
 
 #### Delete
 
-<img src="/assets/img/doc/Annotation_06.jpg" width ="300" alt="illustration annotations"/>
+<img class="shot-small" src="/assets/img/doc/Annotation_06_en.webp" alt="Annotation editor, Delete button" width="318" height="269" loading="lazy" />
 
-The **Delete** button allows you to delete a selected annotation. By default, this button is grayed out if the selected model has no annotation.
+The **Delete** button allows you to delete a selected annotation. It stays grayed out as long as no annotation is selected.
 
 
 **Please note, clicking on this button will directly result in the deletion of your annotation, so make sure you have selected the correct element**
@@ -101,35 +101,35 @@ The **Delete** button allows you to delete a selected annotation. By default, th
 
 
 
-<img src="/assets/img/doc/Annotation_07.jpg" width ="300" alt="illustration annotations"/>
+<img class="shot-small" src="/assets/img/doc/Annotation_07_en.webp" alt="Settings of a selected annotation" width="318" height="765" loading="lazy" />
 
 
-There are several parameters to modify your annotation. You will see in the image above the most commonly used settings highlighted. We will detail them below.
+There are several parameters to modify your annotation. The most commonly used ones are detailed below.
 
 
 ## Enhance your Annotation
 
 
 ### Annotation style
-<img src="/assets/img/doc/Annotation_08.jpg" width ="300" alt="illustration annotations" />
+<img class="shot-small" src="/assets/img/doc/Annotation_08_en.webp" alt="An annotation's Style, Scale, Offset and Color settings" width="314" height="130" loading="lazy" />
 
 
 The **Style** parameter allows you to change, as its name suggests, the style of the annotation.
 
 
-<img src="/assets/img/doc/Annotation_09.jpg" width ="100" alt="illustration annotations"/>
+<img class="shot-small" src="/assets/img/doc/Annotation_09_en.webp" alt="An annotation in the Standard style" width="167" height="71" loading="lazy" />
 
 
 * By default, the style is set on **Standard**. It corresponds to an annotation of which only the Title is displayed.
 
 
-<img src="/assets/img/doc/Annotation_10.jpg" width ="200" alt="illustration annotations"/>
+<img class="shot-small" src="/assets/img/doc/Annotation_10_en.webp" alt="An annotation in the Circle style" width="110" height="110" loading="lazy" />
 
 
 * The **Circle** Style replaces the annotation with a circle on which the user can click to unfold the annotation and read the information given.
 
 
-<img src="/assets/img/doc/Annotation_11.jpg" width ="200" alt="illustration annotations"/>
+<img class="shot-small" src="/assets/img/doc/Annotation_11_en.webp" alt="An annotation in the Extended style, with its title and description" width="273" height="131" loading="lazy" />
 
 
 * The **Extended** Style is a standard type annotation on which the user can click to expand it and display the information contained in the annotation description.
@@ -144,7 +144,7 @@ To name an annotation, simply change the text in the **Title** parameter. A titl
 For greater effectiveness, we advise you to use short and concise titles. If you need to add information, you can change the style of the annotation to "Extended" to add a short description of 200 characters maximum.
 
 
-The description must be added in the "**Lead**" parameter. The numbers displayed on the side correspond to the number of words contained in the Lead.
+The description must be added in the "**Lead**" parameter. The counter next to it shows the number of characters used, out of 200.
 
 
 It is entirely possible that the 200 characters of a description are not enough to effectively describe the part shown. If you would like to add more content to your annotation, please refer to the following guide: <a href="article">Create Articles</a>.
@@ -153,7 +153,7 @@ It is entirely possible that the 200 characters of a description are not enough 
 
 If your annotation has an "**Extented**" style, it is entirely possible to link it to an article in the form of "*learn more*"
 
-<img src="/assets/img/doc/Annotation_12.jpg" width ="300" alt="illustration annotations"/>
+<img class="shot-small" src="/assets/img/doc/Annotation_12_en.webp" alt="An annotation linked to an article, with its &quot;Read more&quot; link" width="273" height="152" loading="lazy" />
 
 To link your annotation to an article, simply select the desired article in the "**Article**" parameter.
 

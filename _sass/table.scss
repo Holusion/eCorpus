@@ -13,3 +13,11 @@ table {
 
 tr:nth-child(even){background-color: #f2f2f2;}
 tr:hover {background-color: #ddd;}
+// On a phone, wide tables scroll sideways instead of widening the page
+@media screen and (max-width: 600px){
+  main table{
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}

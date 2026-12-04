@@ -7,7 +7,7 @@ rank: 10
 
 
 
-<img  src="/assets/img/doc/AR_nu_fardeau.jpg" title="Modèle 3D en Réalité Augmentée" class="fluid" alt="Modèle 3D en Réalité Augmentée">
+<img class="shot" src="/assets/img/doc/AR_nu_fardeau.jpg" alt="Modèle 3D en Réalité Augmentée" width="1333" height="750" loading="lazy" />
 
 La fonctionnalité **Augmented Reality** (AR), dites **Réalité Augmentée** (RA) permet la surimpression d'un objet numérique dans un environnement réel.
 
@@ -102,7 +102,7 @@ curl -L -XPUT -H "Authorization: Bearer ${TOKEN}" --data-binary @${FILENAME}.usd
 
 La scène proposera maintenant un option AR pour les mobiles iOS ayant accès à l'ARKit.
 
-<img  src="/assets/img/doc/AR.jpg" title="Option AR activée sur mobile" class="fluid" alt="Option AR activée sur mobile">
+<img class="shot-small" src="/assets/img/doc/AR.jpg" alt="Option AR activée sur mobile" width="750" height="1086" loading="lazy" />
 
 
 ### Smartphone (Android)
@@ -149,7 +149,7 @@ Le resultat devrait s'approcher de celui-ci :
 }
 ```
 
-Il est également possible de Glisser/Déposer un modèle au format .GLB sur dans une scène eCorpus déjà existante et de lui sélectionner la Dérivative: "AR".
+Il est également possible d'importer un modèle au format .GLB dans une scène eCorpus déjà existante avec le bouton **Import** du Navigator de Voyager Story : choisissez **Modèle existant**, puis la qualité **AR** (voir [Importer des fichiers dans la scène](../tutorials/import.html#importer-des-fichiers-dans-la-scène)).
 
 Cette opération rajoutera une dérivative dans le SVX sous cette forme:
 
@@ -202,4 +202,4 @@ curl -L -XPUT -H "Authorization: Bearer ${TOKEN}" --data-binary @${FILENAME}.usd
 
 La scène proposera maintenant un option AR pour les mobiles Android ayant un navigateur compatible.
 
-<img  src="/assets/img/doc/AR.jpg" title="Option AR activée sur mobile" class="fluid" alt="Option AR activée sur mobile">
+<img class="shot-small" src="/assets/img/doc/AR.jpg" alt="Option AR activée sur mobile" width="750" height="1086" loading="lazy" />
