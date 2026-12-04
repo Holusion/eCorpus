@@ -592,4 +592,23 @@ export default [
       return around(page, tree, 0);
     },
   })),
+
+  //////////////////////// tutorials/embed ////////////////////////
+  {
+    name: "embed_link",
+    async run(page, { lang }) {
+      await voyager(page, RICH, lang, { edit: false });
+      await page.locator(".sv-main-menu ff-button[icon=share]").click();
+      await page.waitForTimeout(1200);
+      // The embed code holds the page's origin: show an example domain rather than the docs server's
+      await page.evaluate(() => {
+        const walk = root => { for (const e of root.querySelectorAll("*")) {
+          if ((e.tagName === "TEXTAREA" || e.tagName === "INPUT") && e.value.includes(location.origin)) e.value = e.value.replaceAll(location.origin, "https://ecorpus.example.org");
+          else if (e.childNodes.length === 1 && e.firstChild.nodeType === 3 && e.textContent.includes(location.origin)) e.textContent = e.textContent.replaceAll(location.origin, "https://ecorpus.example.org");
+          if (e.shadowRoot) walk(e.shadowRoot);
+        } };
+        walk(document);
+      });
+    },
+  },
 ];

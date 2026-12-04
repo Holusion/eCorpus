@@ -997,5 +997,23 @@
   "stored": 1680,
   "encoding": "palette 128",
   "bytes": 10182
+ },
+ "embed_link": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 53844
+ },
+ "embed_link_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 54418
  }
 }

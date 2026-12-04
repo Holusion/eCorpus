@@ -56,7 +56,8 @@
   "Audio_10": "Barre d'outils de l'onglet Media, bouton de création de dossier",
   "Audio_11": "Paramètres Title, Language, Filepath et CaptionPath d'un élément sonore",
   "Lights_01": "Lumières par défaut d'une nouvelle scène dans le Navigator : Shadow Caster #1 et #2, Environment",
-  "Lights_add_light": "Bouton + à droite de « Lights » dans le Navigator, pour ajouter une lumière"
+  "Lights_add_light": "Bouton + à droite de « Lights » dans le Navigator, pour ajouter une lumière",
+  "embed_link": "Visualiseur avec la fenêtre de partage ouverte : réseaux sociaux et code iframe à copier"
  },
  "en": {
   "Account_Connect_01": "eCorpus login page, with the username and password filled in",
@@ -115,6 +116,7 @@
   "Audio_10": "Media tab toolbar, new folder button",
   "Audio_11": "An audio element's Title, Language, Filepath and CaptionPath settings",
   "Lights_01": "A new scene's default lights in the Navigator: Shadow Caster #1 and #2, Environment",
-  "Lights_add_light": "The + button on the right of \"Lights\" in the Navigator, to add a light"
+  "Lights_add_light": "The + button on the right of \"Lights\" in the Navigator, to add a light",
+  "embed_link": "The viewer with its share window open: social networks and the iframe code to copy"
  }
 }
