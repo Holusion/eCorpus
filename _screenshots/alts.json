@@ -57,7 +57,15 @@
   "Audio_11": "Paramètres Title, Language, Filepath et CaptionPath d'un élément sonore",
   "Lights_01": "Lumières par défaut d'une nouvelle scène dans le Navigator : Shadow Caster #1 et #2, Environment",
   "Lights_add_light": "Bouton + à droite de « Lights » dans le Navigator, pour ajouter une lumière",
-  "embed_link": "Visualiseur avec la fenêtre de partage ouverte : réseaux sociaux et code iframe à copier"
+  "embed_link": "Visualiseur avec la fenêtre de partage ouverte : réseaux sociaux et code iframe à copier",
+  "Confidentialite_01": "Page Paramètres d'une scène : droits d'accès et tags",
+  "Confidentialite_02": "Tableau des droits d'accès : accès public, accès par défaut, groupes et utilisateurs",
+  "Confidentialite_03": "Badge « Publique » et cadenas ouvert d'une scène ouverte à tous",
+  "Confidentialite_04": "Badge « Privée » et cadenas ouvert d'une scène réservée aux utilisateurs connectés",
+  "Confidentialite_05": "Badge « Privée » et cadenas fermé d'une scène entièrement privée",
+  "Confidentialite_06": "Gestion des groupes dans l'interface d'administration",
+  "Confidentialite_07": "Page d'un groupe : ses membres et les scènes auxquelles il a accès",
+  "UserManagement": "Gestion des utilisateurs dans l'interface d'administration : rôles, liens de connexion et suppression"
  },
  "en": {
   "Account_Connect_01": "eCorpus login page, with the username and password filled in",
@@ -117,6 +125,14 @@
   "Audio_11": "An audio element's Title, Language, Filepath and CaptionPath settings",
   "Lights_01": "A new scene's default lights in the Navigator: Shadow Caster #1 and #2, Environment",
   "Lights_add_light": "The + button on the right of \"Lights\" in the Navigator, to add a light",
-  "embed_link": "The viewer with its share window open: social networks and the iframe code to copy"
+  "embed_link": "The viewer with its share window open: social networks and the iframe code to copy",
+  "Confidentialite_01": "A scene's Settings page: access rights and tags",
+  "Confidentialite_02": "Access rights table: public access, default access, groups and users",
+  "Confidentialite_03": "\"Public\" badge and open padlock of a scene open to everyone",
+  "Confidentialite_04": "\"Private\" badge and open padlock of a scene restricted to signed-in users",
+  "Confidentialite_05": "\"Private\" badge and closed padlock of a fully private scene",
+  "Confidentialite_06": "Group management in the administration interface",
+  "Confidentialite_07": "A group's page: its members and the scenes it can access",
+  "UserManagement": "User management in the administration interface: roles, login links and deletion"
  }
 }

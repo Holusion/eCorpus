@@ -611,4 +611,52 @@ export default [
       });
     },
   },
+
+  //////////////////////// explainers/permissions ////////////////////////
+  // croix-clairmarais: a group (Musée, write) and a named user (emma, read) besides alice. See seed.mjs.
+  {
+    name: "Confidentialite_01",
+    async run(page, { lang }) {
+      await ui(page, "/ui/scenes/croix-clairmarais/settings", lang);
+    },
+  },
+  {
+    name: "Confidentialite_02",
+    async run(page, { lang, t }) {
+      await ui(page, "/ui/scenes/croix-clairmarais/settings", lang);
+      return around(page, page.locator("section, .section, .container").filter({ hasText: t("Droits d'accès", "Access rights") }).first(), 0);
+    },
+  },
+  // the title row of a scene's page: badge (public access) and padlock (default access)
+  ...[["Confidentialite_03", "Monument_aux_masques"], ["Confidentialite_04", "croix-clairmarais"], ["Confidentialite_05", "pyxide-pediculee"]].map(([name, scene]) => ({
+    name,
+    async run(page, { lang }) {
+      await ui(page, `/ui/scenes/${enc(scene)}/`, lang);
+      const b = await page.locator(".section-column .col > div").first().boundingBox();
+      return rect(Math.floor(b.x - 10), Math.floor(b.y - 6), Math.ceil(b.width + 12), Math.ceil(b.height + 4));
+    },
+  })),
+  {
+    name: "Confidentialite_06",
+    async run(page, { lang }) {
+      await ui(page, "/ui/admin/groups", lang);
+    },
+  },
+  {
+    name: "Confidentialite_07",
+    async run(page, { lang }) {
+      await ui(page, "/ui/admin/groups", lang);
+      await page.getByRole("link", { name: "Musée", exact: true }).click();
+      await page.waitForLoadState("load");
+      await settle(page, { quiet: 800 });
+    },
+  },
+
+  //////////////////////// advancedUses/userAdministration ////////////////////////
+  {
+    name: "UserManagement",
+    async run(page, { lang }) {
+      await ui(page, "/ui/admin/users", lang);
+    },
+  },
 ];

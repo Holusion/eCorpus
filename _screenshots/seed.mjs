@@ -28,6 +28,7 @@ const tags = {
   "Breviaire_8K": ["Manuscrits"],
   "02_Inrap_Biface Acheuleen": ["Préhistoire"],
   "Nu_au_fardeau_CSAKY": ["Sculpture"],
+  "Monument_aux_masques": ["Sculpture"],
 };
 
 /** scene → access. The rest keep the defaults: public none, default read. */
@@ -37,6 +38,8 @@ const access = {
   "02_Inrap_Biface Acheuleen": { public_access: "read" },
   "Nu_au_fardeau_CSAKY": { public_access: "read" },
   "Breviaire_8K": { default_access: "none" },
+  "Monument_aux_masques": { public_access: "read" },
+  "pyxide-pediculee": { default_access: "none" },
 };
 const grants = {
   "croix-clairmarais": [{ groupName: "Musée", access: "write" }, { username: "emma", access: "read" }],

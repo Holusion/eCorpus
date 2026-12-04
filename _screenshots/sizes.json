@@ -638,6 +638,132 @@
   "encoding": "palette 128",
   "bytes": 2332
  },
+ "Confidentialite_01": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 26828
+ },
+ "Confidentialite_01_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 23190
+ },
+ "Confidentialite_02": {
+  "css": [
+   834,
+   508
+  ],
+  "stored": 1251,
+  "encoding": "palette 128",
+  "bytes": 9944
+ },
+ "Confidentialite_02_en": {
+  "css": [
+   834,
+   508
+  ],
+  "stored": 1251,
+  "encoding": "palette 128",
+  "bytes": 8854
+ },
+ "Confidentialite_03": {
+  "css": [
+   590,
+   118
+  ],
+  "stored": 885,
+  "encoding": "palette 128",
+  "bytes": 4350
+ },
+ "Confidentialite_03_en": {
+  "css": [
+   590,
+   118
+  ],
+  "stored": 885,
+  "encoding": "palette 128",
+  "bytes": 3916
+ },
+ "Confidentialite_04": {
+  "css": [
+   590,
+   184
+  ],
+  "stored": 885,
+  "encoding": "palette 128",
+  "bytes": 6526
+ },
+ "Confidentialite_04_en": {
+  "css": [
+   590,
+   184
+  ],
+  "stored": 885,
+  "encoding": "palette 128",
+  "bytes": 6532
+ },
+ "Confidentialite_05": {
+  "css": [
+   590,
+   118
+  ],
+  "stored": 885,
+  "encoding": "palette 128",
+  "bytes": 4040
+ },
+ "Confidentialite_05_en": {
+  "css": [
+   590,
+   118
+  ],
+  "stored": 885,
+  "encoding": "palette 128",
+  "bytes": 4166
+ },
+ "Confidentialite_06": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 24566
+ },
+ "Confidentialite_06_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 22334
+ },
+ "Confidentialite_07": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 16916
+ },
+ "Confidentialite_07_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 15592
+ },
  "Lights_01": {
   "css": [
    318,
@@ -997,6 +1123,24 @@
   "stored": 1680,
   "encoding": "palette 128",
   "bytes": 10182
+ },
+ "UserManagement": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 38432
+ },
+ "UserManagement_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 35928
  },
  "embed_link": {
   "css": [
