@@ -57,8 +57,9 @@ Values from the task's `inputs` are mapped to its output using its data value an
 
 ### Debugging tasks
 
-Enabling `NODE_DEBUG` flags can be pretty verbose but it might help a lot :
+Task logs go through the instance's log (see [LOG_LEVEL](../hosting/configuration#log_level)), under the following modules. The `debug` level, the default outside production, shows them in detail:
 
-- **tasks:logs**: Show tasks logs
-- **tasks:scheduler**: Task scheduling flow. Mainly helps diagnosing early returns and unexpected `wait` behaviours
-- **tasks:processor**: Task processing flow, to diagnose concurrency issues and deadlocks
+- **tasks:logs**: the tasks' logs
+- **tasks:scheduler**: the task scheduling flow. Mainly helps diagnosing early returns and unexpected `wait` behaviours
+
+Each task's logs are also stored in the database, and shown on the task's page (the "**tasks**" menu of the scene, the user or the administration).

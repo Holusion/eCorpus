@@ -39,26 +39,11 @@ Lorsqu'une tâche doit se résoudre en un groupe d'enfants, utilisez le modèle 
 
 ### Flux de contrôle
 
-#### Démarrage d'une tâche
+#### Débogage des tâches
 
-Une tâche démarrera lorsque **TOUTES** ces conditions seront réunies simultanément :
-- La tâche a le statut `pending`
-- Toutes les tâches de sa propriété `after` ont le statut `success`
-- Une file de traitement est disponible (le nombre de tâches concurrentes est strictement limité)
+Les journaux des tâches passent par le journal de l'instance (voir [LOG_LEVEL](../hosting/configuration#log_level)), sous les modules suivants. Le niveau `debug`, par défaut hors production, les affiche en détail :
 
-#### map-reduce
+- **tasks:logs** : les journaux des tâches
+- **tasks:scheduler** : le flux d'ordonnancement des tâches. Aide principalement à diagnostiquer les retours anticipés et les comportements inattendus de `wait`
 
-Un modèle `map/reduce` peut être réalisé à l'aide de `groupOutputsTask` et d'un langage de substitution de chaînes simplifié.
-
-Les valeurs des `inputs` de la tâche sont mappées vers sa sortie en utilisant sa valeur de données et en substituant `$[<task_id>]` par la sortie de la tâche correspondante.
-
-
-
-
-### Débogage des tâches
-
-Activer les drapeaux `NODE_DEBUG` peut être assez verbeux, mais cela peut s'avérer très utile :
-
-- **tasks:logs** : Afficher les journaux des tâches
-- **tasks:scheduler** : Flux d'ordonnancement des tâches. Aide principalement à diagnostiquer les retours anticipés et les comportements inattendus de `wait`
-- **tasks:processor** : Flux de traitement des tâches, pour diagnostiquer les problèmes de concurrence et les interblocages
+Les journaux de chaque tâche sont aussi enregistrés en base, et consultables sur la page de la tâche (menu "**tâches**" de la scène, de l'utilisateur ou de l'administration).
