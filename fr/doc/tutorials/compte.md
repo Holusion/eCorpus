@@ -70,23 +70,16 @@ Vous trouverez également un bouton pour vous **déconnecter** en bas de page.
 ### Charger un modèle 3D sur votre compte eCorpus
 
 #### Comment générer et mettre en ligne votre modèle 3D
-Pour **charger un modèle 3D** sur votre compte eCorpus, il vous suffit de vous rendre la page principal de votre base de donnée. Vous pouvez notamment vous y rendre en cliquant sur le logo affiché en haut à gauche de la page.
 
-<img src="/assets/img/doc/SceneCreation_01.jpg" width ="800" alt="illustration connexion" />
+Pour **charger un modèle 3D** sur votre compte eCorpus, rendez-vous sur la page d'accueil de votre base de données. Le logo affiché en haut à gauche de la page y ramène à tout moment.
 
-Vous trouverez un onglet "**Tools**" en haut à gauche dans lequel s'imbrique 3 boutons. Cliquez sur le bouton "**Créer une scène**". La page changera pour afficher les paramètres de création de scènes eCorpus.
+Dans la barre de navigation, cliquez sur "**créer**". La page de téléversement s'ouvre : déposez vos fichiers dans la zone prévue, ou cliquez dans cette zone pour parcourir vos documents.
 
-<img src="/assets/img/doc/SceneCreation_06.jpg" width ="100%" alt="paramètre création de scène" />
+<img src="/assets/img/doc/SceneCreation_06.jpg" width="100%" alt="page de téléversement d'une scène" />
 
-Une fois rendu, cliquez sur le bouton "**Choisir un fichier**". Un pop-up apparaîtra vous demandant de sélectionnier dans vos documents le fichiers à téléverser sur la base de données.
+Renseignez le **nom de la scène** (il apparaît dans l'URL, évitez les caractères spéciaux) et sa **langue par défaut**, puis cliquez sur "**créer une scène**" pour lancer l'import du modèle.
 
-* *Vous pouvez également glisser déposer le fichier à téléverser directement sur l'onglet*
-
-Enfin, nommez votre scène (ce nom sera directement visible dans l'URL, par conséquent, veuillez éviter les caractères spéciaux), sélectionner la langue par défaut de votre, et cliquer sur le bouton "**créer une scène**" pour lancer l'import de votre modèle 3D dans la base de données.
-
-
-* Seule l'extension .glb est utilisable sur l'editeur eCorpus. Pour apprendre à exporter un modèle en .glb, veuillez vous réferrer à ce guide: <a href="../advancedUses/models/model">Préparer son modèle 3D</a>.
-
+* Les formats **.glb** et **.gltf** sont utilisés par l'éditeur eCorpus, ainsi que **.obj** accompagné de ses matériaux. Pour apprendre à exporter un modèle en .glb, reportez-vous à ce guide : <a href="../advancedUses/models/model">Préparer son modèle 3D</a>.
 
 ## Tester eCorpus
 

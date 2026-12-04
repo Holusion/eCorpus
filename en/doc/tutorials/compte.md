@@ -71,21 +71,15 @@ You will also find a **Log Out** button at the bottom of the page.
 
 #### How to Generate and Upload a 3D Model
 
-To **upload a 3D model** to your eCorpus account, go to the homepage of your database. You can do this by clicking on the logo at the top left of the page.
+To **upload a 3D model** to your eCorpus account, go to the homepage of your database. The logo in the top-left corner brings you back there at any time.
 
-<img src="/assets/img/doc/SceneCreation_01.jpg" width="800" alt="Homepage navigation" />
+In the navigation bar, click "**upload**". The page opens: drop your files into the area, or click inside it to browse your computer.
 
-At the top left, you will find a "**Tools**" tab containing three buttons. Click the "**Create Scene**" button. The page will then display the eCorpus scene creation settings.
+<img src="/assets/img/doc/SceneCreation_06.jpg" width="100%" alt="scene upload page" />
 
-<img src="/assets/img/doc/SceneCreation_06.jpg" width="100%" alt="Scene creation settings" />
+Fill in the **scene name** (it appears in the URL, so avoid special characters) and the **default language**, then click "**create a scene**" to start the import.
 
-Next, click on "**Choose a file**". A pop-up will appear prompting you to select a file from your device to upload to the database.
-
-* *You can also drag and drop the file directly into the tab.*
-
-Finally, name your scene (this name will appear in the URL, so avoid special characters), select the default language, and click the "**Create Scene**" button to begin importing your 3D model into the database.
-
-* Only `.glb` files are supported in the eCorpus editor. To learn how to export a model in `.glb` format, refer to this guide: <a href="../advancedUses/models/model">Preparing Your 3D Model</a>.
+* The eCorpus editor uses **.glb** and **.gltf** files, as well as **.obj** files with their materials. To learn how to export a model as .glb, see this guide: <a href="../advancedUses/models/model">Preparing Your 3D Model</a>.
 
 ## Testing eCorpus
 
