@@ -271,9 +271,9 @@ onboarding:
       ne possédez pas.
   archives:
     lead: >
-      Archiver une scène la retire des résultats de recherche et de votre liste de scènes
-      tout en conservant ses données sur le serveur. Les scènes archivées peuvent être
-      restaurées à tout moment depuis cette page. Le bouton « Archiver » se trouve dans
+      Archiver une scène la retire des résultats de recherche et de votre liste de scènes.
+      Les scènes archivées peuvent être restaurées depuis cette page pendant un mois,
+      puis elles sont définitivement supprimées. Le bouton « Archiver » se trouve dans
       les paramètres de chaque scène.
   tags:
     lead: >
@@ -401,9 +401,10 @@ leads:
   noResults: >
     Aucun résultat. Affinez votre recherche ou revenez en arrière
   archiveDelete: >
-    Archiver la scène pour la rend inaccessible, mais elle peut être restaurée par l'administrateur de cette instance
+    Archiver la scène la rend inaccessible. Elle peut être restaurée pendant un mois, puis elle est définitivement supprimée.
   archiveRestore: >
-    Vous pouvez restaurer cette scène en cliquant sur le bouton ci-contre
+    Vous pouvez restaurer cette scène en cliquant sur le bouton ci-contre.
+    Les scènes archivées sont définitivement supprimées un mois après leur archivage.
   thumbnailFor: >
     Image miniature pour {{what}}
   tours_zero: "aucune visite guidée"

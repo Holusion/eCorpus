@@ -11,6 +11,7 @@ import { Config } from "../../utils/config.js";
 import { TaskScheduler } from "../scheduler.js";
 import {
   cleanOldTasks,
+  cleanArchivedScenes,
   cleanLooseObjects,
   checkForMissingObjects,
   cleanTaskArtifacts,
@@ -278,6 +279,50 @@ describe("cleanup handlers", function () {
     });
   });
 
+  describe("cleanArchivedScenes", function () {
+    /** A scene archived `ageDays` ago, holding a file */
+    async function archived(name: string, ageDays: number, content = name): Promise<number> {
+      const scene_id = await vfs.createScene(name);
+      await vfs.writeFile(dataStream([content]), { scene: scene_id, name: "foo.txt", mime: "text/plain", user_id: null });
+      await vfs.archiveScene(scene_id);
+      await handle.run(`UPDATE scenes SET archived = now() - ($2::int || ' days')::interval WHERE scene_id = $1`, [scene_id, ageDays]);
+      return scene_id;
+    }
+    const sceneIds = async () => (await handle.all<{ id: string }>(`SELECT scene_id::text AS id FROM scenes`)).map(r => parseInt(r.id));
+
+    it("deletes the scenes archived more than a month ago, with their history", async function () {
+      const old = await archived("old", 40);
+      const recent = await archived("recent", 20);
+      const live = await vfs.createScene("live");
+      //Archiving doesn't touch the scene's creation date
+      await handle.run(`UPDATE scenes SET ctime = now() - interval '2 years'`);
+
+      expect(await scheduler.run({ handler: cleanArchivedScenes, data: {} })).to.equal("Deleted 1 scene archived more than a month ago");
+      expect(await sceneIds()).to.have.members([recent, live]);
+      expect(await handle.all(`SELECT file_id FROM files WHERE fk_scene_id = $1`, [old])).to.have.length(0);
+    });
+
+    it("lets the next loose objects cleanup free their objects, unless another scene uses them", async function () {
+      const hashOf = async (scene: number) => (await handle.get<{ hash: string }>(`SELECT hash FROM files WHERE fk_scene_id = $1 AND name = 'foo.txt'`, [scene]))!.hash;
+      const gone = await hashOf(await archived("gone", 40, "only in gone"));
+      const shared = await hashOf(await archived("shared", 40, "also elsewhere"));
+      const other = await vfs.createScene("other");
+      await vfs.writeFile(dataStream(["also elsewhere"]), { scene: other, name: "foo.txt", mime: "text/plain", user_id: null });
+      const objects = () => fs.readdir(vfs.objectsDir);
+      expect(await objects()).to.include.members([gone, shared]);
+
+      await scheduler.run({ handler: cleanArchivedScenes, data: {} });
+      await scheduler.run({ handler: cleanLooseObjects, data: { graceMs: 0 } });
+      expect(await objects()).to.include(shared).and.not.include(gone);
+    });
+
+    it("does nothing when no archive is old enough", async function () {
+      await archived("recent", 20);
+      expect(await scheduler.run({ handler: cleanArchivedScenes, data: {} })).to.be.undefined;
+      expect(await sceneIds()).to.have.length(1);
+    });
+  });
+
   describe("cleanOldNotifications", function () {
     let uid: number;
     this.beforeEach(async function () {
@@ -382,7 +427,7 @@ describe("cleanup handlers", function () {
   });
 
   describe("runCleanup", function () {
-    const expectedPhases = ["cleanLooseObjects", "checkForMissingObjects", "cleanTemporaryFiles", "cleanTaskArtifacts", "cleanOldTasks", "cleanOldNotifications", "cleanExpiredCredentials", "optimize"];
+    const expectedPhases = ["cleanArchivedScenes", "cleanLooseObjects", "checkForMissingObjects", "cleanTemporaryFiles", "cleanTaskArtifacts", "cleanOldTasks", "cleanOldNotifications", "cleanExpiredCredentials", "optimize"];
 
     async function expectAllPhasesSucceed() {
       const tree = await handle.all<{ type: string; status: string }>(`
@@ -441,6 +486,7 @@ describe("cleanup handlers", function () {
         expect(err.errors[0].code).to.equal("ENOENT");
         expect(await statuses()).to.deep.equal({
           runCleanup: "error",
+          cleanArchivedScenes: "success",
           cleanLooseObjects: "error",
           checkForMissingObjects: "success",
           cleanTemporaryFiles: "success",

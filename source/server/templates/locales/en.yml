@@ -268,9 +268,9 @@ onboarding:
       group if you need to collaborate on scenes you do not own.
   archives:
     lead: >
-      Archiving a scene removes it from search results and from your scenes list while
-      keeping its data on the server. Archived scenes can be restored at any time from
-      this page. The "Archive" button is available in any scene's settings.
+      Archiving a scene removes it from search results and from your scenes list.
+      Archived scenes can be restored from this page for a month, then they are
+      deleted for good. The "Archive" button is available in any scene's settings.
   tags:
     lead: >
       No tag has been created on this instance yet. Tags group scenes into <i>collections</i>
@@ -385,9 +385,10 @@ leads:
   noResults: >
     No results. Maybe try to change your query?
   archiveDelete: >
-    Archiving this scene makes it unreachable but it can still be restored by your instance administrator.
+    Archiving this scene makes it unreachable. It can be restored for a month, then it is deleted for good.
   archiveRestore: >
-    You can restore this scene using the "restore" button. This will rename the scene. 
+    You can restore this scene using the "restore" button. This will rename the scene.
+    Archived scenes are deleted for good a month after being archived.
   thumbnailFor: >
     Image miniature pour {{what}}
   tours_zero: "no tours"
