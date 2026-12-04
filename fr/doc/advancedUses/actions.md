@@ -57,7 +57,7 @@ Pour faire **apparaître ces outils**, il suffit de cliquer sur l'icône corresp
 
 **A noter** les points de vue sont fixés par rapport à la **scène**. Si votre objet n'apparait pas dans le bon angle en selectionnant une vue spécifique, c'est que l'objet est mal orienté par rapport à la scène.
 
-Pour **réorienter l'objet**, veuillez vous rendre dans l'onglet **Pose** en haut de l'Explorer. Pour en savoir plus, vous pouvez consulter [ce guide](../tutorials/import).
+Pour **réorienter l'objet**, sélectionnez le modèle dans le Navigator, puis cliquez sur le bouton **Pose** en haut de ses Paramètres. Pour en savoir plus, vous pouvez consulter [ce guide](../tutorials/import).
 
 #### Réaliser une Orthophoto avec l'Outil Vue
 
@@ -239,7 +239,7 @@ Les unités de mesures affichées par la distance sont liées au paramètre de *
 
 ##### Modifier les unités de mesure d'une scène
 
-Pour **modifier cette unité de mesure**, rendez-vous dans l'onglet **"Pose"** en haut de l'Explorer. Sélectionner ensuite un modèle dans le Navigator à gauche de l'Explorer.
+Pour **modifier cette unité de mesure**, sélectionnez un modèle dans le Navigator, à gauche de l'Explorer, puis cliquez sur le bouton **"Pose"** en haut de ses Paramètres : les unités se règlent dans le panneau qui s'ouvre.
 
 <img src="/assets/img/doc/Tools_26.jpg" width ="400" alt="illustration Media Voyager" />
 

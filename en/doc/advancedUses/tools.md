@@ -66,7 +66,7 @@ To **make these tools appear**, simply click on the corresponding icon, on the l
 
 **Note** viewpoints are fixed relative to the **scene**. If your object does not appear at the correct angle when selecting a specific view, it means the object is incorrectly oriented relative to the scene.
 
-To **reorient the object**, please go to the **Pose** tab at the top of the Explorer. To learn more, you can consult [this guide](../tutorials/import).
+To **reorient the object**, select the model in the Navigator, then click the **Pose** button at the top of its Settings. To learn more, you can consult [this guide](../tutorials/import).
 
 #### Creating an Orthophoto with the View Tool
 
@@ -222,7 +222,7 @@ The units of measurement displayed by the distance are linked to the scene's **G
 
 ##### Modifying a Scene's Units of Measurement
 
-To **modify this unit of measurement**, go to the **"Pose"** tab at the top of the Explorer. Then select a model in the Navigator to the left of the Explorer.
+To **change this unit of measurement**, select a model in the Navigator, on the left of the Explorer, then click the **"Pose"** button at the top of its Settings: the units are set in the panel that opens.
 
 <img src="/assets/img/doc/Tools_26.jpg" width ="400" alt="illustration Media Voyager" />
 
