@@ -7,7 +7,8 @@
   falling back to Name.webp when there's no English variant (shots with no text).
 - Class "shot" (text width) for full-viewport shots, "shot-small" (centered, natural size) for
   crops narrower than the text column. width/height give the natural CSS size, so the layout doesn't jump.
-- Other images keep their file and get the same classes, from their file size and old width.
+- Other images keep their file: "shot" when at least as wide as the column, else "shot-small" at
+  the smaller of their file width and old width attribute (never upscaled).
 - Two or more images on one line become a centered <p class="shot-pair">.
 - Video iframes go in a responsive 16:9 .media block, which is full bleed.
 - alt texts: from alts.json when the image has one, else the existing alt.
@@ -61,15 +62,12 @@ def convert_img(tag, lang):
         path = os.path.join(ROOT, src.lstrip("/"))
         fw, fh = file_size(path)
         old = attr(tag, "width") or ""
-        if old.endswith("%") or not old:
-            small = fw < SMALL_BELOW
-            w = fw if small else fw
-        else:
-            w = min(int(old), fw) if int(old) < SMALL_BELOW else fw
-            small = int(old) < SMALL_BELOW
+        # never upscale: files narrower than the column are shown at most at their own size
+        small = fw < CROP_BELOW
+        w = fw
+        if small and old.isdigit():
+            w = min(int(old), fw)
         h = round(fh * w / fw)
-        if not small:
-            w, h = fw, fh
     alt = alts.get(lang, {}).get(name, alt)
     return render(src, alt.replace('"', "&quot;"), w, h, small)
 

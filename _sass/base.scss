@@ -101,14 +101,16 @@ main{
   p:has(> img.shot:only-child), p:has(> img.shot-small:only-child){
     margin: 0;
   }
+  // side by side, shrinking together when they don't fit
   .shot-pair{
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
     align-items: flex-start;
     gap: 1rem;
     margin: 1.5rem 0;
     img.shot-small{
+      flex: 0 1 auto;
       margin: 0;
       min-width: 0;
     }
