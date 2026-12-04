@@ -89,7 +89,7 @@ Les modèles utilisent un système de PBR (*Physically Based Rendering*) permett
 
 Vous pouvez utiliser [ce modèle au format .glb](/assets/3d/DamagedHelmet.glb).
 
-[<img src="/assets/img/doc/DamagedHelmet_Preview.jpg" width="35%" alt="Prévisualisation du modèle de Test" />](/assets/3d/DamagedHelmet.glb)
+[<img class="shot-small" src="/assets/img/doc/DamagedHelmet_Preview.jpg" alt="Aperçu du modèle de test DamagedHelmet" width="320" height="292" loading="lazy" />](/assets/3d/DamagedHelmet.glb)
 
 Vous n'avez pas de compte eCorpus ? Pas de soucis ! Le mode Stand Alone vous permet de tester vos modèles 3D sans avoir de compte sur une base eCorpus : 
 

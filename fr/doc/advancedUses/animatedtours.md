@@ -331,7 +331,7 @@ Ce genre de raisonement n'est pas simple et demande de l'expérience, ne vous in
 
 Vous pouvez télécharger les principaux modèles 3D utilisés lors de cet exercice: [En cliquant ici](/assets/3d/ExerciceTuto.zip)
 
-[<img src="/assets/img/doc/AnimatedTour_Exo_25.jpg" width="400" alt="Prévisualisation du modèle de Test" />](/assets/3d/ExerciceTuto.zip)
+[<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_25.jpg" alt="Aperçu de la serrure de l'exercice" width="400" height="221" loading="lazy" />](/assets/3d/ExerciceTuto.zip)
 
 #### Etape 2: Importer ses modèles 3D dans la scène
 

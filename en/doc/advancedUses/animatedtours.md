@@ -319,7 +319,7 @@ This kind of reasoning is not simple and requires experience, don't worry if thi
 
 You can download the main 3D models used in this exercise: [By clicking here](/assets/3d/ExerciceTuto.zip)
 
-[<img src="/assets/img/doc/AnimatedTour_Exo_25.jpg" width="400" alt="Test model preview" />](/assets/3d/ExerciceTuto.zip)
+[<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_25.jpg" alt="Preview of the exercise's lock" width="400" height="221" loading="lazy" />](/assets/3d/ExerciceTuto.zip)
 
 #### Step 2: Import your 3D models into the scene
 
