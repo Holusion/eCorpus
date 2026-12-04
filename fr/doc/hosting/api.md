@@ -109,7 +109,7 @@ adresse e-mail), `users:admin` (liens de connexion, création d'administrateurs)
 la configuration, registre des clients OAuth). Aucun jeton — pas même de portée `all` — ne les porte : elles
 exigent une session interactive.
 
-Listez et révoquez vos jetons avec `GET`/`DELETE /auth/tokens`. Quiconque détient un jeton peut le révoquer via
+Listez vos jetons avec `GET /auth/tokens` et révoquez-les avec `DELETE /auth/tokens/{id}`. Quiconque détient un jeton peut le révoquer via
 `POST /auth/oauth/revoke`.
 
 #### OAuth2 (code d'autorisation + PKCE)
