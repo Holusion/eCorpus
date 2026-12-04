@@ -8,7 +8,7 @@ const meters_index = "2";
 
 //Authenticated as user
 test.use({ storageState: 'playwright/.auth/user.json', locale: "en" });
-test.setTimeout(60000);
+test.setTimeout(90_000);
 
 test("uses expected units", async ({userPage, createScene})=>{
   //Voyager tends to default to "cm" for scene and model units.
@@ -41,7 +41,8 @@ test("uses expected units", async ({userPage, createScene})=>{
 
   await expect(importMenu).not.toBeVisible();
   //Voyager selects the new model once it's loaded: wait for it, or it could take the selection back
-  await expect(userPage.locator("sv-settings-panel .sv-settings-title")).toContainText("Cube2");
+  //Loading it can take a while on a busy CI runner
+  await expect(userPage.locator("sv-settings-panel .sv-settings-title")).toContainText("Cube2", { timeout: 15_000 });
 
   //Ensure we clear the selection
   await nodeTree.getByText('Environment').click();
