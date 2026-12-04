@@ -33,7 +33,7 @@ Existing light sources are visible in the *Navigator* pannel (top left) :
 
 There are two ways to edit lights :
 
-- The [Light tool](../advancedUses/tools.html#the-lighting-tool), available in the scene toolbar. This allows to set the intensity and the colors (if applicable) of all the lights.
+- The [Light tool](../advancedUses/tools.html#the-lights-tool), available in the scene toolbar. This allows to set the intensity and the colors (if applicable) of all the lights.
 - Each light's settings. This allows set all the parameters of the lights, including their positions, and their shadow parameters if applicable.
 
 To edit a light's settings, select the light source you want to edit in the Navigator pannel on the left side.

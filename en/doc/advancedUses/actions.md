@@ -86,7 +86,7 @@ Once satisfied with your capture, click the **"Download"** button to download th
 
 **Be careful**: it is not necessary to click "Save" during this process. This operation is only useful if you want the screenshot to become the thumbnail of your scene.
 
-### The Texture tool
+### The Material tool
 
 <img class="shot" src="/assets/img/doc/Tools_06_en.webp" alt="Material tool and its materials" width="962" height="101" loading="lazy" />
 
@@ -169,7 +169,7 @@ It therefore serves to showcase them properly, and can be modified to match esta
 |**Floor**| Floor| Displays a radial gradient as the scene's floor. The square to its right represents its color setting| No|
 |**Env Map**| Env Map| Allows you to change the scene's Environment Map. It determines the metallic reflections adopted by objects with a Metallic value greater than 0| No|
 
-### The Lighting tool
+### The Lights tool
 
 <img class="shot" src="/assets/img/doc/Tools_15_en.webp" alt="Lights tool: intensity, color and light selection" width="962" height="159" loading="lazy" />
 
