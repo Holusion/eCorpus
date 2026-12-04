@@ -201,6 +201,14 @@ export default [
         await page.waitForTimeout(3000);
         console.log("  imported", name, (await names()).includes(name));
       }
+      // a tour, for the step 5 screenshots (no steps yet: the text creates them)
+      const svx = await (await api(page, "GET", `/scenes/${LOCK}/scene.svx.json`)).json();
+      svx.setups[0].tours ??= [];
+      if (!svx.setups[0].tours.length) {
+        svx.setups[0].tours.push({ id: "exoTour00001", steps: [], titles: { FR: "Exercice Visites Guidées animées", EN: "Animated guided tours exercise" }, leads: {} });
+        const r = await api(page, "PUT", `/scenes/${LOCK}/scene.svx.json`, svx, { "Content-Type": "application/si-dpo-3d.document+json" });
+        if (!r.ok()) throw new Error(`svx PUT ${r.status()}`);
+      }
       // the key's node: name it like the others
       const doc = await (await api(page, "GET", `/scenes/${LOCK}/scene.svx.json`)).json();
       let changed = false;
@@ -415,13 +423,13 @@ export default [
       await page.waitForTimeout(1000);
     },
   },
-  ...[["Annotation_03", 0, false], ["Annotation_04", 1, true], ["Annotation_05", 2, false], ["Annotation_06", 3, true]].map(([name, button, select]) => ({
+  ...[["Annotation_03", /^(Sélectionner|Select)$/, false], ["Annotation_04", /^(Déplacer|Move)$/, true], ["Annotation_05", /^(Créer|Create)$/, false], ["Annotation_06", /^(Supprimer|Delete)$/, true]].map(([name, button, select]) => ({
     name,
     async run(page, { lang, t }) {
       await voyager(page, RICH, lang);
       await task(page, "Annotations");
       if (select) await annotation(page, t, "Le filigrane", "Filigree");
-      await page.locator("sv-task-panel ff-button").nth(button).hover();
+      await page.locator("sv-task-panel ff-button").filter({ hasText: button }).first().hover();
       await page.waitForTimeout(400);
       return span(page, "sv-task-panel", "sv-annotation-list", 0);
     },
@@ -622,7 +630,7 @@ export default [
     async run(page, { lang }) {
       await audioScene(page, lang);
       await task(page, "Audio");
-      await page.locator("sv-task-panel ff-button").first().hover();
+      await page.locator("sv-task-panel ff-button[icon=create]").first().hover();
       return around(page, "sv-task-panel", 0);
     },
   },
@@ -895,4 +903,48 @@ export default [
       await blur(page);
     },
   },
+
+  //////////////////////// advancedUses/animatedtours: step 5, the tour ////////////////////////
+  {
+    name: "AnimatedTour_Exo_09",
+    async run(page, { lang, t }) {
+      await voyager(page, LOCK, lang);
+      await task(page, t("Visites", "Tours"));
+      return around(page, "sv-task-bar", 0);
+    },
+  },
+  ...[["AnimatedTour_Exo_10", "create", false], ["AnimatedTour_Exo_11", "bars", false], ["AnimatedTour_Exo_12", "bars", true]].map(([name, icon, open]) => ({
+    name,
+    async run(page, { lang, t }) {
+      await voyager(page, LOCK, lang);
+      await task(page, t("Visites", "Tours"));
+      await page.locator("sv-task-panel").getByText(t("Exercice Visites", "Animated guided"), { exact: false }).first().click();
+      await page.waitForTimeout(1000);
+      const b = page.locator(`sv-task-panel ff-button[icon=${icon}]`).first();
+      if (open) { await b.click(); await page.waitForTimeout(800); await page.mouse.move(700, 500); }
+      else await b.hover();
+      return around(page, "sv-task-panel", 0);
+    },
+  })),
+  ...[["AnimatedTour_Exo_13", null], ["AnimatedTour_Exo_17", /^(Create|Créer)$/], ["AnimatedTour_Exo_21", /^(Update|Mettre à jour|Metre à jour)$/]].map(([name, label]) => ({
+    name,
+    async run(page, { lang, t }) {
+      await voyager(page, LOCK, lang);
+      await task(page, t("Visites", "Tours"));
+      await page.locator("sv-task-panel").getByText(t("Exercice Visites", "Animated guided"), { exact: false }).first().click();
+      await page.waitForTimeout(1500);
+      await blur(page);
+      const update = page.locator("ff-button").filter({ hasText: /^(Update|Mettre à jour|Metre à jour)$/ }).first();
+      const top = (await update.boundingBox()).y - 4;
+      if (label) {
+        const buttons = page.locator("ff-button").filter({ hasText: label });
+        for (let i = 0; i < await buttons.count(); i++) {
+          const b = await buttons.nth(i).boundingBox();
+          if (b && Math.abs(b.y - top - 4) < 6) { await buttons.nth(i).hover(); break; }
+        }
+        return rect(320, top, 1120, 40);
+      }
+      return rect(320, top, 1120, 900 - top);
+    },
+  })),
 ];

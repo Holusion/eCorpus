@@ -97,7 +97,14 @@
   "AnimatedTour_Exo_04": "La clef sélectionnée : ses paramètres s'affichent sous le Navigator",
   "AnimatedTour_Exo_05": "Paramètres de la clef : transformation, modèle, objet et matériau",
   "AnimatedTour_Exo_06": "Bouton Pose en haut des paramètres de la clef",
-  "AnimatedTour_Exo_07": "Panneau Pose : Global Units et Item Units"
+  "AnimatedTour_Exo_07": "Panneau Pose : Global Units et Item Units",
+  "AnimatedTour_Exo_09": "Barre des tâches de Voyager Story, tâche Visites active",
+  "AnimatedTour_Exo_10": "Tâche Visites : bouton de création d'une visite",
+  "AnimatedTour_Exo_11": "Tâche Visites : bouton de configuration des visites, à droite",
+  "AnimatedTour_Exo_12": "Paramètres animés par la visite : Interface, Reader, Viewer, Navigation… Slicer, Models",
+  "AnimatedTour_Exo_13": "Éditeur de visite d'une visite encore sans étape",
+  "AnimatedTour_Exo_17": "Barre d'outils de l'éditeur de visite, bouton Créer",
+  "AnimatedTour_Exo_21": "Barre d'outils de l'éditeur de visite, bouton « Metre à jour »"
  },
  "en": {
   "Account_Connect_01": "eCorpus login page, with the username and password filled in",
@@ -197,6 +204,13 @@
   "AnimatedTour_Exo_04": "The key selected: its settings show below the Navigator",
   "AnimatedTour_Exo_05": "The key's settings: transform, model, object and material",
   "AnimatedTour_Exo_06": "The Pose button at the top of the key's settings",
-  "AnimatedTour_Exo_07": "Pose panel: Global Units and Item Units"
+  "AnimatedTour_Exo_07": "Pose panel: Global Units and Item Units",
+  "AnimatedTour_Exo_09": "Voyager Story's task bar, with the Tours task active",
+  "AnimatedTour_Exo_10": "Tours task: the button that creates a tour",
+  "AnimatedTour_Exo_11": "Tours task: the tour settings button, on the right",
+  "AnimatedTour_Exo_12": "Settings the tour animates: Interface, Reader, Viewer, Navigation… Slicer, Models",
+  "AnimatedTour_Exo_13": "Tour editor of a tour with no step yet",
+  "AnimatedTour_Exo_17": "Tour editor toolbar, Create button",
+  "AnimatedTour_Exo_21": "Tour editor toolbar, Update button"
  }
 }
