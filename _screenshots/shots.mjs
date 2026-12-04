@@ -577,4 +577,19 @@ export default [
   },
   // Audio_07 and Audio_08 (an annotation linked to an audio element) are not recaptured: selecting an
   // element in an annotation's Audio property reverts to "None" (see the PR). The old images stay.
+
+  //////////////////////// tutorials/lights (Sifflet_oiseau: the default lights of a new scene) ////////////////////////
+  ...[["Lights_01", false], ["Lights_add_light", true]].map(([name, hover]) => ({
+    name,
+    shared: true, // Navigator, node names: the same in both languages
+    async run(page, { lang }) {
+      await voyager(page, NEW, lang);
+      const tree = page.locator("sv-navigator-panel");
+      if (hover) await tree.locator(".ff-header", { hasText: "Lights" }).locator("ff-button, .ff-button, [class*=add]").first().hover().catch(async () => {
+        const b = await tree.getByText("Lights", { exact: true }).boundingBox();
+        await page.mouse.move(299, b.y + b.height / 2);
+      });
+      return around(page, tree, 0);
+    },
+  })),
 ];

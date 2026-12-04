@@ -26,7 +26,7 @@ By default, a Voyager scene includes an environment light that simulates the lig
 
 Existing light sources are visible in the *Navigator* pannel (top left) :
 <div class="center">
-<img src="/assets/img/doc/Lights_01.jpg" width ="400" alt="illustration Navigator lights" />
+<img class="shot-small" src="/assets/img/doc/Lights_01.webp" alt="A new scene's default lights in the Navigator: Shadow Caster #1 and #2, Environment" width="318" height="235" loading="lazy" />
 </div>
 
 ## Editing existing lights
@@ -51,8 +51,7 @@ If you do not want to use the environment light, you can disable it in its *Sett
 ### Shadows using the default "Shadow caster" lights
 
 <div class="media" style="display:flex; justify-content: center">
-<img src="/assets/img/doc/Lights_03.jpg" width ="700" alt="statue without shadows " />
-<img src="/assets/img/doc/Lights_02.jpg" width ="700" alt="statue with shadows" />
+<p class="shot-pair"><img class="shot-small" src="/assets/img/doc/Lights_03.jpg" alt="statue without shadows " width="516" height="542" loading="lazy" /> <img class="shot-small" src="/assets/img/doc/Lights_02.jpg" alt="statue with shadows" width="516" height="542" loading="lazy" /></p>
 </div>
 
 The default Voyager scene comes with two "Shadow Caster" lights. These lights are set up to contribute very little to the overall light intensity, but still project shadows. (See [directional lights](#directional-light) for more details) 
@@ -76,7 +75,7 @@ If a light source is no longer necessary, it can be turned off (by setting "Enab
 To add a light, use the "+" button on the right side of the "Lights" in the *Navigator* pannel (top left) :
 
 <div class="center">
-<img src="/assets/img/doc/Lights_add_light.png" width ="400" alt="illustration Navigator lights" />
+<img class="shot-small" src="/assets/img/doc/Lights_add_light.webp" alt="The + button on the right of &quot;Lights&quot; in the Navigator, to add a light" width="318" height="235" loading="lazy" />
 </div>
 
 Then select the appropriate type of light and enter a name for this light source. Press "Create Light".
@@ -105,7 +104,7 @@ Most light types are influenced by their position. To move a light source, use t
 <h4 id="ambient-light"> <svg width=1em xmlns="http://www.w3.org/2000/svg" viewBox="0 0 496 512"><path d="M336.5 160C322 70.7 287.8 8 248 8s-74 62.7-88.5 152h177zM152 256c0 22.2 1.2 43.5 3.3 64h185.3c2.1-20.5 3.3-41.8 3.3-64s-1.2-43.5-3.3-64H155.3c-2.1 20.5-3.3 41.8-3.3 64zm324.7-96c-28.6-67.9-86.5-120.4-158-141.6 24.4 33.8 41.2 84.7 50 141.6h108zM177.2 18.4C105.8 39.6 47.8 92.1 19.3 160h108c8.7-56.9 25.5-107.8 49.9-141.6zM487.4 192H372.7c2.1 21 3.3 42.5 3.3 64s-1.2 43-3.3 64h114.6c5.5-20.5 8.6-41.8 8.6-64s-3.1-43.5-8.5-64zM120 256c0-21.5 1.2-43 3.3-64H8.6C3.2 212.5 0 233.8 0 256s3.2 43.5 8.6 64h114.6c-2-21-3.2-42.5-3.2-64zm39.5 96c14.5 89.3 48.7 152 88.5 152s74-62.7 88.5-152h-177zm159.3 141.6c71.4-21.2 129.4-73.7 158-141.6h-108c-8.8 56.9-25.6 107.8-50 141.6zM19.3 352c28.6 67.9 86.5 120.4 158 141.6-24.4-33.8-41.2-84.7-50-141.6h-108z"/></svg> Ambient Light  </h4>
 
 <div class="media" style="display:flex; justify-content: center">
-<img src="/assets/img/doc/Lights_Ambient.png" width ="300" alt="statue without shadows " />
+<img class="shot-small" src="/assets/img/doc/Lights_Ambient.png" alt="statue without shadows " width="300" height="445" loading="lazy" />
 </div>
 
 This light uniformly illuminates all objects in the scene equally. It cannot be used to cast shadows as it does not have a direction.
@@ -117,7 +116,7 @@ This light uniformly illuminates all objects in the scene equally. It cannot be 
  Hemisphere Light </h4>
 
 <div class="media" style="display:flex; justify-content: center">
-<img src="/assets/img/doc/Lights_Hemisphere.png" width ="300" alt="statue without shadows " />
+<img class="shot-small" src="/assets/img/doc/Lights_Hemisphere.png" alt="statue without shadows " width="300" height="445" loading="lazy" />
 </div>
 
 A light source positioned above the scene, with color fading from the sky color to the ground color. This light cannot be used to cast shadows. 
@@ -131,7 +130,7 @@ A light source positioned above the scene, with color fading from the sky color 
 Directional Light </h4>
 
 <div class="media" style="display:flex; justify-content: center">
-<img src="/assets/img/doc/Lights_directional.png" width ="300" alt="statue without shadows " />
+<img class="shot-small" src="/assets/img/doc/Lights_directional.png" alt="statue without shadows " width="300" height="445" loading="lazy" />
 </div>
 
 A light emitted in a specific direction. This light will behave as though it is infinitely far away and the rays produced from it are all parallel. The common use case for this is to simulate daylight; the sun is far enough away that its position can be considered to be infinite, and all light rays coming from it are parallel. This light can cast shadows. It is equivalent to the "Sun light" in Blender.
@@ -151,7 +150,7 @@ With some specific settings, this is the type used for the default "Shadow caste
 <h4 id="spot-light"><svg width=1em viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M301.87 108.727c0 52.94 43.06 96 96 96 8.84 0 16-7.16 16-16s-7.16-16-16-16c-35.3 0-64-28.72-64-64 0-8.84-7.16-16-16-16s-16 7.16-16 16zM478.636 144.265a15.898 15.898 0 0 0 4.356-8.146l8.718-43.38a16.008 16.008 0 0 0-4.37-14.468l-55.755-55.755a15.982 15.982 0 0 0-14.467-4.37l-43.381 8.718a16.084 16.084 0 0 0-8.146 4.356l-30.568 30.498L448.13 174.826zM30.3 216.774c-7.856 4.045-10.956 13.686-6.912 21.55l7.32 14.232c4.044 7.855 13.695 10.956 21.55 6.911l207.354-102.82c-5.12-15.272-4.739-35.452-3.706-49.874zM257.42 455.585c-3.858 7.948-.554 17.522 7.4 21.388l14.393 6.994c7.949 3.858 17.53.549 21.388-7.4l108.397-220.653c-14.872 2.094-34.317 1.858-49.625-2.162zM119.554 363.004c-6.162 6.331-6.037 16.458.298 22.63l11.464 11.165c6.331 6.162 16.468 6.034 22.63-.297L309.885 230.5c-11.419-7.558-22.03-17.993-30.532-31.249z"/></svg> Spot Light </h4>
 
 <div class="media" style="display:flex; justify-content: center; align-items: space-around;">
-<img src="/assets/img/doc/Lights_spotlight1.png" width ="300" alt="spot light illustration" /><img src="/assets/img/doc/Lights_spotlight2.png" width ="300" alt="spot light illustration with gizmo" />
+<p class="shot-pair"><img class="shot-small" src="/assets/img/doc/Lights_spotlight1.png" alt="spot light illustration" width="300" height="426" loading="lazy" /> <img class="shot-small" src="/assets/img/doc/Lights_spotlight2.png" alt="spot light illustration with gizmo" width="300" height="426" loading="lazy" /></p>
 </div>
 This light gets emitted from a single point in one direction, along a cone that increases in size the further from the light it gets. This light can cast shadows.
 
@@ -172,7 +171,7 @@ This light gets emitted from a single point in one direction, along a cone that 
 
 
 <div class="media" style="display:flex; justify-content: center">
-<img src="/assets/img/doc/Lights_pointlight.png" width ="300" alt="statue without shadows " />
+<img class="shot-small" src="/assets/img/doc/Lights_pointlight.png" alt="statue without shadows " width="300" height="431" loading="lazy" />
 </div>
 
 A light that gets emitted from a single point in all directions. A common use case for this is to replicate the light emitted from a bare lightbulb. This light can cast shadows.
@@ -195,7 +194,7 @@ A light that gets emitted from a single point in all directions. A common use ca
 
 
 <div class="media" style="display:flex; justify-content: center">
-<img src="/assets/img/doc/Lights_rect.png" width ="300" alt="statue without shadows " />
+<img class="shot-small" src="/assets/img/doc/Lights_rect.png" alt="statue without shadows " width="300" height="431" loading="lazy" />
 </div>
 
 This light emits uniformly across the face a rectangular plane. This light type can be used to simulate light sources such as bright windows or strip lighting. This is the equivalent of an "Area light" in Blender.

@@ -638,6 +638,24 @@
   "encoding": "palette 128",
   "bytes": 2332
  },
+ "Lights_01": {
+  "css": [
+   318,
+   235
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 6176
+ },
+ "Lights_add_light": {
+  "css": [
+   318,
+   235
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 6232
+ },
  "SceneCreation_01": {
   "css": [
    1440,
