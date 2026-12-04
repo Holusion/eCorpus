@@ -54,6 +54,22 @@ async function annotation(page, t, fr, en) {
   await blur(page);
 }
 
+async function openArticle(page, lang) {
+  await voyager(page, RICH, lang);
+  await task(page, "Articles");
+  await page.locator("sv-task-panel").getByText("HUGO ME FECIT").first().click();
+  await page.waitForTimeout(2500);
+  await blur(page);
+}
+
+async function openTour(page, lang) {
+  await voyager(page, RICH, lang);
+  await task(page, lang === "fr" ? "Visites" : "Tours");
+  await page.locator("sv-task-panel").getByText(lang === "fr" ? "Calice dit" : "Chalice attributed").first().click();
+  await page.waitForTimeout(2500);
+  await blur(page);
+}
+
 export default [
   //////////////////////// staging ////////////////////////
   {
@@ -360,4 +376,108 @@ export default [
       return around(page, page.locator(".sv-annotation").filter({ hasText: "HUGO ME FECIT" }).first(), 24);
     },
   },
+
+  //////////////////////// tutorials/article (Calice_8K) ////////////////////////
+  {
+    name: "Article_01",
+    async run(page, { lang }) {
+      await openArticle(page, lang);
+    },
+  },
+  {
+    name: "Article_02",
+    async run(page, { lang }) {
+      await voyager(page, RICH, lang, { edit: false });
+      const menu = page.locator(".sv-main-menu ff-button");
+      await menu.nth(1).hover();
+      return around(page, [menu.first(), menu.last()], 8);
+    },
+  },
+  {
+    name: "Article_03",
+    async run(page, { lang }) {
+      await voyager(page, RICH, lang, { edit: false });
+      await page.locator(".sv-bottom-bar ff-button").filter({ hasText: /^(FR|EN)$/ }).first().click();
+      await page.waitForTimeout(800);
+    },
+  },
+  {
+    name: "Article_04",
+    async run(page, { lang }) {
+      await openArticle(page, lang);
+      return around(page, "sv-task-panel", 0);
+    },
+  },
+  {
+    name: "Article_05",
+    async run(page, { lang }) {
+      await openArticle(page, lang);
+      return around(page, "sv-editor-panel", 0);
+    },
+  },
+  {
+    name: "Article_06",
+    async run(page, { lang }) {
+      await openArticle(page, lang);
+      const save = page.locator("sv-editor-panel").getByText(/^(Save|Sauvegarder|Enregistrer)$/).first();
+      await save.hover();
+      const b = await save.boundingBox();
+      return rect(320, Math.floor(b.y - 8), 520, Math.ceil(b.height + 16));
+    },
+  },
+  {
+    name: "Article_07",
+    async run(page, { lang }) {
+      await openArticle(page, lang);
+      await page.locator("sv-task-panel ff-button").filter({ hasText: /^(Delete|Supprimer)$/ }).first().hover();
+      return span(page, "sv-task-panel", page.locator("sv-task-panel .ff-list, sv-task-panel [class*=list]").first(), 0);
+    },
+  },
+
+  //////////////////////// tutorials/tours (Calice_8K) ////////////////////////
+  {
+    name: "Tour_01",
+    async run(page, { lang }) {
+      await voyager(page, RICH, lang, { edit: false });
+      await page.locator(".sv-main-menu ff-button").first().click();
+      await page.waitForTimeout(1200);
+      await blur(page);
+    },
+  },
+  {
+    name: "Tour_02",
+    async run(page, { lang, t }) {
+      await voyager(page, RICH, lang);
+      await task(page, t("Visites", "Tours"));
+      await page.waitForTimeout(800);
+    },
+  },
+  {
+    name: "Tour_03",
+    async run(page, { lang }) {
+      await openTour(page, lang);
+      return around(page, "sv-task-panel", 0);
+    },
+  },
+  {
+    name: "Tour_04",
+    async run(page, { lang }) {
+      await openTour(page, lang);
+    },
+  },
+  ...[["Tour_05", /^(Create|Créer)$/], ["Tour_06", /^(Update|Mettre à jour|Metre à jour)$/]].map(([name, label]) => ({
+    name,
+    async run(page, { lang }) {
+      await openTour(page, lang);
+      // The tour editor docks under the 3D view: its toolbar is the row of buttons starting with Update
+      const update = page.locator("ff-button").filter({ hasText: /^(Update|Mettre à jour|Metre à jour)$/ }).first();
+      const top = (await update.boundingBox()).y - 4;
+      const buttons = page.locator("ff-button").filter({ hasText: label });
+      for (let i = 0; i < await buttons.count(); i++) {
+        const b = await buttons.nth(i).boundingBox();
+        if (b && Math.abs(b.y - top - 4) < 6) { await buttons.nth(i).hover(); break; }
+      }
+      return rect(320, top, 1120, 900 - top);
+    },
+  })),
 ];

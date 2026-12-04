@@ -32,7 +32,20 @@
   "Annotation_09": "Annotation de style Standard",
   "Annotation_10": "Annotation de style Circle",
   "Annotation_11": "Annotation de style Extended, avec son titre et sa description",
-  "Annotation_12": "Annotation liée à un article, avec son lien « En savoir plus... »"
+  "Annotation_12": "Annotation liée à un article, avec son lien « En savoir plus... »",
+  "Article_01": "Tâche Articles de Voyager Story, avec un article ouvert dans l'éditeur",
+  "Article_02": "Menu du visualiseur : visites, articles, annotations, partage, plein écran et outils",
+  "Article_03": "Choix de la langue de la scène dans le visualiseur",
+  "Article_04": "Liste des articles et paramètres de l'article sélectionné",
+  "Article_05": "Éditeur d'article sous la vue 3D",
+  "Article_06": "Barre d'outils de l'éditeur d'article, avec le bouton Save",
+  "Article_07": "Liste des articles et bouton Supprimer",
+  "Tour_01": "Liste des visites guidées dans le visualiseur",
+  "Tour_02": "Tâche Visites de Voyager Story",
+  "Tour_03": "Liste des visites guidées et paramètres de la visite sélectionnée",
+  "Tour_04": "Visite sélectionnée : l'éditeur de visite s'ouvre sous la vue 3D",
+  "Tour_05": "Éditeur de visite : étapes et bouton Créer",
+  "Tour_06": "Éditeur de visite : bouton « Metre à jour » et durée de l'étape"
  },
  "en": {
   "Account_Connect_01": "eCorpus login page, with the username and password filled in",
@@ -67,6 +80,19 @@
   "Annotation_09": "An annotation in the Standard style",
   "Annotation_10": "An annotation in the Circle style",
   "Annotation_11": "An annotation in the Extended style, with its title and description",
-  "Annotation_12": "An annotation linked to an article, with its \"Read more\" link"
+  "Annotation_12": "An annotation linked to an article, with its \"Read more\" link",
+  "Article_01": "Voyager Story's Articles task, with an article open in the editor",
+  "Article_02": "Viewer menu: tours, articles, annotations, share, fullscreen and tools",
+  "Article_03": "Choosing the scene's language in the viewer",
+  "Article_04": "List of articles and settings of the selected article",
+  "Article_05": "Article editor below the 3D view",
+  "Article_06": "Article editor toolbar, with the Save button",
+  "Article_07": "List of articles and the Delete button",
+  "Tour_01": "List of guided tours in the viewer",
+  "Tour_02": "Voyager Story's Tours task",
+  "Tour_03": "List of guided tours and settings of the selected tour",
+  "Tour_04": "A selected tour: the tour editor opens below the 3D view",
+  "Tour_05": "Tour editor: steps and the Create button",
+  "Tour_06": "Tour editor: the Update button and the step's duration"
  }
 }

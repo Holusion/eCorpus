@@ -359,6 +359,132 @@
   "encoding": "lossy q82",
   "bytes": 9816
  },
+ "Article_01": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 118516
+ },
+ "Article_01_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 103486
+ },
+ "Article_02": {
+  "css": [
+   52,
+   264
+  ],
+  "stored": 78,
+  "encoding": "lossy q82",
+  "bytes": 2060
+ },
+ "Article_02_en": {
+  "css": [
+   52,
+   264
+  ],
+  "stored": 78,
+  "encoding": "lossy q82",
+  "bytes": 2060
+ },
+ "Article_03": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 43520
+ },
+ "Article_03_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 43840
+ },
+ "Article_04": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 10490
+ },
+ "Article_04_en": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 9386
+ },
+ "Article_05": {
+  "css": [
+   1118,
+   256
+  ],
+  "stored": 1677,
+  "encoding": "palette 128",
+  "bytes": 16282
+ },
+ "Article_05_en": {
+  "css": [
+   1118,
+   256
+  ],
+  "stored": 1677,
+  "encoding": "palette 128",
+  "bytes": 15630
+ },
+ "Article_06": {
+  "css": [
+   520,
+   35
+  ],
+  "stored": 780,
+  "encoding": "palette 128",
+  "bytes": 1796
+ },
+ "Article_06_en": {
+  "css": [
+   520,
+   35
+  ],
+  "stored": 780,
+  "encoding": "palette 128",
+  "bytes": 1796
+ },
+ "Article_07": {
+  "css": [
+   318,
+   242
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 5018
+ },
+ "Article_07_en": {
+  "css": [
+   318,
+   242
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 4558
+ },
  "SceneCreation_01": {
   "css": [
    1440,
@@ -592,5 +718,113 @@
   "stored": 708,
   "encoding": "lossy q82",
   "bytes": 17340
+ },
+ "Tour_01": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 31226
+ },
+ "Tour_01_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 32128
+ },
+ "Tour_02": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 52648
+ },
+ "Tour_02_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 52658
+ },
+ "Tour_03": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "palette 128",
+  "bytes": 5548
+ },
+ "Tour_03_en": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "palette 128",
+  "bytes": 5492
+ },
+ "Tour_04": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 180380
+ },
+ "Tour_04_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 182806
+ },
+ "Tour_05": {
+  "css": [
+   1120,
+   257
+  ],
+  "stored": 1680,
+  "encoding": "palette 128",
+  "bytes": 10538
+ },
+ "Tour_05_en": {
+  "css": [
+   1120,
+   257
+  ],
+  "stored": 1680,
+  "encoding": "palette 128",
+  "bytes": 10174
+ },
+ "Tour_06": {
+  "css": [
+   1120,
+   257
+  ],
+  "stored": 1680,
+  "encoding": "palette 128",
+  "bytes": 10580
+ },
+ "Tour_06_en": {
+  "css": [
+   1120,
+   257
+  ],
+  "stored": 1680,
+  "encoding": "palette 128",
+  "bytes": 10182
  }
 }
