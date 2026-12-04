@@ -149,7 +149,7 @@ Le resultat devrait s'approcher de celui-ci :
 }
 ```
 
-Il est également possible de Glisser/Déposer un modèle au format .GLB sur dans une scène eCorpus déjà existante et de lui sélectionner la Dérivative: "AR".
+Il est également possible d'importer un modèle au format .GLB dans une scène eCorpus déjà existante avec le bouton **Import** du Navigator de Voyager Story : choisissez **Modèle existant**, puis la qualité **AR** (voir [Importer des fichiers dans la scène](../tutorials/import.html#importer-des-fichiers-dans-la-scène)).
 
 Cette opération rajoutera une dérivative dans le SVX sous cette forme:
 

@@ -55,7 +55,7 @@ Either import as a new scene or, to update an existing scene's model :
 ```sh
 curl -XPUT -H "Authorization: Bearer <token>" -d @</path/.to/file.glb> https://ecorpus.holusion.com/scenes/<scene-name>/models/<filename.glb>
 ```
-Then configure the model's derivatives (ref needed).
+A file with a new name must then be declared as one of the model's derivatives. The editor does both at once: in Voyager Story, the **Import** button of the Navigator uploads a model and picks its qualities, see [Import files into the scene](../../tutorials/import.html#import-files-into-the-scene).
 
 
 

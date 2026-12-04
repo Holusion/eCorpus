@@ -27,6 +27,7 @@ eCorpus is **open-source software** designed to preserve, annotate, and share 3D
     * [Basic Controls](#basic-controls)
     * [Create a Thumbnail Image](#create-a-thumbnail-picture)
     * [Auto-Center Your Model](#center-your-model-automatically)
+    * [Import Files into the Scene](#import-files-into-the-scene)
 * [Sharing Your eCorpus Scene Easily](#sharing-your-ecorpus-scene-easily)
     * [Displaying the Scene on a Web Page](#displaying-the-scene-on-a-web-page)
 * [Learn More](#learn-more)
@@ -234,6 +235,22 @@ The center of this grid corresponds to the center of rotation of the scene. We t
 To recenter your model easily, click the "**Center**" button of the "**Pose**" panel. "**Rotate**" and "**Move**" adjust the model with the mouse in the 3D view, and "**Reset**" undoes those changes.
 
 Auto-recentering may not be enough to resolve placement issues. To reposition your model manually, change the "**Position**" and "**Rotation**" values.
+
+#### Import files into the scene
+
+The "**Import**" button, at the top of the "**Navigator**", opens the "**Import File**" window. Add your files with "**Add files**", or drop them anywhere in the page.
+
+<img src="/assets/img/doc/SceneEdition_09.jpg" width="400" alt="Voyager Story's file import window" />
+
+For a 3D model (.glb, .gltf, or .obj with its materials):
+
+* "**New model**" adds it to the scene, under the given name; "**Existing model**" replaces the files of a model already in the scene;
+* "**Qualities**" sets the levels of detail this file will provide, from "Thumb" to "Highest", plus "AR" for [augmented reality](../advancedUses/augmented_reality.html). A quality the model already has is replaced;
+* "**Optimize**", ticked by default, compresses the model so that it loads faster. Unticked, the highest quality keeps the original file.
+
+Then click "**Import Model**".
+
+An image can be used as an environment map, an overlay map or an image plane. Other files (articles, audio, captions…) are added to the scene's files as they are.
 
 ## Sharing Your eCorpus Scene Easily
 

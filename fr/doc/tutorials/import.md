@@ -29,6 +29,7 @@ eCorpus est un **logiciel libre** permettant de conserver, annoter et diffuser d
     * [Les contrôles de base](#les-contrôles-de-base)
     * [Créer une image de miniature](#créer-une-image-de-miniature)
     * [Recentrer un objet dans la scène](#centrer-son-modèle-automatiquement)
+    * [Importer des fichiers dans la scène](#importer-des-fichiers-dans-la-scène)
 * [Partager facilement sa scène](#pouvoir-partager-facilement-sa-scène-ecorpus)
     * [Implémenter la scène sur une page Web](#permettre-laffichage-de-la-scène-sur-une-page-web)
 * [En savoir plus](#en-savoir-plus)
@@ -239,6 +240,22 @@ Le centre de cette grille correspond au centre de rotation de la scène. Nous vo
 Pour recentrer facilement votre modèle, cliquez sur le bouton "**Centrer**" du panneau "**Pose**". "**Tourner**" et "**Déplacer**" permettent d'ajuster le modèle à la souris dans la vue 3D, et "**Reset**" annule ces changements.
 
 Il se peut que le recentrage automatique ne suffise pas à régler les problèmes de placement. Pour replacer votre modèle manuellement, changez les valeurs de "**Position**" et de "**Rotation**".
+
+#### Importer des fichiers dans la scène
+
+Le bouton "**Import**", en haut du "**Navigator**", ouvre la fenêtre "**Importer un fichier**". Ajoutez-y vos fichiers avec "**Ajouter des fichiers**", ou déposez-les n'importe où dans la page.
+
+<img src="/assets/img/doc/SceneEdition_09.jpg" width="400" alt="fenêtre d'import de fichiers de Voyager Story" />
+
+Pour un modèle 3D (.glb, .gltf, ou .obj avec ses matériaux) :
+
+* "**Nouveau modèle**" l'ajoute à la scène, sous le nom indiqué ; "**Modèle existant**" remplace les fichiers d'un modèle déjà présent dans la scène ;
+* "**Qualités**" indique les niveaux de détail que fournira ce fichier, de "Thumb" à "Highest", plus "AR" pour la [réalité augmentée](../advancedUses/augmented_reality.html). Une qualité déjà présente dans le modèle est remplacée ;
+* "**Optimiser**", coché par défaut, compresse le modèle pour qu'il se charge plus vite. Décoché, la qualité la plus haute garde le fichier original.
+
+Cliquez enfin sur "**Importer le modèle**".
+
+Une image peut servir de carte d'environnement, de carte de superposition ou de plan image. Les autres fichiers (articles, audio, sous-titres…) sont ajoutés tels quels aux fichiers de la scène.
 
 ## Pouvoir partager facilement sa scène eCorpus
 

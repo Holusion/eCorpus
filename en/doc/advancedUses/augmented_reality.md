@@ -149,7 +149,7 @@ The result should be close to this:
 }
 ```
 
-It is also possible to drag and drop a .GLB model into an existing eCorpus scene and select the "AR" derivative.
+It is also possible to import a .GLB model into an existing eCorpus scene with the **Import** button of Voyager Story's Navigator: choose **Existing model**, then the **AR** quality (see [Import files into the scene](../tutorials/import.html#import-files-into-the-scene)).
 
 This operation will add a derivative in the SVX in this form:
 
