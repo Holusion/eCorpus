@@ -394,6 +394,46 @@ describe("TaskScheduler", function () {
 
 
 
+  it("fails children still waiting for their turn when their parent settles", async function () {
+    // Children run one at a time: the second one waits for the first when their parent fails,
+    // which closes their queue. Nothing would ever run the second one.
+    let parentTaskId: number;
+    const children: Array<Promise<unknown>> = [];
+    await expect(scheduler.run({
+      ...makeTask(),
+      handler: async ({ task, context: { tasks } }) => {
+        parentTaskId = task.task_id;
+        const started = new EventEmitter();
+        children.push(tasks.run(makeTask({ type: "first", handler: ({ context: { signal } }) => {
+          started.emit("start");
+          return timers.setTimeout(1000, null, { signal });
+        } })));
+        await once(started, "start");
+        children.push(tasks.run(makeTask({ type: "second" })));
+        await timers.setTimeout(50); //Lets it reach the queue
+        throw new Error("Parent failed");
+      }
+    })).to.be.rejectedWith("Parent failed");
+    await Promise.allSettled(children);
+
+    const rows = await handle.all<{ type: string, status: string, output: any }>(`SELECT type, status, output FROM tasks WHERE parent = $1 ORDER BY task_id`, [parentTaskId!]);
+    expect(rows.map(r => [r.type, r.status])).to.deep.equal([["first", "error"], ["second", "error"]]);
+    expect(rows[0].output).not.to.have.property("name", "TaskCancelledError");
+    expect(rows[1].output).to.have.property("name", "TaskCancelledError");
+    expect(rows[1].output.message).to.match(/^Task was dropped before it started/);
+  });
+
+  it("cancelTask() leaves tasks that started alone", async function () {
+    const ids: Record<string, number> = {};
+    for (const status of ["pending", "initializing", "running", "success"] as const) {
+      ids[status] = (await scheduler.create({ type: "testTask", data: {}, status })).task_id;
+    }
+    for (const [status, id] of Object.entries(ids)) {
+      expect(await scheduler.cancelTask(id, "Cancelled"), status).to.equal(status === "pending" || status === "initializing");
+      expect((await scheduler.getTask(id)).status, status).to.equal(status === "pending" || status === "initializing" ? "error" : status);
+    }
+  });
+
   it("rejects new tasks after close()", async function () {
     // PURPOSE: Verify that Queue.close() properly transitions to a closed state
     // and prevents new tasks from being added. This prevents memory leaks from

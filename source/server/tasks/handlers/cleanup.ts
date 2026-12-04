@@ -51,15 +51,21 @@ export async function cleanOldTasks({ context: { db, config, logger } }: TaskHan
 }
 
 
+export interface CleanLooseObjectsParams {
+  /** How long an unreferenced object is kept (ms), counted from when it was last linked. Defaults to an hour */
+  graceMs?: number;
+}
+
 /**
  * Removes blob files in `objectsDir` that are no longer referenced by any row
- * in `files`. A small randomised delay between iterations spreads the I/O.
+ * in `files`. A small delay between iterations spreads the I/O.
  *
- * @warning race condition: an object can become unreferenced during the scan
- * and re-referenced before the delete. This is unlikely in practice because
- * unref only happens via scene deletion (not archival).
+ * An object is linked from within the transaction that references it: until that commits,
+ * it looks unreferenced. Its `ctime` tells when it was linked (see `FilesVfs.linkObject`),
+ * so objects younger than `graceMs` are kept. Objects referenced while the scan ran are
+ * looked up again before removing anything.
  */
-export async function cleanLooseObjects({ context: { vfs, db, logger } }: TaskHandlerParams<{}>): Promise<string|undefined> {
+export async function cleanLooseObjects({ task: { data: { graceMs = 3600_000 } }, context: { vfs, db, logger } }: TaskHandlerParams<CleanLooseObjectsParams>): Promise<string|undefined> {
   // Pre-load every referenced hash once so we don't issue a query per disk object
   const referenced = new Set<string>();
   for await (const row of db.each<{hash: string}>(`SELECT DISTINCT hash FROM files WHERE hash IS NOT NULL`)) {
@@ -67,20 +73,27 @@ export async function cleanLooseObjects({ context: { vfs, db, logger } }: TaskHa
   }
 
   const it = await fs.opendir(vfs.objectsDir);
-  const loose: string[] = [];
+  const candidates: string[] = [];
   for await (const object of it) {
     await timers.setTimeout(randomInt(1));
-
-    if (!referenced.has(object.name)) {
-      // ensure file is old enough to avoid racing in-flight writes
-      const stat = await fs.stat(vfs.filepath({ hash: object.name }));
-      if (stat.mtime.valueOf() < Date.now() - 3600) {
-        loose.push(object.name);
-      }
+    if (referenced.has(object.name)) continue;
+    try {
+      const { ctimeMs } = await fs.stat(vfs.filepath({ hash: object.name }));
+      if (Date.now() - graceMs <= ctimeMs) continue;
+    } catch (e: any) {
+      if (e.code === "ENOENT") continue;
+      throw e;
     }
+    candidates.push(object.name);
   }
+  if (!candidates.length) return;
+
+  const since = new Set((await db.all<{hash: string}>(`
+    SELECT DISTINCT hash FROM files WHERE hash = ANY($1::text[])
+  `, [candidates])).map(r => r.hash));
+  const loose = candidates.filter(hash => !since.has(hash));
   for (const object of loose) {
-    fs.unlink(vfs.filepath(object));
+    await fs.unlink(vfs.filepath(object)).catch((e: any) => { if (e.code !== "ENOENT") throw e; });
   }
   if (!loose.length) return;
   const message = `Cleaned ${loose.length} loose object${1 < loose.length ? "s" : ""}`;
@@ -112,6 +125,30 @@ export async function checkForMissingObjects({ context: { vfs, db, logger } }: T
 }
 
 /**
+ * Removes what's left in `uploadsDir` by writes that never completed.
+ * A file is written there then linked as an object and removed, all in one go (see `FilesVfs.writeFile`):
+ * one that wasn't changed for a day is left over from a crash.
+ */
+export async function cleanTemporaryFiles({ context: { vfs, logger } }: TaskHandlerParams<{}>): Promise<string|undefined> {
+  const before = Date.now() - 24 * 3600_000;
+  let removed = 0;
+  for (const name of await fs.readdir(vfs.uploadsDir)) {
+    const file = path.join(vfs.uploadsDir, name);
+    try {
+      if (before <= (await fs.stat(file)).mtimeMs) continue;
+      await fs.rm(file, { recursive: true });
+      removed++;
+    } catch (e: any) {
+      if (e.code !== "ENOENT") throw e;
+    }
+  }
+  if (!removed) return;
+  const message = `Removed ${removed} temporary file${removed === 1 ? "" : "s"} left over from incomplete writes`;
+  logger.log(message);
+  return message;
+}
+
+/**
  * Removes artifact directories for tasks that no longer exist in the database.
  */
 export async function cleanTaskArtifacts({ context: { vfs, db, logger } }: TaskHandlerParams<{}>): Promise<string|undefined> {
@@ -137,6 +174,43 @@ export async function cleanTaskArtifacts({ context: { vfs, db, logger } }: TaskH
   }
   if (!stale.length) return;
   const message = `Cleaned ${stale.length} stale artifact director${1 < stale.length ? "ies" : "y"}`;
+  logger.log(message);
+  return message;
+}
+
+
+/**
+ * Deletes notifications that aren't about a task once they're older than `notifications_retention_days`,
+ * read or not. Those about a task are deleted with it, see {@link cleanOldTasks}.
+ */
+export async function cleanOldNotifications({ context: { db, config, logger } }: TaskHandlerParams<{}>): Promise<number> {
+  const retainDays = config.get("notifications_retention_days");
+  if (!(0 < retainDays)) {
+    logger.log(`notifications_retention_days is 0; skipping cleanup of notifications`);
+    return 0;
+  }
+  const r = await db.run(`
+    DELETE FROM notifications
+     WHERE fk_task_id IS NULL
+       AND mtime < (now() - ($1::int || ' days')::interval)
+  `, [retainDays]);
+  const removed = r.changes ?? 0;
+  logger.log(`Removed ${removed} notification${removed === 1 ? "" : "s"} older than ${retainDays} day${retainDays === 1 ? "" : "s"}`);
+  return removed;
+}
+
+
+/**
+ * Deletes the sessions, API tokens and authorization codes that expired: nothing else does
+ * when they're not presented again. Already hidden from their user's listings.
+ */
+export async function cleanExpiredCredentials({ context: { userManager, logger } }: TaskHandlerParams<{}>): Promise<string|undefined> {
+  const counts = await userManager.removeExpiredCredentials({ graceMs: 30 * 24 * 3600_000 });
+  const removed = ([["session", counts.sessions], ["API token", counts.tokens], ["authorization code", counts.codes]] as const)
+    .filter(([, n]) => 0 < n)
+    .map(([kind, n]) => `${n} ${kind}${n === 1 ? "" : "s"}`);
+  if (!removed.length) return;
+  const message = `Removed expired credentials: ${removed.join(", ")}`;
   logger.log(message);
   return message;
 }
@@ -173,7 +247,7 @@ export interface RunCleanupParams {
 
 export async function runCleanup({ task: { data: { trigger = "scheduled" } }, context: { tasks, logger } }: TaskHandlerParams<RunCleanupParams>): Promise<void> {
   logger.log(`Running cleanup (trigger=${trigger})`);
-  const phases: Array<TaskHandler<{}>> = [cleanLooseObjects, checkForMissingObjects, cleanTaskArtifacts, cleanOldTasks, optimize];
+  const phases: Array<TaskHandler<{}>> = [cleanLooseObjects, checkForMissingObjects, cleanTemporaryFiles, cleanTaskArtifacts, cleanOldTasks, cleanOldNotifications, cleanExpiredCredentials, optimize];
   const failures: Array<{ phase: string, error: Error }> = [];
   for (const handler of phases) {
     try {

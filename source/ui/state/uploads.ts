@@ -354,7 +354,8 @@ export async function makeUploadDerivatives(id: number, {usage = "Web3D", qualit
 
 /** Remove an upload's data from the server, once it won't be used */
 export function deleteUpload(id: number){
-  fetch(`/tasks/${id}`, {method: "DELETE"}).catch(err=>console.warn("Failed to remove upload %d:", id, err));
+  //keepalive: it may be sent as its page goes away
+  fetch(`/tasks/${id}`, {method: "DELETE", keepalive: true}).catch(err=>console.warn("Failed to remove upload %d:", id, err));
 }
 
 

@@ -11,6 +11,7 @@ import createServer from "./routes/index.js";
 import { TaskScheduler } from "./tasks/scheduler.js";
 import { NotificationManager } from "./notifications/manager.js";
 import { runCleanup } from "./tasks/handlers/cleanup.js";
+import { reapStaleTasks } from "./tasks/reaper.js";
 import { createLogger } from "./utils/log/index.js";
 
 const log = createLogger("pg:connect");
@@ -46,6 +47,7 @@ export default async function createService(env = process.env) :Promise<Services
   const notifications = new NotificationManager({db, uri: database_uri});
 
 
+  const intervals: ReturnType<typeof setInterval>[] = [];
   if(clean_database){
     const reaped = await taskScheduler.reapOrphans();
     if(reaped) console.log(`Reaped ${reaped} orphaned task${reaped === 1 ? "" : "s"} from previous process`);
@@ -53,10 +55,17 @@ export default async function createService(env = process.env) :Promise<Services
     taskScheduler.run({ handler: runCleanup, data: { trigger: "startup" } })
       .catch(e => console.error("Startup cleanup failed:", e));
 
-    setInterval(()=>{
+    intervals.push(setInterval(()=>{
       taskScheduler.run({ handler: runCleanup, data: { trigger: "scheduled" } })
         .catch(e => console.error("Periodic cleanup failed:", e));
-    }, 24*3600*1000).unref();
+    }, 24*3600*1000).unref());
+
+    //Tasks that will never complete, which keep spinning in lists and notifications otherwise.
+    //Not a task itself: it would fill lists of tasks with one every few minutes.
+    const reapStale = ()=> reapStaleTasks({ tasks: taskScheduler, vfs, config: runtimeConfig })
+      .catch(e => console.error("Reaping stale tasks failed:", e));
+    reapStale();
+    intervals.push(setInterval(reapStale, 10*60*1000).unref());
   }
 
   const app = await createServer({
@@ -77,6 +86,7 @@ export default async function createService(env = process.env) :Promise<Services
     db,
     async close(){
       try{
+        intervals.forEach(clearInterval);
         await taskScheduler.close();
         await notifications.close();
         await vfs.close();

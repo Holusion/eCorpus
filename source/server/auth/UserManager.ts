@@ -738,9 +738,23 @@ export default class UserManager extends DbController {
     return (await this.db.all<StoredSession>(`
       SELECT session_id, fk_user_id, created_at, expires_at, last_seen, user_agent
       FROM user_sessions
-      WHERE fk_user_id = $1
+      WHERE fk_user_id = $1 AND CURRENT_TIMESTAMP < expires_at
       ORDER BY last_seen DESC
     `, [uid.toString(10)])).map(deserializeSession);
+  }
+
+  /**
+   * Deletes the credentials that can't be used anymore.
+   *
+   * Expired sessions and tokens are kept for `graceMs` after their expiry, so whoever still presents one
+   * is told it expired, rather than that it's unknown. Authorization codes last minutes: they go as soon as they expire.
+   */
+  async removeExpiredCredentials({graceMs}: {graceMs: number}): Promise<{sessions: number, tokens: number, codes: number}>{
+    const before = new Date(Date.now() - graceMs);
+    const sessions = await this.db.run(`DELETE FROM user_sessions WHERE expires_at < $1`, [before]);
+    const tokens = await this.db.run(`DELETE FROM api_tokens WHERE expires_at < $1`, [before]);
+    const codes = await this.db.run(`DELETE FROM oauth_codes WHERE expires_at < CURRENT_TIMESTAMP`);
+    return {sessions: sessions.changes ?? 0, tokens: tokens.changes ?? 0, codes: codes.changes ?? 0};
   }
 
   /**
@@ -843,14 +857,14 @@ export default class UserManager extends DbController {
   }
 
   /**
-   * List a user's API tokens (inventory). Never exposes secrets.
+   * List a user's API tokens (inventory), but those that expired. Never exposes secrets.
    */
   async getTokens(uid: number): Promise<ApiToken[]>{
     return (await this.db.all<StoredToken>(`
       SELECT t.*, c.name AS client_name
       FROM api_tokens AS t
       LEFT JOIN oauth_clients AS c ON c.client_id = t.fk_client_id
-      WHERE t.fk_user_id = $1
+      WHERE t.fk_user_id = $1 AND (t.expires_at IS NULL OR CURRENT_TIMESTAMP < t.expires_at)
       ORDER BY t.created_at DESC
     `, [uid.toString(10)])).map(deserializeToken);
   }

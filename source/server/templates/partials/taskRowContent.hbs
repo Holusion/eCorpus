@@ -1,4 +1,5 @@
 {{!-- A task's status shows as a notification's does (see partials/notification.hbs): an icon on the left, the cube while it hasn't settled.
+  Except while it waits for its data from a client: nothing's at work on it then, and it might never come.
   Its name is there for those who can't see it.
   Then what it is, why it failed if it did, and its ID, owner and date. --}}
 <div class="task-row">
@@ -7,6 +8,8 @@
       <ui-icon class="text-success" name="check"></ui-icon>
     {{else if (test status "==" "error")}}
       <ui-icon class="text-error" name="error"></ui-icon>
+    {{else if (test status "==" "initializing")}}
+      <ui-icon class="text-muted" name="upload"></ui-icon>
     {{else if (test status "==" "aborting")}}
       <ui-icon class="text-warning" name="warning"></ui-icon>
     {{else}}

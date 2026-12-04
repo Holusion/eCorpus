@@ -4,7 +4,8 @@ import { Queue } from "./queue.js";
 import { CreateRunTaskParams, CreateTaskParams, ITaskLogger, RunOptions, RunTaskParams, TaskDataPayload, TaskDefinition, TaskHandler, TaskHandlerContext, TaskPackage, TaskSchedulerContext, TaskSettledCallback, TaskStatus, } from "./types.js";
 import { createLogger } from "./logger.js";
 import { TaskManager } from "./manager.js";
-import { TaskTimeoutError } from "./errors.js";
+import { serializeTaskError, StaleTaskError, TaskCancelledError, TaskTimeoutError } from "./errors.js";
+import { localize, Localized } from "../utils/i18n.js";
 import { BadRequestError, InternalError } from "../utils/errors.js";
 import { createLogger as createStructuredLogger } from "../utils/log/index.js";
 
@@ -44,6 +45,13 @@ export class TaskScheduler<TContext extends { db: DatabaseHandle } = TaskSchedul
    * Work queue. used internally by {@link TaskScheduler.run} to run jobs
    * */
   private readonly rootQueue = new Queue(4, "root");
+
+  /**
+   * Tasks handed to this scheduler that haven't settled: waiting for their turn or running.
+   * Whatever else isn't settled either is no one's to run, but for uploads waiting for their data.
+   * @see TaskScheduler.reapUnheld
+   */
+  private readonly held = new Set<number>();
 
 
   public get taskContext() {
@@ -144,9 +152,11 @@ export class TaskScheduler<TContext extends { db: DatabaseHandle } = TaskSchedul
     task: TaskDefinition<T>,
     { signal: taskSignal, immediate }: RunOptions = {}
   ) {
+    /** Whether the queue got to this task. Until then, nothing else will settle it */
+    let started = false;
     // Create a wrapper function around the handler to provide the task's execution context
     // and set its status
-    const work: TaskPackage = async ({ signal: queueSignal }) => {
+    const body: TaskPackage = async ({ signal: queueSignal }) => {
       await using logger = createLogger(this.db, task.task_id, { scene_id: task.scene_id, user_id: task.user_id });
 
       // Watchdog: when a task overruns its budget we *request* cancellation through its abort
@@ -213,6 +223,14 @@ export class TaskScheduler<TContext extends { db: DatabaseHandle } = TaskSchedul
         if (graceTimer) clearTimeout(graceTimer);
       }
     }
+    const work: TaskPackage = async (options) => {
+      started = true;
+      try {
+        return await body(options);
+      } finally {
+        this.held.delete(task.task_id);
+      }
+    }
 
     const async_ctx = this.context();
     //Custom name for work to be shown in stack traces
@@ -221,7 +239,19 @@ export class TaskScheduler<TContext extends { db: DatabaseHandle } = TaskSchedul
       async_ctx.parent.logger.debug(`Schedule child task ${task.type}#${task.task_id}`);
     }
     log.debug({ task_id: task.task_id, queue: async_ctx.queue.name }, `Schedule work for task #${task.task_id} on Queue(${async_ctx.queue.name})`);
-    return await (immediate ? async_ctx.queue.unshift(work) : async_ctx.queue.add(work));
+    this.held.add(task.task_id);
+    try {
+      return await (immediate ? async_ctx.queue.unshift(work) : async_ctx.queue.add(work));
+    } catch (e: any) {
+      // Dropped before it started: its queue closed (eg. its parent settled first) or already was.
+      // It would otherwise stay "pending" until the next restart.
+      if (!started) {
+        this.held.delete(task.task_id);
+        await this.cancelTask(task.task_id, new TaskCancelledError(e))
+          .catch(err => log.warn({ task_id: task.task_id, err }, `Failed to cancel task #${task.task_id}`));
+      }
+      throw e;
+    }
   }
 
   /**
@@ -288,24 +318,64 @@ export class TaskScheduler<TContext extends { db: DatabaseHandle } = TaskSchedul
   }
 
   /**
-   * Mark every non-terminal task as `error`. Intended to be called once at server
+   * Mark every pending or running task as `error`. Intended to be called once at server
    * startup to clean up tasks left behind by a crashed previous process.
    *
-   * Assumes single-instance ownership of the database — any non-terminal row at
+   * Assumes single-instance ownership of the database — any such row at
    * startup is by definition stranded (no live process holds it).
+   *
+   * Uploads waiting for their data (`initializing`) are left alone: no process ever held them,
+   * their client may still be sending it. See `reapIdleUploads` for those.
    *
    * @returns the number of rows that were transitioned to `error`
    */
   async reapOrphans(): Promise<number> {
-    const payload = JSON.stringify({
-      error: { name: "OrphanError", message: "Orphaned by process restart" }
-    });
+    return await this.failUnheld(null, localize("errors.task.orphaned"));
+  }
+
+  /**
+   * Pending or running tasks the last call to {@link TaskScheduler.reapUnheld} found this scheduler didn't hold
+   */
+  private readonly suspects = new Set<number>();
+
+  /**
+   * Mark as `error` pending or running tasks this scheduler doesn't hold: nothing will ever settle them.
+   * Eg. created and never run, or whose final status couldn't be written.
+   *
+   * A task may be seen between when it's made pending and when it's handed to the scheduler
+   * (eg. an upload being processed: see `TaskManager.readyTask`).
+   * So it's only failed when it wasn't held the last time this was called either:
+   * this is meant to be called every few minutes.
+   *
+   * Assumes single-instance ownership of the database, as {@link TaskScheduler.reapOrphans} does.
+   * @returns the number of rows that were transitioned to `error`
+   */
+  async reapUnheld(): Promise<number> {
+    const unheld = (await this.db.all<{ task_id: number }>(`
+      SELECT task_id FROM tasks
+       WHERE status IN ('pending','running')
+         AND task_id <> ALL($1::bigint[])
+    `, [[...this.held]])).map(r => r.task_id);
+    const confirmed = unheld.filter(id => this.suspects.has(id));
+    this.suspects.clear();
+    for (const id of unheld) if (!confirmed.includes(id)) this.suspects.add(id);
+    if (!confirmed.length) return 0;
+    return await this.failUnheld(confirmed, localize("errors.task.lost"));
+  }
+
+  /**
+   * Mark as `error` pending or running tasks this scheduler doesn't hold
+   * @param ids Only those of these tasks. All of them if `null`
+   */
+  private async failUnheld(ids: number[] | null, reason: Localized): Promise<number> {
     const r = await this.db.run(`
       UPDATE tasks
          SET status = 'error',
              output = $1::json
-       WHERE status IN ('pending','initializing','running')
-    `, [payload]);
+       WHERE status IN ('pending','running')
+         AND task_id <> ALL($2::bigint[])
+         AND ($3::bigint[] IS NULL OR task_id = ANY($3::bigint[]))
+    `, [serializeTaskError(new StaleTaskError(reason)), [...this.held], ids]);
     return r.changes ?? 0;
   }
 

@@ -261,11 +261,13 @@ describe("Lists of tasks in the UI", function(){
         const done = await task();
         const failed = await task({status: "error"});
         const {task_id: running} = await taskScheduler.create({type: "testTask", data: {}, user_id: owner, status: "running"});
+        const {task_id: initializing} = await taskScheduler.create({type: "testTask", data: {}, user_id: owner, status: "initializing"});
         const {text} = await page(this.server, url);
         const status = (id: number)=> rowOf(text, id).match(new RegExp(`^<div class="task-row">\\s*<span class="task-row-status" id="task-${id}-status" title="([a-z]+)">\\s*(.*?)\\s*<span class="visually-hidden">([a-z]+)</span>\\s*</span>\\s*<div class="task-row-content">`, "s"))?.slice(1);
         expect(status(done)).to.deep.equal(["success", `<ui-icon class="text-success" name="check"></ui-icon>`, "success"]);
         expect(status(failed)).to.deep.equal(["error", `<ui-icon class="text-error" name="error"></ui-icon>`, "error"]);
         expect(status(running)).to.deep.equal(["running", `<cube-loader></cube-loader>`, "running"]);
+        expect(status(initializing)).to.deep.equal(["initializing", `<ui-icon class="text-muted" name="upload"></ui-icon>`, "initializing"]);
       });
 
       it("say why they failed in the language of the page", async function(){

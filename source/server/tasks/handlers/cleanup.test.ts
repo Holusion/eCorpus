@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import { constants } from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import timers from "node:timers/promises";
 
 import openDatabase, { Database } from "../../vfs/helpers/db.js";
 import Vfs from "../../vfs/index.js";
@@ -13,6 +14,9 @@ import {
   cleanLooseObjects,
   checkForMissingObjects,
   cleanTaskArtifacts,
+  cleanTemporaryFiles,
+  cleanExpiredCredentials,
+  cleanOldNotifications,
   optimize,
   runCleanup,
 } from "./cleanup.js";
@@ -147,16 +151,50 @@ describe("cleanup handlers", function () {
       scene_id = await vfs.createScene("loose-" + Date.now());
     });
 
-    it("removes old dangling blobs", async function () {
-      const file = await vfs.writeFile(dataStream(["Hello World\n"]), { scene: scene_id, name: "foo.txt", mime: "text/plain", user_id: null });
-      // Backdate mtime so the safety window passes
-      await fs.utimes(vfs.filepath(file), new Date(Date.now() - 3600 * 1000 * 2), new Date(Date.now() - 3600 * 1000 * 3));
+    const write = (scene: number, content = "Hello World\n") => vfs.writeFile(dataStream([content]), { scene, name: "foo.txt", mime: "text/plain", user_id: null });
+    const present = (file: { hash: string|null }) => fs.access(vfs.filepath(file as any), constants.R_OK).then(() => true, () => false);
+
+    it("removes dangling blobs once they're old enough", async function () {
+      const file = await write(scene_id);
       await vfs.removeScene(scene_id);
-      await expect(fs.access(vfs.filepath(file as any), constants.R_OK)).to.be.fulfilled;
+      expect(await present(file)).to.be.true;
+
+      const report = await scheduler.run({ handler: cleanLooseObjects, data: { graceMs: 0 } });
+      expect(report).to.equal("Cleaned 1 loose object");
+      expect(await present(file)).to.be.false;
+    });
+
+    it("keeps referenced blobs", async function () {
+      const file = await write(scene_id);
+      const report = await scheduler.run({ handler: cleanLooseObjects, data: { graceMs: 0 } });
+      expect(report).to.be.undefined;
+      expect(await present(file)).to.be.true;
+    });
+
+    it("keeps recent dangling blobs, whatever their modification time", async function () {
+      //They might belong to a transaction that hasn't committed yet
+      const file = await write(scene_id);
+      await vfs.removeScene(scene_id);
+      const old = new Date(Date.now() - 3 * 3600_000);
+      await fs.utimes(vfs.filepath(file as any), old, old);
 
       const report = await scheduler.run({ handler: cleanLooseObjects, data: {} });
-      expect(report).to.equal("Cleaned 1 loose object");
-      await expect(fs.access(vfs.filepath(file as any), constants.R_OK)).to.be.rejectedWith("ENOENT");
+      expect(report).to.be.undefined;
+      expect(await present(file)).to.be.true;
+    });
+
+    it("counts from when a blob was last written", async function () {
+      const file = await write(scene_id);
+      await vfs.removeScene(scene_id);
+      await timers.setTimeout(500);
+      //The same content, written again: it's linked from a new transaction
+      const other = await vfs.createScene("loose-again-" + Date.now());
+      expect((await write(other)).hash).to.equal(file.hash);
+      await vfs.removeScene(other);
+
+      const report = await scheduler.run({ handler: cleanLooseObjects, data: { graceMs: 250 } });
+      expect(report).to.be.undefined;
+      expect(await present(file)).to.be.true;
     });
   });
 
@@ -172,6 +210,34 @@ describe("cleanup handlers", function () {
 
       const report = await scheduler.run({ handler: checkForMissingObjects, data: {} });
       expect(report).to.equal("File 0qhPS4tlCTfsj3PNi-LHSt1akRumTfJ0WO2CKdqASiY can't be read on disk (can't fix). Some data have been lost!");
+    });
+  });
+
+  describe("cleanTemporaryFiles", function () {
+    async function leftover(name: string, ageMs: number) {
+      const file = path.join(vfs.uploadsDir, name);
+      await fs.writeFile(file, "partial");
+      const t = new Date(Date.now() - ageMs);
+      await fs.utimes(file, t, t);
+      return file;
+    }
+    const exists = (p: string) => fs.access(p).then(() => true, () => false);
+
+    it("removes what incomplete writes left over a day ago", async function () {
+      const old = await leftover("2026-01-01T00:00:00.000Z_aaaaaa", 25 * 3600_000);
+      const current = await leftover("2026-01-01T00:00:00.000Z_bbbbbb", 3600_000);
+      try {
+        const report = await scheduler.run({ handler: cleanTemporaryFiles, data: {} });
+        expect(report).to.equal("Removed 1 temporary file left over from incomplete writes");
+        expect(await exists(old)).to.be.false;
+        expect(await exists(current)).to.be.true;
+      } finally {
+        await fs.rm(current, { force: true });
+      }
+    });
+
+    it("returns undefined when there's nothing to remove", async function () {
+      expect(await scheduler.run({ handler: cleanTemporaryFiles, data: {} })).to.be.undefined;
     });
   });
 
@@ -212,6 +278,102 @@ describe("cleanup handlers", function () {
     });
   });
 
+  describe("cleanOldNotifications", function () {
+    let uid: number;
+    this.beforeEach(async function () {
+      uid = (await new UserManager(handle).addUser("notified-" + Date.now(), "12345678")).uid;
+    });
+    this.afterEach(async function () {
+      await config.set("notifications_retention_days", 90);
+      await handle.run(`DELETE FROM users WHERE user_id = $1`, [uid]);
+    });
+
+    async function notify({ ageDays, read = false, task = false }: { ageDays: number, read?: boolean, task?: boolean }): Promise<number> {
+      let task_id: number | null = null;
+      if (task) [{ task_id }] = await handle.all<{ task_id: number }>(`INSERT INTO tasks(type, status) VALUES ('test', 'success') RETURNING task_id`);
+      const [{ notification_id }] = await handle.all<{ notification_id: string }>(`
+        INSERT INTO notifications(fk_user_id, fk_task_id, type, read, mtime)
+        VALUES ($1, $2, 'addedToGroup', $3, now() - ($4::int || ' days')::interval)
+        RETURNING notification_id
+      `, [uid, task_id, read, ageDays]);
+      return parseInt(notification_id);
+    }
+    const remaining = async () => (await handle.all<{ id: string }>(`SELECT notification_id::text AS id FROM notifications WHERE fk_user_id = $1`, [uid])).map(r => parseInt(r.id)).sort();
+
+    it("removes old notifications that aren't about a task, read or not", async function () {
+      await notify({ ageDays: 100 });
+      await notify({ ageDays: 100, read: true });
+      const recent = await notify({ ageDays: 10 });
+      //That one follows its task
+      const ofTask = await notify({ ageDays: 100, task: true });
+
+      expect(await scheduler.run({ handler: cleanOldNotifications, data: {} })).to.equal(2);
+      expect(await remaining()).to.deep.equal([recent, ofTask].sort());
+    });
+
+    it("can be disabled", async function () {
+      await config.set("notifications_retention_days", 0);
+      const old = await notify({ ageDays: 1000 });
+      expect(await scheduler.run({ handler: cleanOldNotifications, data: {} })).to.equal(0);
+      expect(await remaining()).to.deep.equal([old]);
+    });
+  });
+
+  describe("cleanExpiredCredentials", function () {
+    const days = 24 * 3600_000;
+    const ago = (ms: number) => new Date(Date.now() - ms);
+    let userManager: UserManager, uid: number, clientId: number;
+    this.beforeEach(async function () {
+      userManager = new UserManager(handle);
+      uid = (await userManager.addUser("credentials-" + Date.now(), "12345678")).uid;
+      clientId = (await userManager.createClient("client-" + Date.now(), ["https://example.com/cb"])).client.id;
+    });
+    this.afterEach(async function () {
+      await handle.run(`DELETE FROM users WHERE user_id = $1`, [uid]);
+      await handle.run(`DELETE FROM oauth_clients WHERE client_id = $1`, [clientId]);
+    });
+
+    async function session(expires: Date) {
+      return (await userManager.createSession(uid, { expires })).session.id;
+    }
+    async function token(expires: Date | null) {
+      return (await userManager.createToken(uid, { name: "t", expires })).meta.id;
+    }
+    async function code(expires: Date) {
+      const c = await userManager.createAuthorizationCode({ clientId, uid, scope: ["all"], redirectUri: "https://example.com/cb", codeChallenge: "x" });
+      await handle.run(`UPDATE oauth_codes SET expires_at = $1 WHERE fk_user_id = $2 AND expires_at > now()`, [expires, uid]);
+      return c;
+    }
+    const remaining = async (table: string, id: string) => (await handle.all<{ id: string }>(`SELECT ${id}::text AS id FROM ${table} WHERE fk_user_id = $1`, [uid])).map(r => parseInt(r.id));
+
+    it("removes sessions and tokens long expired, and expired authorization codes", async function () {
+      const sessions = { old: await session(ago(31 * days)), recent: await session(ago(1 * days)), live: await session(ago(-1 * days)) };
+      const tokens = { old: await token(ago(31 * days)), recent: await token(ago(1 * days)), forever: await token(null) };
+      await code(ago(60_000));
+      const live = await code(ago(-60_000));
+
+      const report = await scheduler.run({ handler: cleanExpiredCredentials, data: {} });
+      expect(report).to.equal("Removed expired credentials: 1 session, 1 API token, 1 authorization code");
+      expect((await remaining("user_sessions", "session_id")).sort()).to.deep.equal([sessions.recent, sessions.live].sort());
+      expect((await remaining("api_tokens", "token_id")).sort()).to.deep.equal([tokens.recent, tokens.forever].sort());
+      expect(await userManager.exchangeAuthorizationCode(live)).to.be.ok;
+    });
+
+    it("returns undefined when there's nothing to remove", async function () {
+      await session(ago(-1 * days));
+      expect(await scheduler.run({ handler: cleanExpiredCredentials, data: {} })).to.be.undefined;
+    });
+
+    it("expired ones aren't listed meanwhile", async function () {
+      const live = await session(ago(-1 * days));
+      await session(ago(1 * days));
+      const tokens = [await token(ago(-1 * days)), await token(null)];
+      await token(ago(1 * days));
+      expect((await userManager.getSessions(uid)).map(s => s.id)).to.deep.equal([live]);
+      expect((await userManager.getTokens(uid)).map(t => t.id).sort()).to.deep.equal(tokens.sort());
+    });
+  });
+
   describe("optimize", function () {
     it("returns a non-empty message", async function () {
       const out = await scheduler.run({ handler: optimize, data: {} });
@@ -220,7 +382,7 @@ describe("cleanup handlers", function () {
   });
 
   describe("runCleanup", function () {
-    const expectedPhases = ["cleanLooseObjects", "checkForMissingObjects", "cleanTaskArtifacts", "cleanOldTasks", "optimize"];
+    const expectedPhases = ["cleanLooseObjects", "checkForMissingObjects", "cleanTemporaryFiles", "cleanTaskArtifacts", "cleanOldTasks", "cleanOldNotifications", "cleanExpiredCredentials", "optimize"];
 
     async function expectAllPhasesSucceed() {
       const tree = await handle.all<{ type: string; status: string }>(`
@@ -281,8 +443,11 @@ describe("cleanup handlers", function () {
           runCleanup: "error",
           cleanLooseObjects: "error",
           checkForMissingObjects: "success",
+          cleanTemporaryFiles: "success",
           cleanTaskArtifacts: "success",
           cleanOldTasks: "success",
+          cleanOldNotifications: "success",
+          cleanExpiredCredentials: "success",
           optimize: "success",
         });
       });
@@ -304,22 +469,31 @@ describe("cleanup handlers", function () {
   });
 
   describe("reapOrphans", function () {
-    it("marks pending/running/initializing tasks as error", async function () {
+    it("marks pending/running tasks as error, saying why", async function () {
       const ids: Record<string, number> = {};
-      for (const status of ["pending", "running", "initializing"]) {
+      for (const status of ["pending", "running"]) {
         const r = await handle.all<{ task_id: number }>(`
           INSERT INTO tasks(type, data, status) VALUES ('orphan', '{}'::jsonb, $1::task_status) RETURNING task_id
         `, [status]);
         ids[status] = r[0].task_id;
       }
       const reaped = await scheduler.reapOrphans();
-      expect(reaped).to.equal(3);
+      expect(reaped).to.equal(2);
 
       for (const status of Object.keys(ids)) {
         const row = await handle.get<{ status: string; output: any }>(`SELECT status, output FROM tasks WHERE task_id = $1`, [ids[status]]);
         expect(row?.status).to.equal("error");
-        expect(row?.output).to.have.nested.property("error.name", "OrphanError");
+        expect(row?.output).to.include({ name: "StaleTaskError", message: "Interrupted by a server restart" });
+        expect(row?.output).to.have.deep.property("i18n", { key: "errors.task.orphaned", params: {} });
       }
+    });
+
+    it("leaves uploads waiting for their data: their client may still send it", async function () {
+      const [{ task_id }] = await handle.all<{ task_id: number }>(`
+        INSERT INTO tasks(type, data, status) VALUES ('parseUserUpload', '{}'::jsonb, 'initializing') RETURNING task_id
+      `);
+      expect(await scheduler.reapOrphans()).to.equal(0);
+      expect((await scheduler.getTask(task_id)).status).to.equal("initializing");
     });
 
     it("leaves terminal tasks untouched", async function () {

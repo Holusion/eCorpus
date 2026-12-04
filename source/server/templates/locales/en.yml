@@ -501,6 +501,10 @@ errors:
     convertFailed: "{{filename}} could not be converted to a 3D model: {{reason}}"
     sceneNotWritable: "You don't have write permissions on scene \"{{name}}\""
     scenesNotWritable: "You don't have write permissions on scenes {{names}}"
+    idle: "Nothing was received for {{minutes}} minutes: the upload was given up"
+  task:
+    orphaned: Interrupted by a server restart
+    lost: The server was no longer running this task
 
 notifications:
   markFailed: Couldn't mark as read. Please try again.

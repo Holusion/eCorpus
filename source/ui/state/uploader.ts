@@ -1,5 +1,5 @@
 import { ReactiveController, ReactiveControllerHost } from "lit";
-import { CHUNK_SIZE, createUpload, followInspection, groupUploads, processUpload, sendChunk, UploadEntry } from "./uploads";
+import { CHUNK_SIZE, createUpload, deleteUpload, followInspection, groupUploads, processUpload, sendChunk, UploadEntry } from "./uploads";
 import { Localization } from "./translate";
 
 export type SceneUploadResult = {name: string, action: "create"|"update"|"error"}
@@ -63,6 +63,8 @@ export interface UploadOperation{
   done :boolean;
   active ?:boolean;
   task_id?:number;
+  /** Its processing was asked for: it's the server's from then on, and its task tells how it went */
+  processing?: boolean;
   total ?:number;
   progress :number;
   signal: AbortSignal;
@@ -105,6 +107,7 @@ export class Uploader implements ReactiveController{
     //Initialize
     this.uploads = [];
     window.addEventListener("online", this.handleGlobalOnline);
+    window.addEventListener("pagehide", this.handlePageHide);
   }
 
   hostDisconnected() {
@@ -114,6 +117,7 @@ export class Uploader implements ReactiveController{
     }
     this.uploads = [];
     window.removeEventListener("online", this.handleGlobalOnline);
+    window.removeEventListener("pagehide", this.handlePageHide);
   }
 
   constructor(host: ReactiveControllerHost){
@@ -197,6 +201,27 @@ export class Uploader implements ReactiveController{
     this.uploads = Array.from(uploads.values());
   }
 
+  /**
+   * Nothing can resume an upload once its page is gone: tell the server, rather than have it wait for the data.
+   * Unless the page is kept to come back to: it could resume them then.
+   */
+  private handlePageHide = (ev: PageTransitionEvent)=>{
+    if(ev.persisted) return;
+    for(const u of this.uploads) this.discard(u);
+  }
+
+  /**
+   * Deletes the server's upload of an operation that won't complete.
+   * Only while it's waiting for data: once its processing was asked for, the task tells how that went.
+   * Should the request not make it, the server gives up on its own after a while.
+   * @returns whether it was deleted
+   */
+  protected discard(u: UploadOperation) :boolean{
+    if(typeof u.task_id === "undefined" || u.done || u.processing) return false;
+    deleteUpload(u.task_id);
+    return true;
+  }
+
   protected createUploadOperation(id: string, main: UploadEntry, candidates: UploadEntry[], root: string) :UploadOperation{
     const c = new AbortController();
     const task :UploadOperation = {
@@ -216,7 +241,13 @@ export class Uploader implements ReactiveController{
       signal: c.signal,
       abort: ()=> {
         c.abort();
-        this.splice(id, {error: {name: "AbortError", message: "Upload was aborted"}});
+        const current = this.uploads.find(u => u.id === id);
+        //Removing it from the list deletes its upload otherwise
+        const discarded = !!current && this.discard(current);
+        this.splice(id, {
+          error: {name: "AbortError", message: "Upload was aborted"},
+          ...(discarded ? {task_id: undefined} : {}),
+        });
       }
     };
     return task;
@@ -303,6 +334,7 @@ export class Uploader implements ReactiveController{
 
     //All files are sent: process the upload
     if(task.entries.length <= task.sentFiles){
+      update({processing: true});
       processUpload(task.task_id, task.main, {signal: task.signal}).then((body)=>{
         const output = this.parseUploadResult(body);
         console.debug("Processed upload. Parsed content :", output);
