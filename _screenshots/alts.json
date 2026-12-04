@@ -45,7 +45,16 @@
   "Tour_03": "Liste des visites guidées et paramètres de la visite sélectionnée",
   "Tour_04": "Visite sélectionnée : l'éditeur de visite s'ouvre sous la vue 3D",
   "Tour_05": "Éditeur de visite : étapes et bouton Créer",
-  "Tour_06": "Éditeur de visite : bouton « Metre à jour » et durée de l'étape"
+  "Tour_06": "Éditeur de visite : bouton « Metre à jour » et durée de l'étape",
+  "Audio_01": "Scène ouverte dans Voyager Story",
+  "Audio_02": "Onglet Media : les fichiers de la scène, dont le dossier audio",
+  "Audio_03": "Tâche Audio de Voyager Story",
+  "Audio_04": "Liste des éléments sonores et boutons Créer et Supprimer",
+  "Audio_05": "Paramètres d'un élément sonore, avec IsNarration activé",
+  "Audio_06": "Lecture de la narration dans le visualiseur",
+  "Audio_09": "Barre d'outils de l'onglet Media, bouton de suppression",
+  "Audio_10": "Barre d'outils de l'onglet Media, bouton de création de dossier",
+  "Audio_11": "Paramètres Title, Language, Filepath et CaptionPath d'un élément sonore"
  },
  "en": {
   "Account_Connect_01": "eCorpus login page, with the username and password filled in",
@@ -93,6 +102,15 @@
   "Tour_03": "List of guided tours and settings of the selected tour",
   "Tour_04": "A selected tour: the tour editor opens below the 3D view",
   "Tour_05": "Tour editor: steps and the Create button",
-  "Tour_06": "Tour editor: the Update button and the step's duration"
+  "Tour_06": "Tour editor: the Update button and the step's duration",
+  "Audio_01": "A scene open in Voyager Story",
+  "Audio_02": "Media tab: the scene's files, including the audio folder",
+  "Audio_03": "Voyager Story's Audio task",
+  "Audio_04": "List of audio elements, with the Create and Delete buttons",
+  "Audio_05": "An audio element's settings, with IsNarration on",
+  "Audio_06": "The narration playing in the viewer",
+  "Audio_09": "Media tab toolbar, delete button",
+  "Audio_10": "Media tab toolbar, new folder button",
+  "Audio_11": "An audio element's Title, Language, Filepath and CaptionPath settings"
  }
 }

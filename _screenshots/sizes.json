@@ -485,6 +485,159 @@
   "encoding": "palette 256",
   "bytes": 4558
  },
+ "Audio_01": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 57692
+ },
+ "Audio_01_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 55552
+ },
+ "Audio_02": {
+  "css": [
+   320,
+   573
+  ],
+  "stored": 480,
+  "encoding": "palette 128",
+  "bytes": 14426
+ },
+ "Audio_02_en": {
+  "css": [
+   320,
+   573
+  ],
+  "stored": 480,
+  "encoding": "palette 128",
+  "bytes": 14426
+ },
+ "Audio_03": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 58850
+ },
+ "Audio_03_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 57220
+ },
+ "Audio_04": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "palette 128",
+  "bytes": 2274
+ },
+ "Audio_04_en": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "palette 128",
+  "bytes": 2232
+ },
+ "Audio_05": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "palette 128",
+  "bytes": 5798
+ },
+ "Audio_05_en": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "palette 128",
+  "bytes": 4826
+ },
+ "Audio_06": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 43268
+ },
+ "Audio_09": {
+  "css": [
+   320,
+   130
+  ],
+  "stored": 480,
+  "encoding": "palette 128",
+  "bytes": 3660
+ },
+ "Audio_09_en": {
+  "css": [
+   320,
+   130
+  ],
+  "stored": 480,
+  "encoding": "palette 128",
+  "bytes": 3660
+ },
+ "Audio_10": {
+  "css": [
+   320,
+   130
+  ],
+  "stored": 480,
+  "encoding": "palette 128",
+  "bytes": 3656
+ },
+ "Audio_10_en": {
+  "css": [
+   320,
+   130
+  ],
+  "stored": 480,
+  "encoding": "palette 128",
+  "bytes": 3656
+ },
+ "Audio_11": {
+  "css": [
+   318,
+   130
+  ],
+  "stored": 477,
+  "encoding": "palette 128",
+  "bytes": 3224
+ },
+ "Audio_11_en": {
+  "css": [
+   318,
+   130
+  ],
+  "stored": 477,
+  "encoding": "palette 128",
+  "bytes": 2332
+ },
  "SceneCreation_01": {
   "css": [
    1440,

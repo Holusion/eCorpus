@@ -46,11 +46,21 @@ async function uploadSelected(page, lang) {
 
 /** The scene of the Voyager tutorials: annotations, articles, a tour, several languages */
 const RICH = "Calice_8K";
+/** The scene of the audio tutorial: a French narration */
+const AUDIO = "Monument_aux_masques";
 
 /** Selects an annotation in the Annotations task's list; the camera moves to its view */
 async function annotation(page, t, fr, en) {
   await page.locator("sv-annotation-list").getByText(t(fr, en), { exact: true }).first().click();
   await page.waitForTimeout(2500);
+  await blur(page);
+}
+
+/** The audio scene opens with its articles list: close it */
+async function audioScene(page, lang, opts = {}) {
+  await voyager(page, AUDIO, lang, opts);
+  await page.locator(".sv-main-menu ff-button[icon=article]").first().click();
+  await page.waitForTimeout(800);
   await blur(page);
 }
 
@@ -108,6 +118,20 @@ export default [
         await page.waitForTimeout(4000);
       }
       await markAllRead(page);
+    },
+  },
+
+  {
+    name: "prep:audio-scene",
+    prep: true,
+    // Imported beforehand from the public scene "Masques d'artistes du XIXe siècle et ses contemporains,
+    // Bloch Armand, 1913" (ecorpus.fr-scv.fr), renamed AUDIO: its only scene with a narration.
+    async run(page) {
+      const doc = await (await api(page, "GET", `/scenes/${AUDIO}/scene.svx.json`)).json();
+      const meta = doc.metas.find(m => m.collection) ?? doc.metas[0];
+      meta.collection = { ...meta.collection, titles: { FR: "Monument aux quatre-vingts masques, Armand Bloch, 1913", EN: "Monument with eighty masks, Armand Bloch, 1913" } };
+      const put = await api(page, "PUT", `/scenes/${AUDIO}/scene.svx.json`, doc, { "Content-Type": "application/si-dpo-3d.document+json" });
+      if (!put.ok()) throw new Error(`svx PUT ${put.status()}`);
     },
   },
 
@@ -389,7 +413,7 @@ export default [
     async run(page, { lang }) {
       await voyager(page, RICH, lang, { edit: false });
       const menu = page.locator(".sv-main-menu ff-button");
-      await menu.nth(1).hover();
+      await page.locator(".sv-main-menu ff-button[icon=article]").hover();
       return around(page, [menu.first(), menu.last()], 8);
     },
   },
@@ -480,4 +504,77 @@ export default [
       return rect(320, top, 1120, 900 - top);
     },
   })),
+
+  //////////////////////// tutorials/audio (Monument_aux_masques) ////////////////////////
+  {
+    name: "Audio_01",
+    async run(page, { lang }) {
+      await audioScene(page, lang);
+    },
+  },
+  ...[["Audio_02", null], ["Audio_10", 20], ["Audio_09", 98]].map(([name, x]) => ({
+    name,
+    async run(page, { lang }) {
+      await audioScene(page, lang);
+      await page.locator("ff-dock-strip.sv-column-side ff-dock-panel-header").nth(1).click(); // Media
+      await page.waitForTimeout(800);
+      // the Media panel's toolbar: new folder, rename, delete, refresh (icons without labels)
+      const panel = page.locator("ff-dock-strip.sv-column-side ff-dock-stack").first();
+      const b = await panel.boundingBox();
+      if (x !== null) {
+        await page.mouse.move(x, b.y + 38);
+        await page.waitForTimeout(300);
+        return rect(b.x, b.y, b.width, 130);
+      }
+      // more room for the file tree
+      await page.locator("sv-media-tree, .sv-media-tree, .ff-tree").first().waitFor().catch(() => {});
+      const sp = await page.locator("ff-dock-strip.sv-column-side ff-splitter").first().boundingBox();
+      await page.mouse.move(sp.x + sp.width / 2, sp.y + sp.height / 2);
+      await page.mouse.down(); await page.mouse.move(sp.x + sp.width / 2, 620, { steps: 8 }); await page.mouse.up();
+      await page.waitForTimeout(600);
+      return around(page, page.locator("ff-dock-strip.sv-column-side ff-dock-stack").first(), 0);
+    },
+  })),
+  {
+    name: "Audio_03",
+    async run(page, { lang }) {
+      await audioScene(page, lang);
+      await task(page, "Audio");
+    },
+  },
+  {
+    name: "Audio_04",
+    async run(page, { lang }) {
+      await audioScene(page, lang);
+      await task(page, "Audio");
+      await page.locator("sv-task-panel ff-button").first().hover();
+      return around(page, "sv-task-panel", 0);
+    },
+  },
+  ...[["Audio_05", /^(isNarration|IsNarration)$/i, false], ["Audio_11", /^Filepath$/i, true]].map(([name, row, rows]) => ({
+    name,
+    async run(page, { lang }) {
+      await audioScene(page, lang);
+      await task(page, "Audio");
+      await page.locator("sv-task-panel").getByText("Armand Bloch", { exact: true }).first().click();
+      await page.waitForTimeout(800);
+      await page.locator("sv-task-panel").getByText(row).first().hover().catch(() => {});
+      if (rows) {
+        const props = page.locator("sv-task-panel sv-property-view");
+        return around(page, [props.first(), props.nth(3)], 6);
+      }
+      return around(page, "sv-task-panel", 0);
+    },
+  })),
+  {
+    name: "Audio_06",
+    async run(page, { lang }) {
+      await audioScene(page, lang, { edit: false });
+      await page.locator(".sv-main-menu ff-button[icon=audio]").first().click();
+      await page.waitForTimeout(3000);
+      await blur(page);
+    },
+  },
+  // Audio_07 and Audio_08 (an annotation linked to an audio element) are not recaptured: selecting an
+  // element in an annotation's Audio property reverts to "None" (see the PR). The old images stay.
 ];
