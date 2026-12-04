@@ -9,7 +9,7 @@ rank: 1
 
 Ce guide vous décrira pas à pas comment vous connecter pour la première fois sur votre base de donnée eCorpus, et vous expliquera les principales fonctionnalités lié à votre compte utilisateur.
 
-<iframe src="https://pod.univ-lille.fr/video/40132-connexion-sur-une-base-ecorpus/?is_iframe=true" width="800" height="450" style="padding: 0; margin: 0; border:0" allowfullscreen title="Connexion sur une base eCorpus" ></iframe>    
+<div class="media ratio ratio-16x9"><iframe src="https://pod.univ-lille.fr/video/40132-connexion-sur-une-base-ecorpus/?is_iframe=true" title="Connexion sur une base eCorpus" allowfullscreen loading="lazy"></iframe></div>
   
 ### Sommaire
 
@@ -35,12 +35,12 @@ Si votre organisation possède un serveur eCorpus, rapprochez-vous de votre réf
 
 Chaque instance eCorpus est indépendante et dédié à une instution. Pour vous connecter, utiliser l'URL communiquée par votre administrateur.
 
-<img src="/assets/img/doc/Account_Connect_01.jpg" width ="700" alt="illustration connexion"/>
+<img class="shot" src="/assets/img/doc/Account_Connect_01.webp" alt="Page de connexion d'eCorpus, avec le nom d'utilisateur et le mot de passe saisis" width="1440" height="900" loading="lazy" />
 
 Arrivé sur l'URL de votre base de donnée eCorpus, cliquez sur "**connexion**", en haut à droite de la page ou sur la page d'accueil. Sur la page de connexion, **rentrez vos identifiants** dans les espaces prévus à cet effet, puis cliquez sur "**Connexion**". Vous pouvez également vous connecter directement via un lien de connexion fourni par votre administrateur.
 * Si vous ne vous rappelez plus de vos identifiants, vous pouvez cliquer sur le lien "**mot de passe oublié**" pour recevoir un mail de connexion à votre compte.
 
-<img src="/assets/img/doc/Account_Connect_02.jpg" width ="700" alt="illustration connexion"/>
+<img class="shot" src="/assets/img/doc/Account_Connect_02.webp" alt="Page d'accueil après connexion : mes scènes, collections et scènes modifiées récemment" width="1440" height="900" loading="lazy" />
 
 Une fois connecté, vous aurez accès aux scènes 3D que vous avez créées, ainsi que celles ayant été partagées avec vous par d'autres utilisateurs.
 
@@ -51,7 +51,7 @@ Vous remarquerez que votre nom d'utilisateur s'affiche tout en haut à droite de
 ### Récupération de mot de passe
 
 En cas d'oublie de mot de passe, vous pouvez demander à tout moment un nouveau lien de connexion en cliquant sur "**Mot de passe oublié?**" en bas à droite du formulaire de connexion.
-<img src="/assets/img/doc/Account_Connect_04.jpg" width ="400" alt="illustration connexion" />
+<img class="shot-small" src="/assets/img/doc/Account_Connect_04.webp" alt="Formulaire de connexion et lien « Mot de passe oublié? »" width="632" height="416" loading="lazy" />
 
 
 Une fois cliqué, il vous suffira de rentrer, soit votre identifiant eCorpus, soit l'adresse email associée à votre compte, puis de cliquer sur "**Envoyer un lien**" : un lien de connexion directe vous est envoyé par mail. 
@@ -60,7 +60,7 @@ Une fois cliqué, il vous suffira de rentrer, soit votre identifiant eCorpus, so
 * **En cas de perte de mot de passe, n'oubliez de changer ce-dernier**
 
 Pour **changer votre mot de passe**, ils vous suffit d'aller dans vos paramètres utilisateurs, en cliquant sur votre nom d'utilisateur en haut à droite de la page.
-<img src="/assets/img/doc/Account_Connect_03.jpg" width ="800"  alt="illustration connexion"/>
+<img class="shot" src="/assets/img/doc/Account_Connect_03.webp" alt="Page des paramètres de l'utilisateur : profil, mot de passe et déconnexion" width="1440" height="900" loading="lazy" />
 
 
 Sur cette page, il vous est possible de changer votre nom d'utilisateur, l'adresse email associé à votre compte, ainsi que votre mot de passe.
@@ -75,7 +75,7 @@ Pour **charger un modèle 3D** sur votre compte eCorpus, rendez-vous sur la page
 
 Dans la barre de navigation, cliquez sur "**créer**". La page de téléversement s'ouvre : déposez vos fichiers dans la zone prévue, ou cliquez dans cette zone pour parcourir vos documents.
 
-<img src="/assets/img/doc/SceneCreation_06.jpg" width="100%" alt="page de téléversement d'une scène" />
+<img class="shot" src="/assets/img/doc/SceneCreation_06.webp" alt="Page de téléversement avec un modèle sélectionné : nom de la scène, langue et optimisation" width="1440" height="900" loading="lazy" />
 
 Renseignez le **nom de la scène** (il apparaît dans l'URL, évitez les caractères spéciaux) et sa **langue par défaut**, puis cliquez sur "**créer une scène**" pour lancer l'import du modèle.
 

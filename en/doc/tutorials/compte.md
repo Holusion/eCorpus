@@ -9,7 +9,7 @@ rank: 1
 
 This guide will walk you through how to log in to your eCorpus database for the first time and introduce you to the key features available through your user account.
 
-<iframe src="https://pod.univ-lille.fr/video/40132-connexion-sur-une-base-ecorpus/?is_iframe=true" width="800" height="450" style="padding: 0; margin: 0; border:0" allowfullscreen title="Logging in to an eCorpus database" ></iframe>    
+<div class="media ratio ratio-16x9"><iframe src="https://pod.univ-lille.fr/video/40132-connexion-sur-une-base-ecorpus/?is_iframe=true" title="Logging in to an eCorpus database" allowfullscreen loading="lazy"></iframe></div>
 
 ### Table of Contents
 
@@ -35,13 +35,13 @@ If your organization already hosts an eCorpus server, contact your local referen
 
 Each eCorpus instance is independent and tied to a specific institution. To log in, use the URL provided by your administrator.
 
-<img src="/assets/img/doc/Account_Connect_01.jpg" width="700" alt="Login illustration"/>
+<img class="shot" src="/assets/img/doc/Account_Connect_01_en.webp" alt="eCorpus login page, with the username and password filled in" width="1440" height="900" loading="lazy" />
 
 Once on the eCorpus database URL, click "**connection**", at the top right of the page or on the home page. On the login page, **enter your login credentials** in the designated fields, then click "**Sign in**". You may also be provided with a direct login link by your administrator.
 
 * If you’ve forgotten your credentials, click the "**Forgotten password**" link to receive an email with a login link to your account.
 
-<img src="/assets/img/doc/Account_Connect_02.jpg" width="700" alt="Login illustration"/>
+<img class="shot" src="/assets/img/doc/Account_Connect_02_en.webp" alt="Home page once logged in: my scenes, collections and recently modified scenes" width="1440" height="900" loading="lazy" />
 
 Once logged in, you will have access to the 3D scenes you’ve created, as well as those shared with you by other users.
 
@@ -53,7 +53,7 @@ You will see your username displayed in the top right corner of the page. Click 
 
 If you forget your password, you can request a new login link at any time by clicking on "**Forgotten password**" at the bottom right of the login form.
 
-<img src="/assets/img/doc/Account_Connect_04.jpg" width="400" alt="Password recovery illustration" />
+<img class="shot-small" src="/assets/img/doc/Account_Connect_04_en.webp" alt="Login form and its &quot;Forgotten password&quot; link" width="632" height="416" loading="lazy" />
 
 After clicking the link, simply enter either your eCorpus username or the email address associated with your account, then click "**Send a login link**": a direct login link is sent to you by email.
 
@@ -61,7 +61,7 @@ After clicking the link, simply enter either your eCorpus username or the email 
 
 To **change your password**, go to your user settings by clicking on your username at the top right of the page.
 
-<img src="/assets/img/doc/Account_Connect_03.jpg" width="800" alt="User settings illustration"/>
+<img class="shot" src="/assets/img/doc/Account_Connect_03_en.webp" alt="User settings page: profile, password and disconnect" width="1440" height="900" loading="lazy" />
 
 On this page, you can update your username, email address, and password.
 
@@ -75,7 +75,7 @@ To **upload a 3D model** to your eCorpus account, go to the homepage of your dat
 
 In the navigation bar, click "**upload**". The page opens: drop your files into the area, or click inside it to browse your computer.
 
-<img src="/assets/img/doc/SceneCreation_06.jpg" width="100%" alt="scene upload page" />
+<img class="shot" src="/assets/img/doc/SceneCreation_06_en.webp" alt="Upload page with a model selected: scene name, language and optimization" width="1440" height="900" loading="lazy" />
 
 Fill in the **scene name** (it appears in the URL, so avoid special characters) and the **default language**, then click "**create a scene**" to start the import.
 
