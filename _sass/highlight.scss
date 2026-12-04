@@ -11,6 +11,8 @@ pre.highlight{
 	/* inline code only*/
 code.highlighter-rouge{
 	background-color: $yellow3;
+	/* long URLs break rather than widen the page on a phone */
+	overflow-wrap: anywhere;
 }
 
 /* Inline code inside headings — and their copies in the table of contents
