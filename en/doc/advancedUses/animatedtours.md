@@ -647,7 +647,7 @@ You will notice that the cursor moves between the two steps: this is the Transit
 
 In the first step of the tour, where the stator is shown solid, we will move the key so that it is outside the stator.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_19.jpg" alt="illustration Media Voyager" width="400" height="366" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_19_en.webp" alt="The key's settings: Z position at 0.5" width="320" height="462" loading="lazy" />
 
 In the Key object's parameters, we will adjust its Position Transform on the Z-Axis, setting it to 0.5.
 
@@ -659,7 +659,7 @@ We will name this new step: **Step C**.
 
 We will need to change the rotation of the key, the cylinder, and the four pins. These objects are driven by the same action, so they will consequently have the same rotation.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_20.jpg" alt="illustration Media Voyager" width="400" height="366" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_20_en.webp" alt="The key's settings: Z rotation at 45" width="320" height="462" loading="lazy" />
 
 In the object **Parameters**, change the rotation of the Z-axis to a value of 45. Repeat this change for the objects mentioned just before.
 

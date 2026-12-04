@@ -377,6 +377,42 @@
   "encoding": "palette 128",
   "bytes": 1794
  },
+ "AnimatedTour_Exo_19": {
+  "css": [
+   320,
+   462
+  ],
+  "stored": 480,
+  "encoding": "palette 256",
+  "bytes": 13202
+ },
+ "AnimatedTour_Exo_19_en": {
+  "css": [
+   320,
+   462
+  ],
+  "stored": 480,
+  "encoding": "palette 256",
+  "bytes": 13182
+ },
+ "AnimatedTour_Exo_20": {
+  "css": [
+   320,
+   462
+  ],
+  "stored": 480,
+  "encoding": "palette 256",
+  "bytes": 13396
+ },
+ "AnimatedTour_Exo_20_en": {
+  "css": [
+   320,
+   462
+  ],
+  "stored": 480,
+  "encoding": "palette 256",
+  "bytes": 13290
+ },
  "AnimatedTour_Exo_21": {
   "css": [
    1120,

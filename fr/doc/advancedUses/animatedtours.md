@@ -660,7 +660,7 @@ Vous remarquerez que le curseur se déplace entre les deux étapes: il s'agit de
 
 Dans la première étape de la visite, celle où le stator est montré plein, nous allons déplacer la clef de manière à ce qu'elle soit en dehors du stator.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_19.jpg" alt="illustration Media Voyager" width="400" height="366" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_19.webp" alt="Paramètres de la clef : position Z à 0,5" width="320" height="462" loading="lazy" />
 
 Dans les paramètres de l'objet Clef, nous ajusterons Son Transform de Position dans l'Axe Z, pour le passer à 0.5.
 
@@ -672,7 +672,7 @@ Nous nommerons cette nouvelle étape: **étape C**.
 
 Nous aurons besoin de changer la rotation de la clef, du barillet et des quatre goupille. Ces objets sont entrainés par la même action, ils auront par conséquent la même rotation.
 
-<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_20.jpg" alt="illustration Media Voyager" width="400" height="366" loading="lazy" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_20.webp" alt="Paramètres de la clef : rotation Z à 45" width="320" height="462" loading="lazy" />
 
 Dans les **Paramètres** d'objet, changez la rotation de l'axe Z pour une valeur de 45. Répéter ce changement pour les objets cités juste avant.
 

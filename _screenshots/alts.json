@@ -105,7 +105,9 @@
   "AnimatedTour_Exo_13": "Éditeur de visite d'une visite encore sans étape",
   "AnimatedTour_Exo_17": "Barre d'outils de l'éditeur de visite, bouton Créer",
   "AnimatedTour_Exo_21": "Barre d'outils de l'éditeur de visite, bouton « Metre à jour »",
-  "AnimatedTour_Exo_22": "Barre des tâches de Voyager Story, tâche Annotations active"
+  "AnimatedTour_Exo_22": "Barre des tâches de Voyager Story, tâche Annotations active",
+  "AnimatedTour_Exo_19": "Paramètres de la clef : position Z à 0,5",
+  "AnimatedTour_Exo_20": "Paramètres de la clef : rotation Z à 45"
  },
  "en": {
   "Account_Connect_01": "eCorpus login page, with the username and password filled in",
@@ -213,6 +215,8 @@
   "AnimatedTour_Exo_13": "Tour editor of a tour with no step yet",
   "AnimatedTour_Exo_17": "Tour editor toolbar, Create button",
   "AnimatedTour_Exo_21": "Tour editor toolbar, Update button",
-  "AnimatedTour_Exo_22": "Voyager Story's task bar, with the Annotations task active"
+  "AnimatedTour_Exo_22": "Voyager Story's task bar, with the Annotations task active",
+  "AnimatedTour_Exo_19": "The key's settings: Z position at 0.5",
+  "AnimatedTour_Exo_20": "The key's settings: Z rotation at 45"
  }
 }

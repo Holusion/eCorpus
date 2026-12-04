@@ -955,6 +955,22 @@ export default [
       return around(page, "sv-task-bar", 0);
     },
   },
-  // AnimatedTour_Exo_08/14/15/16/18/19/20/23/24/25 show the exercise half-way (materials, slices, transforms):
+  // Step 6: the key's transform, moved (Exo_19) then turned (Exo_20). Not saved.
+  ...[["AnimatedTour_Exo_19", "Position", "0.5"], ["AnimatedTour_Exo_20", "Rotation", "45"]].map(([name, row, value]) => ({
+    name,
+    async run(page, { lang }) {
+      await voyager(page, LOCK, lang);
+      await node(page, "Clef");
+      const prop = page.locator("sv-property-view").filter({ hasText: new RegExp(`^${row}`) }).first();
+      const z = prop.locator("sv-property-number").nth(2).locator("input");
+      await z.fill(value);
+      await z.press("Enter");
+      await page.waitForTimeout(800);
+      await blur(page);
+      const scale = page.locator("sv-property-view").filter({ hasText: /^Scale/ }).first();
+      return span(page, page.locator("ff-dock-strip.sv-column-side ff-dock-stack").first(), scale, 6);
+    },
+  })),
+  // AnimatedTour_Exo_08/14/15/16/18/23/24/25 show the exercise half-way (materials, slices, transforms):
   // not recaptured, they keep their images.
 ];
