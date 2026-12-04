@@ -148,20 +148,24 @@ Dans la page "**Paramètres**", le bloc "**Modifier les tags**" liste les tags a
 
 Les différentes options sont détaillée au fil des sections qui suivent.
 
-##### pour éditez votre scène
+##### pour éditer votre scène
+
+La barre du haut de Voyager Story regroupe les tâches d'édition :
 
 <div class="section">
   <ul>
-    <li>{% include sv_button.html name="pose" icon="move" %} Positionner et redimensionner le modèle.</li>
-    <li>{% include sv_button.html name="capture" icon="camera" %} Prendre des captures d'écran et enregistrer l'état de la scène.</li>
-    <li>{% include sv_button.html name="derivatives" icon="hierarchy" %} Gérer les dérivés (différents niveaux de détail).</li>
-    <li>{% include sv_button.html name="annotations" icon="comment" %} Créer et modifier des annotations.</li>
-    <li>{% include sv_button.html name="articles" icon="file" %} Créer et éditer des articles.</li>
-    <li>{% include sv_button.html name="visites" icon="globe" %}  Créer et modifier des visites guidées.</li>
-    <li>{% include sv_button.html name="parametres" icon="eye" %}  Éditer les paramètres de la scène.</li>
+    <li>{% include sv_button.html name="Collection" icon="file" %} Titre, introduction, langues et copyright de la scène.</li>
+    <li>{% include sv_button.html name="Annotations" icon="comment" %} Créer et modifier des annotations.</li>
+    <li>{% include sv_button.html name="Articles" icon="file" %} Créer et éditer des articles.</li>
+    <li>{% include sv_button.html name="Visites" icon="globe" %} Créer et modifier des visites guidées.</li>
+    <li>{% include sv_button.html name="Audio" icon="audio" %} Ajouter et organiser des fichiers audio.</li>
+    <li>{% include sv_button.html name="Action" icon="tape" %} Lancer des animations ou des sons au clic, au chargement ou pendant une visite.</li>
   </ul>
 </div>
 
+À droite de cette barre se trouvent {% include sv_button.html name="Capture" icon="camera" %} pour créer la miniature, {% include sv_button.html name="Sauvegarder" icon="save" %}, {% include sv_button.html name="Télécharger" icon="download" %} et {% include sv_button.html name="Quitter" icon="exit" %}.
+
+Le panneau de gauche, "**Navigator**", liste les éléments de la scène (caméra, lumières, modèles). Sélectionnez-en un pour afficher ses **Paramètres** en dessous. Pour un modèle, le bouton {% include sv_button.html name="Pose" icon="move" %} permet de le positionner, et l'onglet "**Assets**" gère ses fichiers (niveaux de détail). Le bouton "**Import**" ajoute des fichiers à la scène.
 
 ##### pour explorer votre scène
   
@@ -190,51 +194,39 @@ Les différentes options sont détaillée au fil des sections qui suivent.
 
 
 
-Vous noterez que le nom de la scène est affiché en haut à gauche de cette fenêtre. Pour le changer, il vous faut vous rendre dans la fenêtre tout à gauche, dans "**Collection**" (la fenêtre affiche "**Navigator**" par défaut). 
-
+Vous noterez que le titre de la scène est affiché en haut à gauche de la vue 3D. Pour le changer, cliquez sur la tâche "**Collection**" dans la barre du haut : ses réglages s'affichent dans l'onglet "**Task**", sous le "**Navigator**".
 
 <img src="/assets/img/doc/SceneEdition_02.jpg" width ="800"  alt="illustration importation" />
 
-
-Vous pourrez ici changer la langue de la scène, son titre et l'introduction qui s'affichera en pop-up à chauque ouverture de la scène par un utilisateur. Changer la langue ajoutera une nouvelle langue à la scène et ne supprimera _pas_ les changements faits sur la langue d'origine. 
-
+Vous pourrez ici changer la langue de la scène, son titre, l'introduction qui s'affichera en pop-up à chaque ouverture de la scène par un utilisateur, et le copyright. Changer la langue ajoutera une nouvelle langue à la scène et ne supprimera _pas_ les changements faits sur la langue d'origine.
 
 _Vous pouvez donc avoir plusieurs langues sur une même scène._
 
-
 <img src="/assets/img/doc/SceneEdition_03.jpg" width ="800" alt="illustration importation" />
 
-
-**Pour sauvegarder vos changements** cliquez sur le bouton "**Save**" en haut à droite. 
+**Pour sauvegarder vos changements**, cliquez sur le bouton "**Sauvegarder**" en haut à droite.
 
 #### Créer une image de miniature
 
-Pour **créer une miniature** à votre scène 3D, rendez-vous dans l'onglet "**Capture**", juste au dessous de la fenêtre "**Explorer**". 
-
+Pour **créer une miniature** de votre scène 3D, cliquez sur "**Capture**", en haut à droite, à côté de "**Sauvegarder**". Un cadre apparaît sur la vue 3D : il délimite la miniature.
 
 <img src="/assets/img/doc/SceneEdition_04.jpg" width ="800" alt="illustration importation" />
 
+Les options de la capture s'affichent en bas à gauche de votre écran. Dans "**Miniature**", cliquez sur le bouton "**Take Screenshot**" pour que l'éditeur prenne une "photo" de la scène dans son état actuel. L'aperçu se met alors à jour dans "**Preview**". N'hésitez pas à orienter votre objet différemment et à le déplacer si besoin : vous pouvez recommencer la capture autant de fois que nécessaire.
 
-Une fois l'onglet cliqué, vous remarquerez de nouvelles options tout en bas à gauche de votre écran. Dans "**Scene State**", cliquer sur le bouton "**Capture**" pour que l'éditeur prenne une "photo" de la scène dans son état actuel.
 <img src="/assets/img/doc/SceneEdition_05.jpg" width ="200" alt="illustration importation" />
 
+Une fois que l'image vous convient, sauvegardez-la en cliquant sur le bouton "**Sauvegarder**" à côté de "**Take Screenshot**".
 
- Une prévisualisation se met alors à jour dans la "**Preview**". N'hésitez pas à orienter votre objet différement et à le déplacer si besoin. Vous pouvez recommencer la capture autant de fois que nécessaire.
-
-<img src="/assets/img/doc/SceneEdition_06.jpg" width ="200" alt="illustration importation" />
-
-
-Une fois que l'image vous convient, vous pouvez la sauvegarder en cliquant sur le bouton "**Save**" en dessous du bouton "**Capture**".
-
-**Attention, sauvegarder la scène sans avoir sauvegarder la miniature dans l'onglet Capture ne suffit pas, vous risquez de perdre votre image de miniature.**
+**Attention : le bouton "Sauvegarder" de la barre du haut enregistre la scène, pas la miniature. Pensez à sauvegarder la miniature dans le panneau de la capture, sans quoi vous risquez de la perdre.**
 
 #### Centrer son modèle automatiquement
 
-Lors de l'importation de votre modèle 3D, il se peut que l'emplacement du modèle ne soit pas le bon. Si vous remarquez que votre modèle est excentré dans la scène, ou que son centre de rotation ne semble pas correcte, vous pouvez corriger son emplacement via l'onglet "**Pose**", en haut de l'Explorer.
+Lors de l'importation de votre modèle 3D, il se peut que l'emplacement du modèle ne soit pas le bon. Si vous remarquez que votre modèle est excentré dans la scène, ou que son centre de rotation ne semble pas correct, vous pouvez corriger son emplacement avec l'outil "**Pose**" : sélectionnez le modèle dans le "**Navigator**", puis cliquez sur le bouton "**Pose**" en haut de ses "**Paramètres**".
+
 <img src="/assets/img/doc/SceneEdition_07.jpg" width ="800" alt="illustration importation" />
 
-
-En cliquant sur "**Pose**" vous noterez un changement dans l'Explorer. La vu 3D est désormais divisée en 4 plans, montrant respectivant une vue 3/4, une vue de dessus, un vue de côté, et enfin une vue de face de votre scène.
+La vue 3D est alors divisée en 4 plans, montrant respectivement une vue 3/4, une vue de dessus, une vue de côté et une vue de face de votre scène.
 
 Vous remarquerez également l'apparition d'une grille virtuelle. Cette grille ne sert que de repère pour repositionner votre modèle, elle n'apparaîtra donc pas sur votre scène finale.
 
@@ -242,14 +234,9 @@ Le centre de cette grille correspond au centre de rotation de la scène. Nous vo
 
 <img src="/assets/img/doc/SceneEdition_08.jpg" width ="300" alt="illustration importation" />
 
+Pour recentrer facilement votre modèle, cliquez sur le bouton "**Centrer**" du panneau "**Pose**". "**Tourner**" et "**Déplacer**" permettent d'ajuster le modèle à la souris dans la vue 3D, et "**Reset**" annule ces changements.
 
-Vous recentrer facilement votre modèle, il vous suffit de cliquer sur le bouton "Center", tout à droit de l'onglet.
-
-
-Il se peut que le recentrage automatique ne suffise pas à règler les problèmes de placement. Pour replacer votre modèle manuellement, il vous suffit de changer les valeurs dans les emplacements de Position. 
-
-Un tutoriel avancé sur l'édition du point de pivot de votre objet sera bientôt disponible sur la plateforme.
-
+Il se peut que le recentrage automatique ne suffise pas à régler les problèmes de placement. Pour replacer votre modèle manuellement, changez les valeurs de "**Position**" et de "**Rotation**".
 
 ## Pouvoir partager facilement sa scène eCorpus
 

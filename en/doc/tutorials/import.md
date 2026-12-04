@@ -145,18 +145,22 @@ On the "**Settings**" page, the "**Edit tags**" block lists the current tags, an
 
 ##### To edit your scene
 
-  <div class="section">
-    <ul>
-      <li>{% include sv_button.html name="pose" icon="move" %} Position and resize the model.</li>
-      <li>{% include sv_button.html name="capture" icon="camera" %} Take screenshots and save the state of the scene.</li>
-      <li>{% include sv_button.html name="derivatives" icon="hierarchy" %} Manage derivatives (different levels of detail).</li>
-      <li>{% include sv_button.html name="annotations" icon="comment" %} Create and edit annotations.</li>
-      <li>{% include sv_button.html name="articles" icon="file" %} Create and edit articles.</li>
-      <li>{% include sv_button.html name="visites" icon="globe" %} Create and edit guided tours.</li>
-      <li>{% include sv_button.html name="audio" icon="audio" %} Add and organize audio.</li>
-      <li>{% include sv_button.html name="parametres" icon="eye" %} Edit scene settings.</li>
-    </ul>
-  </div>
+The top bar of Voyager Story holds the editing tasks:
+
+<div class="section">
+  <ul>
+    <li>{% include sv_button.html name="Collection" icon="file" %} The scene title, introduction, languages and copyright.</li>
+    <li>{% include sv_button.html name="Annotations" icon="comment" %} Create and edit annotations.</li>
+    <li>{% include sv_button.html name="Articles" icon="file" %} Create and edit articles.</li>
+    <li>{% include sv_button.html name="Tours" icon="globe" %} Create and edit guided tours.</li>
+    <li>{% include sv_button.html name="Audio" icon="audio" %} Add and organize audio.</li>
+    <li>{% include sv_button.html name="Action" icon="tape" %} Play animations or sounds on a click, on load or during a tour.</li>
+  </ul>
+</div>
+
+On the right of that bar are {% include sv_button.html name="Capture" icon="camera" %} to create the thumbnail, {% include sv_button.html name="Save" icon="save" %}, {% include sv_button.html name="Download" icon="download" %} and {% include sv_button.html name="Exit" icon="exit" %}.
+
+The left panel, "**Navigator**", lists the scene's elements (camera, lights, models). Select one to show its **Settings** below. For a model, the {% include sv_button.html name="Pose" icon="move" %} button positions it, and the "**Assets**" tab manages its files (levels of detail). The "**Import**" button adds files to the scene.
 
 ##### To explore your scene
 
@@ -185,52 +189,39 @@ On the "**Settings**" page, the "**Edit tags**" block lists the current tags, an
 
 
 
-You will notice that the scene name is displayed at the top left of this window. To change it, you need to go to the window on the far left, in "**Collection**" (the window displays "**Navigator**" by default).
-
+You will notice that the scene title is displayed at the top left of the 3D view. To change it, click the "**Collection**" task in the top bar: its settings show in the "**Task**" tab, below the "**Navigator**".
 
 <img src="/assets/img/doc/SceneEdition_02.jpg" width ="800"  alt="illustration importation" />
 
+Here you can change the language of the scene, its title, the introduction which will be displayed in a pop-up each time a user opens the scene, and the copyright. Changing the language will add a new language to the scene and will _not_ remove changes made to the original language.
 
-Here you can change the language of the scene, its title and the introduction which will be displayed in pop-up each time a user opens the scene. Changing the language will add a new language to the scene and will _not_ remove changes made to the original language.
-
-
-_You can therefore have several languages ​​on the same stage._
-
+_You can therefore have several languages on the same scene._
 
 <img src="/assets/img/doc/SceneEdition_03.jpg" width ="800" alt="illustration importation" />
 
-
-**To save your changes** click on the "**Save**" button at the top right.
-
+**To save your changes**, click the "**Save**" button at the top right.
 
 #### Create a thumbnail picture
 
-To **create a thumbnail** of your 3D scene, go to the "**Capture**" tab, just below the "**Explore**" window.
-
+To **create a thumbnail** of your 3D scene, click "**Capture**", at the top right, next to "**Save**". A frame appears on the 3D view: it outlines the thumbnail.
 
 <img src="/assets/img/doc/SceneEdition_04.jpg" width ="800" alt="illustration importation" />
 
+The capture options show at the bottom left of your screen. In "**Thumbnail Images**", click the "**Take Screenshot**" button so that the editor takes a "photo" of the scene in its current state. The "**Preview**" then updates. Do not hesitate to orient your object differently and move it if necessary: you can repeat the capture as many times as necessary.
 
-Once the tab is clicked, you will notice new options at the very bottom left of your screen. In "**Scene State**", click on the "**Capture**" button so that the editor takes a "photo" of the scene in its current state.
 <img src="/assets/img/doc/SceneEdition_05.jpg" width ="200" alt="illustration importation" />
 
+Once you are satisfied with the image, save it by clicking the "**Save**" button next to "**Take Screenshot**".
 
- A preview is then updated in the "**Preview**". Do not hesitate to orient your object differently and move it if necessary. You can repeat the capture as many times as necessary.
-
-<img src="/assets/img/doc/SceneEdition_06.jpg" width ="200" alt="illustration importation" />
-
-
-Once you are satisfied with the image, you can save it by clicking on the "**Save**" button below the "**Capture**" button.
-
-**Be careful, saving the scene without having saved the thumbnail in the Capture tab is not enough, you risk losing your thumbnail image.**
+**Be careful: the "Save" button of the top bar saves the scene, not the thumbnail. Remember to save the thumbnail in the capture panel, or you risk losing it.**
 
 #### Center your model automatically
 
-When importing your 3D model, the model location may not be correct. If you notice that your model is off-center in the scene, or that its center of rotation does not seem correct, you can correct its location via the "**Pose**" tab, at the top of the Explorer.
+When importing your 3D model, the model location may not be correct. If you notice that your model is off-center in the scene, or that its center of rotation does not seem correct, you can correct its location with the "**Pose**" tool: select the model in the "**Navigator**", then click the "**Pose**" button at the top of its "**Settings**".
+
 <img src="/assets/img/doc/SceneEdition_07.jpg" width ="800" alt="illustration importation" />
 
-
-By clicking on "**Pose**" you will notice a change in the Explorer. The 3D view is now divided into 4 planes, showing a 3/4 view, a top view, a side view, and finally a front view of your scene.
+The 3D view is then divided into 4 planes, showing a 3/4 view, a top view, a side view, and a front view of your scene.
 
 You will also notice the appearance of a virtual grid. This grid only serves as a guide to reposition your model, so it will not appear on your final scene.
 
@@ -238,16 +229,9 @@ The center of this grid corresponds to the center of rotation of the scene. We t
 
 <img src="/assets/img/doc/SceneEdition_08.jpg" width ="300" alt="illustration importation" />
 
+To recenter your model easily, click the "**Center**" button of the "**Pose**" panel. "**Rotate**" and "**Move**" adjust the model with the mouse in the 3D view, and "**Reset**" undoes those changes.
 
-You can easily recenter your model, simply click on the “Center” button, to the far right of the tab.
-
-
-Auto-recentering may not be enough to resolve placement issues. To reposition your model manually, simply change the values ​​in the Position slots. 
-
-An advanced tutorial on editing your object's pivot point will soon be available on the platform.
-
-
-
+Auto-recentering may not be enough to resolve placement issues. To reposition your model manually, change the "**Position**" and "**Rotation**" values.
 
 ## Sharing Your eCorpus Scene Easily
 
