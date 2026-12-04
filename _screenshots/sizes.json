@@ -1,0 +1,596 @@
+{
+ "Account_Connect_01": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 39484
+ },
+ "Account_Connect_01_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 37344
+ },
+ "Account_Connect_02": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 80464
+ },
+ "Account_Connect_02_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 73544
+ },
+ "Account_Connect_03": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 25824
+ },
+ "Account_Connect_03_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 21258
+ },
+ "Account_Connect_04": {
+  "css": [
+   632,
+   416
+  ],
+  "stored": 948,
+  "encoding": "palette 128",
+  "bytes": 4856
+ },
+ "Account_Connect_04_en": {
+  "css": [
+   632,
+   416
+  ],
+  "stored": 948,
+  "encoding": "palette 128",
+  "bytes": 4074
+ },
+ "AdminSettings_01": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 46114
+ },
+ "AdminSettings_01_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 42910
+ },
+ "AdminSettings_02": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 45786
+ },
+ "AdminSettings_02_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 43274
+ },
+ "AdminSettings_03": {
+  "css": [
+   834,
+   464
+  ],
+  "stored": 1251,
+  "encoding": "palette 128",
+  "bytes": 9492
+ },
+ "AdminSettings_03_en": {
+  "css": [
+   834,
+   464
+  ],
+  "stored": 1251,
+  "encoding": "palette 128",
+  "bytes": 8260
+ },
+ "AdminSettings_04": {
+  "css": [
+   834,
+   182
+  ],
+  "stored": 1251,
+  "encoding": "palette 128",
+  "bytes": 2686
+ },
+ "AdminSettings_04_en": {
+  "css": [
+   834,
+   182
+  ],
+  "stored": 1251,
+  "encoding": "palette 128",
+  "bytes": 2094
+ },
+ "Annotation_01": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 85960
+ },
+ "Annotation_01_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 87672
+ },
+ "Annotation_02": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 110012
+ },
+ "Annotation_02_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 109292
+ },
+ "Annotation_03": {
+  "css": [
+   318,
+   325
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 7104
+ },
+ "Annotation_03_en": {
+  "css": [
+   318,
+   325
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 6830
+ },
+ "Annotation_04": {
+  "css": [
+   318,
+   269
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 7498
+ },
+ "Annotation_04_en": {
+  "css": [
+   318,
+   269
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 6814
+ },
+ "Annotation_05": {
+  "css": [
+   318,
+   325
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 7130
+ },
+ "Annotation_05_en": {
+  "css": [
+   318,
+   325
+  ],
+  "stored": 477,
+  "encoding": "palette 128",
+  "bytes": 6370
+ },
+ "Annotation_06": {
+  "css": [
+   318,
+   269
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 7368
+ },
+ "Annotation_06_en": {
+  "css": [
+   318,
+   269
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 6730
+ },
+ "Annotation_07": {
+  "css": [
+   318,
+   765
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 15474
+ },
+ "Annotation_07_en": {
+  "css": [
+   318,
+   765
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 14608
+ },
+ "Annotation_08": {
+  "css": [
+   314,
+   130
+  ],
+  "stored": 471,
+  "encoding": "palette 128",
+  "bytes": 2026
+ },
+ "Annotation_08_en": {
+  "css": [
+   314,
+   130
+  ],
+  "stored": 471,
+  "encoding": "palette 128",
+  "bytes": 2026
+ },
+ "Annotation_09": {
+  "css": [
+   110,
+   110
+  ],
+  "stored": 165,
+  "encoding": "lossy q82",
+  "bytes": 1616
+ },
+ "Annotation_09_en": {
+  "css": [
+   110,
+   110
+  ],
+  "stored": 165,
+  "encoding": "lossy q82",
+  "bytes": 1616
+ },
+ "Annotation_10": {
+  "css": [
+   167,
+   71
+  ],
+  "stored": 251,
+  "encoding": "lossy q82",
+  "bytes": 2642
+ },
+ "Annotation_10_en": {
+  "css": [
+   167,
+   71
+  ],
+  "stored": 251,
+  "encoding": "lossy q82",
+  "bytes": 2642
+ },
+ "Annotation_11": {
+  "css": [
+   273,
+   131
+  ],
+  "stored": 410,
+  "encoding": "lossy q82",
+  "bytes": 7624
+ },
+ "Annotation_11_en": {
+  "css": [
+   273,
+   131
+  ],
+  "stored": 410,
+  "encoding": "lossy q82",
+  "bytes": 6046
+ },
+ "Annotation_12": {
+  "css": [
+   273,
+   152
+  ],
+  "stored": 410,
+  "encoding": "lossy q82",
+  "bytes": 9964
+ },
+ "Annotation_12_en": {
+  "css": [
+   273,
+   152
+  ],
+  "stored": 410,
+  "encoding": "lossy q82",
+  "bytes": 9816
+ },
+ "SceneCreation_01": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 80590
+ },
+ "SceneCreation_01_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 73626
+ },
+ "SceneCreation_03": {
+  "css": [
+   168,
+   47
+  ],
+  "stored": 252,
+  "encoding": "palette 128",
+  "bytes": 792
+ },
+ "SceneCreation_03_en": {
+  "css": [
+   156,
+   47
+  ],
+  "stored": 234,
+  "encoding": "palette 128",
+  "bytes": 768
+ },
+ "SceneCreation_04": {
+  "css": [
+   168,
+   47
+  ],
+  "stored": 252,
+  "encoding": "palette 128",
+  "bytes": 794
+ },
+ "SceneCreation_04_en": {
+  "css": [
+   156,
+   47
+  ],
+  "stored": 234,
+  "encoding": "palette 128",
+  "bytes": 778
+ },
+ "SceneCreation_05": {
+  "css": [
+   834,
+   71
+  ],
+  "stored": 1251,
+  "encoding": "lossy q82",
+  "bytes": 6126
+ },
+ "SceneCreation_05_en": {
+  "css": [
+   834,
+   71
+  ],
+  "stored": 1251,
+  "encoding": "lossy q82",
+  "bytes": 6072
+ },
+ "SceneCreation_06": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 27792
+ },
+ "SceneCreation_06_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "palette 128",
+  "bytes": 25682
+ },
+ "SceneEdition_01": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 51236
+ },
+ "SceneEdition_01_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 50216
+ },
+ "SceneEdition_02": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 56794
+ },
+ "SceneEdition_02_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 54854
+ },
+ "SceneEdition_03": {
+  "css": [
+   446,
+   50
+  ],
+  "stored": 669,
+  "encoding": "palette 128",
+  "bytes": 2014
+ },
+ "SceneEdition_03_en": {
+  "css": [
+   370,
+   50
+  ],
+  "stored": 555,
+  "encoding": "palette 128",
+  "bytes": 1674
+ },
+ "SceneEdition_04": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 62074
+ },
+ "SceneEdition_04_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 60862
+ },
+ "SceneEdition_05": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "lossy q82",
+  "bytes": 14200
+ },
+ "SceneEdition_05_en": {
+  "css": [
+   318,
+   573
+  ],
+  "stored": 477,
+  "encoding": "lossy q82",
+  "bytes": 14046
+ },
+ "SceneEdition_07": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 92924
+ },
+ "SceneEdition_07_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 92140
+ },
+ "SceneEdition_08": {
+  "css": [
+   318,
+   276
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 6956
+ },
+ "SceneEdition_08_en": {
+  "css": [
+   318,
+   276
+  ],
+  "stored": 477,
+  "encoding": "palette 128",
+  "bytes": 5128
+ },
+ "SceneEdition_09": {
+  "css": [
+   472,
+   438
+  ],
+  "stored": 708,
+  "encoding": "lossy q82",
+  "bytes": 19762
+ },
+ "SceneEdition_09_en": {
+  "css": [
+   472,
+   438
+  ],
+  "stored": 708,
+  "encoding": "lossy q82",
+  "bytes": 17340
+ }
+}

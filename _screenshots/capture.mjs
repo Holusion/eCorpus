@@ -31,6 +31,14 @@ async function context(lang, as) {
 let failed = 0;
 for (const shot of shots) {
   if (re && !re.test(shot.name)) continue;
+  if (shot.prep) {
+    // Staging without a screenshot: creates data the following shots show
+    const page = await (await context(shot.lang ?? "fr", shot.as)).newPage();
+    try { await shot.run(page, { lang: shot.lang ?? "fr", t: (fr, en) => fr }); console.log("·", shot.name); }
+    catch (e) { failed++; console.error("✗", shot.name, e.message.split("\n")[0]); }
+    finally { await page.close(); }
+    continue;
+  }
   const langs = shot.shared ? ["fr"] : Object.keys(LANGS).filter(l => !langArg || l === langArg);
   for (const lang of langs) {
     const file = path.join(MASTERS, `${shot.name}${shot.shared ? "" : LANGS[lang].suffix}.png`);

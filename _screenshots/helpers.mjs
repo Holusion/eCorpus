@@ -38,6 +38,7 @@ export async function voyager(page, scene, lang, { edit = true, keepIntro = fals
   await page.waitForLoadState("load");
   await settle(page, { quiet: 2500, timeout: 120000 });
   if (!keepIntro) await closeIntro(page);
+  await blur(page);
   await page.waitForTimeout(800);
 }
 
@@ -51,6 +52,18 @@ export async function closeIntro(page) {
   }
 }
 
+/** Drops the keyboard focus (and its outline) */
+export async function blur(page) {
+  await page.evaluate(() => { let e = document.activeElement; while (e?.shadowRoot?.activeElement) e = e.shadowRoot.activeElement; e?.blur?.(); document.activeElement?.blur?.(); });
+}
+
+/** Clip from the top of `top` to the bottom of `bottom`, across `top`'s width */
+export async function span(page, top, bottom, margin = 8) {
+  const a = await (typeof top === "string" ? page.locator(top).first() : top).boundingBox();
+  const b = await (typeof bottom === "string" ? page.locator(bottom).last() : bottom).boundingBox();
+  return { x: Math.floor(a.x), y: Math.floor(a.y), width: Math.ceil(a.width), height: Math.ceil(b.y + b.height + margin - a.y) };
+}
+
 /** Clicks a Story task bar button by its label */
 export async function task(page, label) {
   await page.locator("sv-task-bar ff-button", { hasText: label }).first().click();
@@ -59,7 +72,7 @@ export async function task(page, label) {
 
 /** Selects a node of Story's Navigator tree by its name */
 export async function node(page, name) {
-  await page.getByText(name, { exact: true }).first().click();
+  await page.locator("sv-node-tree").getByText(name, { exact: true }).first().click();
   await page.waitForTimeout(600);
 }
 
@@ -84,3 +97,13 @@ export async function around(page, locators, margin = 12) {
 
 /** A fixed rectangle in CSS px */
 export const rect = (x, y, width, height) => ({ x, y, width, height });
+
+/** Story: drags the splitter between the Navigator and the Task panel up, so the task panel shows more */
+export async function growTaskPanel(page, top = 110) {
+  const b = await page.locator("ff-dock-strip.sv-column-side ff-splitter").first().boundingBox();
+  await page.mouse.move(b.x + b.width / 2, b.y + b.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width / 2, top, { steps: 8 });
+  await page.mouse.up();
+  await page.waitForTimeout(500);
+}

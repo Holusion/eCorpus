@@ -61,6 +61,7 @@ export async function newContext(browser, lang, { user = USER, password = PASSWO
     deviceScaleFactor: SCALE,
     locale: LANGS[lang].locale,
     colorScheme: "dark",
+    timezoneId: "Europe/Paris",
   });
   if (!anonymous) {
     const r = await ctx.request.post("/auth/login", { data: { username: user, password } });

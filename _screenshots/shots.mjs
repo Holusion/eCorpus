@@ -3,29 +3,361 @@
 // run(page, { lang, t }) stages the page and returns a clip rectangle (CSS px), or nothing for the
 // full 1440×900 viewport. t(fr, en) picks a label in the shot's language.
 // `shared: true` marks a shot with no visible text, captured once for both languages.
-// `as` logs in as another user: { user, password }, or "anonymous".
+// `as` logs in as another user ({ user, password }) or "anonymous".
+// `prep: true` entries stage data and take no screenshot. Order matters: shots run top to bottom.
 import path from "node:path";
-import { ui, voyager, task, node, around, rect, settle, enc, closeIntro } from "./helpers.mjs";
+import { ui, voyager, task, node, around, span, rect, settle, enc, closeIntro, blur, growTaskPanel } from "./helpers.mjs";
 
 const MODELS = process.env.MODELS_DIR ?? "/tmp/claude-1000/docs-screenshots/models";
 const model = name => path.join(MODELS, name);
 
-/** The scene the scene-creation tutorial follows */
-const TUTO = "Calice_8K";
+/** The scene the scene-creation tutorial creates and follows. Its model comes from a public Inrap scene. */
+const NEW = "Sifflet_oiseau";
+const NEW_FILE = "Sifflet_oiseau.glb";
+const NEW_NODE = "Sifflet";
+const NEW_META = {
+  titles: { FR: "Sifflet en forme d'oiseau", EN: "Bird-shaped whistle" },
+  intros: { FR: "Modèle 3D : Inrap.", EN: "3D model: Inrap." },
+};
+
+async function api(page, method, route, data, headers = {}) {
+  const r = await page.request.fetch(route, { method, data, headers });
+  return r;
+}
+
+/** Marks the user's notifications as read: no unread badge, no "created scenes" list */
+async function markAllRead(page) {
+  const me = await (await api(page, "GET", "/auth/login", undefined, { Accept: "application/json" })).json();
+  const r = await api(page, "GET", `/users/${me.uid}/activity`, undefined, { Accept: "application/json" });
+  const ids = (await r.json()).notifications.filter(n => !n.read).map(n => n.notification_id);
+  if (ids.length) await api(page, "POST", `/users/${me.uid}/activity/read`, { ids }, { "Content-Type": "application/json" });
+}
+
+/** Upload page with a model selected: the scene name is prefilled from the file name */
+async function uploadSelected(page, lang) {
+  await ui(page, "/ui/upload", lang);
+  await page.locator("upload-manager input[type=file]").setInputFiles(model(NEW_FILE));
+  await page.locator("#sceneName").waitFor();
+  await page.waitForFunction(() => document.querySelector("#sceneName")?.value?.length > 0, null, { timeout: 60000 });
+  // upload done: the submit button replaces the progress
+  await page.locator("upload-manager [type=submit], upload-manager button.btn-main").first().waitFor({ timeout: 60000 }).catch(() => {});
+  await page.waitForTimeout(1500);
+}
+
+/** The scene of the Voyager tutorials: annotations, articles, a tour, several languages */
+const RICH = "Calice_8K";
+
+/** Selects an annotation in the Annotations task's list; the camera moves to its view */
+async function annotation(page, t, fr, en) {
+  await page.locator("sv-annotation-list").getByText(t(fr, en), { exact: true }).first().click();
+  await page.waitForTimeout(2500);
+  await blur(page);
+}
 
 export default [
-  // tutorials/import: Story's Import menu
+  //////////////////////// staging ////////////////////////
+  {
+    name: "prep:new-scene",
+    prep: true,
+    async run(page, { lang }) {
+      const exists = (await api(page, "GET", `/scenes/${NEW}`, undefined, { Accept: "application/json" })).ok();
+      if (!exists) {
+        await uploadSelected(page, lang);
+        await page.getByRole("button", { name: "créer une scène" }).click();
+        for (let i = 0; i < 120; i++) {
+          const r = await api(page, "GET", `/scenes/${NEW}/scene.svx.json`);
+          if (r.ok()) break;
+          await page.waitForTimeout(1000);
+        }
+        await page.waitForTimeout(5000); // optimization tasks
+      }
+      const doc = await (await api(page, "GET", `/scenes/${NEW}/scene.svx.json`)).json();
+      doc.metas ??= [{}];
+      doc.metas[0].collection = { ...(doc.metas[0].collection ?? {}), ...NEW_META };
+      doc.asset.copyright = "Inrap";
+      // The model node is named after the GLB's internal name: give it a readable one
+      for (const n of doc.nodes) if (n.model !== undefined && n.name !== NEW_NODE) n.name = NEW_NODE;
+      const put = await api(page, "PUT", `/scenes/${NEW}/scene.svx.json`, doc, { "Content-Type": "application/si-dpo-3d.document+json" });
+      if (!put.ok()) throw new Error(`svx PUT ${put.status()}`);
+      await api(page, "PATCH", `/scenes/${NEW}`, { tags: ["Préhistoire"] }, { "Content-Type": "application/json" });
+      // Thumbnail, from Story's Capture task
+      const thumb = await api(page, "GET", `/scenes/${NEW}/scene-image-thumb.jpg`);
+      if (!thumb.ok()) {
+        await voyager(page, NEW, lang);
+        await task(page, "Capture");
+        await page.getByText("Take Screenshot", { exact: true }).click();
+        await page.waitForTimeout(2000);
+        await page.locator("sv-capture-task-view ff-button, .sv-capture-task-view ff-button", { hasText: "Sauvegarder" }).first().click()
+          .catch(async () => page.locator("ff-button[text=Sauvegarder]").nth(1).click());
+        await page.waitForTimeout(4000);
+      }
+      await markAllRead(page);
+    },
+  },
+
+  //////////////////////// tutorials/compte ////////////////////////
+  {
+    name: "Account_Connect_01",
+    as: "anonymous",
+    async run(page, { lang }) {
+      await ui(page, "/auth/login/", lang);
+      await page.locator("#username").fill("alice");
+      await page.locator("#password").fill("correct horse");
+      await page.locator("#username").blur();
+    },
+  },
+  {
+    name: "Account_Connect_02",
+    async run(page, { lang }) {
+      await ui(page, "/ui/", lang);
+    },
+  },
+  {
+    name: "Account_Connect_03",
+    async run(page, { lang }) {
+      await ui(page, "/ui/user/", lang);
+    },
+  },
+  {
+    name: "Account_Connect_04",
+    as: "anonymous",
+    async run(page, { lang }) {
+      await ui(page, "/auth/login/", lang);
+      await page.locator(".recovery-link a").first().hover();
+      return around(page, ".user-login", 16);
+    },
+  },
+
+  //////////////////////// tutorials/import ////////////////////////
+  {
+    name: "SceneCreation_06",
+    async run(page, { lang }) {
+      await uploadSelected(page, lang);
+    },
+  },
+  {
+    name: "SceneCreation_01",
+    async run(page, { lang, t }) {
+      await ui(page, "/ui/", lang);
+      await page.locator("nav a", { hasText: t("créer", "upload") }).first().hover();
+    },
+  },
+  {
+    name: "SceneCreation_03",
+    async run(page, { lang }) {
+      await ui(page, "/ui/", lang);
+      const card = page.locator(`#scene-list .scene-card, .scene-card`).filter({ hasText: NEW }).first();
+      await card.locator(".tool-link").first().hover();
+      return around(page, card.locator(".tools"), 10);
+    },
+  },
+  {
+    name: "SceneCreation_04",
+    async run(page, { lang }) {
+      await ui(page, "/ui/", lang);
+      const card = page.locator(".scene-card").filter({ hasText: NEW }).first();
+      await card.locator(".tool-link").nth(1).hover();
+      return around(page, card.locator(".tools"), 10);
+    },
+  },
+  {
+    name: "SceneCreation_05",
+    async run(page, { lang }) {
+      await ui(page, "/ui/", lang);
+      const card = page.locator(".scene-card").filter({ hasText: NEW }).first();
+      await card.locator(".card-header").hover();
+      return around(page, card, 0);
+    },
+  },
+  {
+    name: "AdminSettings_01",
+    async run(page, { lang }) {
+      await ui(page, `/ui/scenes/${NEW}/`, lang);
+    },
+  },
+  {
+    name: "AdminSettings_03",
+    async run(page, { lang, t }) {
+      await ui(page, `/ui/scenes/${NEW}/settings`, lang);
+      const section = page.locator("section, .section, .container").filter({ hasText: t("Droits d'accès", "Access rights") }).first();
+      // bob already has write access (seeded): chloe is being added
+      await api(page, "PATCH", `/auth/access/${NEW}`, [{ username: "bob", access: "write" }], { "Content-Type": "application/json" });
+      await ui(page, `/ui/scenes/${NEW}/settings`, lang);
+      await page.getByPlaceholder(t("Nom d'utilisateur", "Username")).fill("chloe");
+      return around(page, section, 0);
+    },
+  },
+  {
+    name: "AdminSettings_04",
+    async run(page, { lang, t }) {
+      await ui(page, `/ui/scenes/${NEW}/settings`, lang);
+      const section = page.locator("section, .section, .container").filter({ hasText: t("Modifier les tags", "Edit tags") }).first();
+      await section.scrollIntoViewIfNeeded();
+      const input = section.locator("input[type=text], input:not([type])").first();
+      await input.fill("Orf");
+      await page.waitForTimeout(500);
+      return around(page, section, 0);
+    },
+  },
+  {
+    name: "AdminSettings_02",
+    async run(page, { lang }) {
+      await ui(page, `/ui/scenes/${NEW}/history`, lang);
+    },
+  },
+
+  //////////////////////// tutorials/import: Story ////////////////////////
+  {
+    name: "SceneEdition_01",
+    async run(page, { lang }) {
+      await voyager(page, NEW, lang);
+    },
+  },
+  {
+    name: "SceneEdition_02",
+    async run(page, { lang }) {
+      await voyager(page, NEW, lang);
+      await task(page, "Collection");
+    },
+  },
+  {
+    name: "SceneEdition_03",
+    async run(page, { lang }) {
+      await voyager(page, NEW, lang);
+      const group = page.locator("sv-task-bar .ff-group").last();
+      await group.locator("ff-button.sv-save-button").hover();
+      return around(page, group, 6);
+    },
+  },
+  {
+    name: "SceneEdition_04",
+    async run(page, { lang }) {
+      await voyager(page, NEW, lang);
+      await task(page, "Capture");
+      await page.getByText("Take Screenshot", { exact: true }).click();
+      await page.waitForTimeout(2500);
+    },
+  },
+  {
+    name: "SceneEdition_05",
+    async run(page, { lang }) {
+      await voyager(page, NEW, lang);
+      await task(page, "Capture");
+      await page.getByText("Take Screenshot", { exact: true }).click();
+      await page.waitForTimeout(2500);
+      return around(page, "sv-task-panel", 0);
+    },
+  },
+  {
+    name: "SceneEdition_07",
+    async run(page, { lang }) {
+      await voyager(page, NEW, lang);
+      await node(page, NEW_NODE);
+      await page.locator(".sv-pose-button").click();
+      await page.waitForTimeout(2500);
+    },
+  },
+  {
+    name: "SceneEdition_08",
+    async run(page, { lang }) {
+      await voyager(page, NEW, lang);
+      await node(page, NEW_NODE);
+      await page.locator(".sv-pose-button").click();
+      await page.waitForTimeout(1500);
+      await page.locator("sv-task-panel ff-button").filter({ hasText: /^(Centrer|Center)$/ }).first().hover();
+      return span(page, "sv-task-panel", page.locator("sv-pose-task-view sv-property-view").last(), 6);
+    },
+  },
   {
     name: "SceneEdition_09",
     async run(page, { lang, t }) {
-      await voyager(page, TUTO, lang);
-      await page.getByText("Import", { exact: true }).first().click();
+      await voyager(page, NEW, lang);
+      await page.locator("sv-navigator-panel ff-button", { hasText: "Import" }).first().click();
       const chooser = page.waitForEvent("filechooser");
       await page.getByText(t("Ajouter des fichiers", "Add files"), { exact: true }).click();
       await (await chooser).setFiles(model("Pied_croix_dome.glb"));
       await page.getByText(t("Envoyé", "Sent"), { exact: true }).waitFor({ timeout: 60000 });
       await page.waitForTimeout(500);
       return around(page, "story-import-menu .menu", 16);
+    },
+  },
+
+  //////////////////////// tutorials/annotation (Calice_8K) ////////////////////////
+  {
+    name: "Annotation_01",
+    async run(page, { lang }) {
+      await voyager(page, RICH, lang, { edit: false });
+      await page.locator(".sv-main-menu ff-button").nth(2).click(); // annotations
+      await page.waitForTimeout(1500);
+      await blur(page);
+    },
+  },
+  {
+    name: "Annotation_02",
+    async run(page, { lang }) {
+      await voyager(page, RICH, lang);
+      await task(page, "Annotations");
+      await page.waitForTimeout(1000);
+    },
+  },
+  ...[["Annotation_03", 0, false], ["Annotation_04", 1, true], ["Annotation_05", 2, false], ["Annotation_06", 3, true]].map(([name, button, select]) => ({
+    name,
+    async run(page, { lang, t }) {
+      await voyager(page, RICH, lang);
+      await task(page, "Annotations");
+      if (select) await annotation(page, t, "Le filigrane", "Filigree");
+      await page.locator("sv-task-panel ff-button").nth(button).hover();
+      await page.waitForTimeout(400);
+      return span(page, "sv-task-panel", "sv-annotation-list", 0);
+    },
+  })),
+  {
+    name: "Annotation_07",
+    async run(page, { lang, t }) {
+      await voyager(page, RICH, lang);
+      await task(page, "Annotations");
+      await growTaskPanel(page);
+      await annotation(page, t, "Le filigrane", "Filigree");
+      return around(page, "sv-task-panel", 0);
+    },
+  },
+  {
+    name: "Annotation_08",
+    async run(page, { lang, t }) {
+      await voyager(page, RICH, lang);
+      await task(page, "Annotations");
+      await annotation(page, t, "Le filigrane", "Filigree");
+      const props = page.locator("sv-task-panel sv-property-view");
+      return around(page, [props.nth(0), props.nth(3)], 4);
+    },
+  },
+  // Styles: shown on annotations that stay visible from their own view
+  ...[["Annotation_09", "Circle", ["HUGO ME FECIT", "HUGO ME FECIT"]], ["Annotation_10", "Standard", ["HUGO ME FECIT", "HUGO ME FECIT"]],
+      ["Annotation_11", "Extended", ["Un calice démontable", "A detachable chalice"]]].map(([name, style, [fr, en]]) => ({
+    name,
+    async run(page, { lang, t }) {
+      await voyager(page, RICH, lang);
+      await task(page, "Annotations");
+      await annotation(page, t, fr, en);
+      const styleSelect = page.locator("sv-task-panel sv-property-view").nth(0).locator("select");
+      // Circle markers are drawn in WebGL: crop where the HTML label of the Standard style sits
+      await styleSelect.selectOption("Standard");
+      await page.waitForTimeout(1000);
+      const label = await around(page, page.locator(".sv-annotation").filter({ hasText: t(fr, en) }).first(), 24);
+      await styleSelect.selectOption(style);
+      await page.waitForTimeout(1200);
+      await blur(page);
+      if (style === "Circle") return rect(label.x - 30, label.y - 30, 110, 110);
+      return around(page, page.locator(".sv-annotation").filter({ hasText: t(fr, en) }).first(), 24);
+    },
+  })),
+  {
+    name: "Annotation_12",
+    async run(page, { lang, t }) {
+      await voyager(page, RICH, lang);
+      await task(page, "Annotations");
+      await annotation(page, t, "HUGO ME FECIT", "HUGO ME FECIT");
+      return around(page, page.locator(".sv-annotation").filter({ hasText: "HUGO ME FECIT" }).first(), 24);
     },
   },
 ];
