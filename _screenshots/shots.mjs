@@ -194,7 +194,7 @@ export default [
         const input = page.locator("story-import-menu .panel input[type=text]");
         await input.fill(name);
         await page.locator("story-import-menu .optimize input").uncheck();
-        await page.locator("story-import-menu button", { hasText: /^(Importer le modèle|Import Model)$/ }).click();
+        await page.getByRole("button", { name: /^(Importer le modèle|Import Model)$/ }).click();
         await page.locator("story-import-menu .menu").waitFor({ state: "detached", timeout: 120000 }).catch(() => {});
         await page.waitForTimeout(3000);
         await page.locator("sv-task-bar ff-button.sv-save-button").click();
@@ -819,6 +819,69 @@ export default [
       await page.mouse.move(700, 600);
       const b = await row.boundingBox();
       return rect(b.x, b.y, 106, b.height); // icon and label, for an inline image
+    },
+  },
+
+  //////////////////////// advancedUses/animatedtours: the lock exercise (steps 2 and 3) ////////////////////////
+  ...[["AnimatedTour_Exo_01", false], ["AnimatedTour_Exo_02", true]].map(([name, set]) => ({
+    name,
+    async run(page, { lang }) {
+      await voyager(page, LOCK, lang);
+      await importMenu(page, path.join(LOCK_DIR, "Lock_Ressort2.glb"));
+      if (set) {
+        await page.locator("story-import-menu .panel input[type=text]").fill("Ressort 2");
+        await page.locator("story-import-menu [role=checkbox]").filter({ hasText: "Thumb" }).click();
+        await page.waitForTimeout(400);
+      }
+      return around(page, "story-import-menu .menu", 16);
+    },
+  })),
+  {
+    name: "AnimatedTour_Exo_03",
+    async run(page, { lang }) {
+      await voyager(page, LOCK, lang);
+      const sp = await page.locator("ff-dock-strip.sv-column-side ff-splitter").first().boundingBox();
+      await page.mouse.move(sp.x + sp.width / 2, sp.y + sp.height / 2);
+      await page.mouse.down(); await page.mouse.move(sp.x + sp.width / 2, 400, { steps: 8 }); await page.mouse.up();
+      await node(page, "Clef");
+      return around(page, "sv-navigator-panel", 0);
+    },
+  },
+  {
+    name: "AnimatedTour_Exo_04",
+    async run(page, { lang }) {
+      await voyager(page, LOCK, lang);
+      await node(page, "Clef");
+    },
+  },
+  {
+    name: "AnimatedTour_Exo_05",
+    async run(page, { lang }) {
+      await voyager(page, LOCK, lang);
+      await node(page, "Clef");
+      await growTaskPanel(page, 300);
+      return around(page, page.locator("ff-dock-strip.sv-column-side ff-dock-stack").nth(1), 0);
+    },
+  },
+  {
+    name: "AnimatedTour_Exo_06",
+    async run(page, { lang }) {
+      await voyager(page, LOCK, lang);
+      await node(page, "Clef");
+      await page.locator(".sv-pose-button").hover();
+      const stack = await page.locator("ff-dock-strip.sv-column-side ff-dock-stack").nth(1).boundingBox();
+      return rect(stack.x, stack.y, stack.width, 56);
+    },
+  },
+  {
+    name: "AnimatedTour_Exo_07",
+    async run(page, { lang }) {
+      await voyager(page, LOCK, lang);
+      await node(page, "Clef");
+      await page.locator(".sv-pose-button").click();
+      await page.waitForTimeout(1500);
+      await page.locator("sv-pose-task-view sv-property-view").filter({ hasText: /Global Units/ }).first().hover();
+      return span(page, "sv-task-panel", page.locator("sv-pose-task-view sv-property-view").last(), 6);
     },
   },
 ];

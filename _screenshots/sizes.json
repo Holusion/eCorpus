@@ -143,6 +143,132 @@
   "encoding": "palette 128",
   "bytes": 2094
  },
+ "AnimatedTour_Exo_01": {
+  "css": [
+   472,
+   438
+  ],
+  "stored": 708,
+  "encoding": "lossy q82",
+  "bytes": 18272
+ },
+ "AnimatedTour_Exo_01_en": {
+  "css": [
+   472,
+   438
+  ],
+  "stored": 708,
+  "encoding": "lossy q82",
+  "bytes": 15676
+ },
+ "AnimatedTour_Exo_02": {
+  "css": [
+   472,
+   438
+  ],
+  "stored": 708,
+  "encoding": "lossy q82",
+  "bytes": 17478
+ },
+ "AnimatedTour_Exo_02_en": {
+  "css": [
+   472,
+   438
+  ],
+  "stored": 708,
+  "encoding": "lossy q82",
+  "bytes": 14888
+ },
+ "AnimatedTour_Exo_03": {
+  "css": [
+   318,
+   331
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 8314
+ },
+ "AnimatedTour_Exo_03_en": {
+  "css": [
+   318,
+   331
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 8314
+ },
+ "AnimatedTour_Exo_04": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 57758
+ },
+ "AnimatedTour_Exo_04_en": {
+  "css": [
+   1440,
+   900
+  ],
+  "stored": 1808,
+  "encoding": "lossy q82",
+  "bytes": 56956
+ },
+ "AnimatedTour_Exo_05": {
+  "css": [
+   320,
+   600
+  ],
+  "stored": 480,
+  "encoding": "palette 256",
+  "bytes": 12268
+ },
+ "AnimatedTour_Exo_05_en": {
+  "css": [
+   320,
+   600
+  ],
+  "stored": 480,
+  "encoding": "palette 256",
+  "bytes": 12234
+ },
+ "AnimatedTour_Exo_06": {
+  "css": [
+   320,
+   56
+  ],
+  "stored": 480,
+  "encoding": "lossy q82",
+  "bytes": 2520
+ },
+ "AnimatedTour_Exo_06_en": {
+  "css": [
+   320,
+   56
+  ],
+  "stored": 480,
+  "encoding": "lossy q82",
+  "bytes": 2352
+ },
+ "AnimatedTour_Exo_07": {
+  "css": [
+   318,
+   276
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 6962
+ },
+ "AnimatedTour_Exo_07_en": {
+  "css": [
+   318,
+   276
+  ],
+  "stored": 477,
+  "encoding": "palette 256",
+  "bytes": 7050
+ },
  "Annotation_01": {
   "css": [
    1440,

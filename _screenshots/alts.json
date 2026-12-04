@@ -90,7 +90,14 @@
   "Tools_23": "Coupe selon l'axe Y",
   "Tools_24": "Coupe selon l'axe Z",
   "Tools_26": "Panneau Pose : unités globales et unités de l'objet",
-  "scene_node": "nœud VScene dans le Navigator"
+  "scene_node": "nœud VScene dans le Navigator",
+  "AnimatedTour_Exo_01": "Fenêtre « Importer un fichier » avec le fichier Lock_Ressort2.glb",
+  "AnimatedTour_Exo_02": "Import d'un nouveau modèle nommé « Ressort 2 », en qualité High",
+  "AnimatedTour_Exo_03": "Navigator de la scène de l'exercice, avec la clef sélectionnée",
+  "AnimatedTour_Exo_04": "La clef sélectionnée : ses paramètres s'affichent sous le Navigator",
+  "AnimatedTour_Exo_05": "Paramètres de la clef : transformation, modèle, objet et matériau",
+  "AnimatedTour_Exo_06": "Bouton Pose en haut des paramètres de la clef",
+  "AnimatedTour_Exo_07": "Panneau Pose : Global Units et Item Units"
  },
  "en": {
   "Account_Connect_01": "eCorpus login page, with the username and password filled in",
@@ -183,6 +190,13 @@
   "Tools_23": "Slicing along the Y axis",
   "Tools_24": "Slicing along the Z axis",
   "Tools_26": "Pose panel: global units and item units",
-  "scene_node": "VScene node in the Navigator"
+  "scene_node": "VScene node in the Navigator",
+  "AnimatedTour_Exo_01": "\"Import File\" window with the Lock_Ressort2.glb file",
+  "AnimatedTour_Exo_02": "Importing a new model named \"Ressort 2\", in High quality",
+  "AnimatedTour_Exo_03": "The exercise scene's Navigator, with the key selected",
+  "AnimatedTour_Exo_04": "The key selected: its settings show below the Navigator",
+  "AnimatedTour_Exo_05": "The key's settings: transform, model, object and material",
+  "AnimatedTour_Exo_06": "The Pose button at the top of the key's settings",
+  "AnimatedTour_Exo_07": "Pose panel: Global Units and Item Units"
  }
 }
