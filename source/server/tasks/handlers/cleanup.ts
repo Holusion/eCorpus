@@ -51,6 +51,23 @@ export async function cleanOldTasks({ context: { db, config, logger } }: TaskHan
 }
 
 
+/**
+ * Deletes for good the scenes archived more than a month ago, with their history, permissions and tasks (`ON DELETE CASCADE`).
+ * Their objects go with the next `cleanLooseObjects`, once no other scene uses them.
+ */
+export async function cleanArchivedScenes({ context: { db, logger } }: TaskHandlerParams<{}>): Promise<string|undefined> {
+  const deleted = await db.all<{ scene_name: string }>(`
+    DELETE FROM scenes
+     WHERE archived < now() - interval '1 month'
+    RETURNING scene_name
+  `);
+  if (!deleted.length) return;
+  const message = `Deleted ${deleted.length} scene${deleted.length === 1 ? "" : "s"} archived more than a month ago`;
+  logger.log(`${message}: ${deleted.map(s => s.scene_name).join(", ")}`);
+  return message;
+}
+
+
 export interface CleanLooseObjectsParams {
   /** How long an unreferenced object is kept (ms), counted from when it was last linked. Defaults to an hour */
   graceMs?: number;
@@ -247,7 +264,7 @@ export interface RunCleanupParams {
 
 export async function runCleanup({ task: { data: { trigger = "scheduled" } }, context: { tasks, logger } }: TaskHandlerParams<RunCleanupParams>): Promise<void> {
   logger.log(`Running cleanup (trigger=${trigger})`);
-  const phases: Array<TaskHandler<{}>> = [cleanLooseObjects, checkForMissingObjects, cleanTemporaryFiles, cleanTaskArtifacts, cleanOldTasks, cleanOldNotifications, cleanExpiredCredentials, optimize];
+  const phases: Array<TaskHandler<{}>> = [cleanArchivedScenes, cleanLooseObjects, checkForMissingObjects, cleanTemporaryFiles, cleanTaskArtifacts, cleanOldTasks, cleanOldNotifications, cleanExpiredCredentials, optimize];
   const failures: Array<{ phase: string, error: Error }> = [];
   for (const handler of phases) {
     try {
