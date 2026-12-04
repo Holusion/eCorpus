@@ -36,15 +36,15 @@ Il existe deux méthodes pour modifier les lumières :
 - L’outil [Éclairage](../advancedUses/tools.html#loutil-eclairage), disponible dans la barre d’outils de la scène. Il permet de régler l’intensité et les couleurs (le cas échéant) de l’ensemble des lumières.
 - Les paramètres de chaque lumière, qui permettent de configurer l’ensemble des propriétés, y compris la position et les paramètres d’ombres lorsqu’ils sont disponibles.
 
-Pour modifier les paramètres d’une lumière, cliquez sur la tâche *Paramètres* dans la barre de navigation, puis sélectionnez la source lumineuse à éditer dans le panneau *Navigator* à gauche.  
-Sous le panneau *Navigator*, l’onglet *Task* affiche alors l’ensemble des paramètres disponibles pour la lumière sélectionnée : position, couleur, intensité et paramètres d’ombres.
+Pour modifier les paramètres d’une lumière, sélectionnez la source lumineuse à éditer dans le panneau *Navigator* à gauche.  
+Sous le panneau *Navigator*, l’onglet *Paramètres* affiche alors l’ensemble des paramètres disponibles pour la lumière sélectionnée : position, couleur, intensité et paramètres d’ombres.
 
 ### Modification de la lumière d’environnement
 
 La lumière d’environnement ne possède qu’un seul paramètre : son intensité (*intensity*). Il n’est pas possible de la faire pivoter, ni d’en modifier la couleur. Elle ne peut pas projeter d’ombres.  
 En revanche, elle est fortement influencée par la map d’environnement. Il est actuellement possible de choisir entre trois map d’environnement via l’outil [Environment](../advancedUses/tools.html#loutil-environnement) ou en modifiant le paramètre de scène **MapIndex** (`Environment > Environment > MapIndex`). La map d'environment peut être pivotée via les paramètres de scène (`Environment > Environment > Rotation`) 
 
-Si vous ne souhaitez pas utiliser cette lumière, vous pouvez la désactiver via la tâche *Settings* en positionnant le paramètre "Enabled" sur *off*.
+Si vous ne souhaitez pas utiliser cette lumière, vous pouvez la désactiver dans ses *Paramètres*, en positionnant le paramètre "Enabled" sur *off*.
 
 ### Ombres avec les lumières par défaut « Shadow caster »
 
@@ -57,7 +57,7 @@ La scène Voyager par défaut inclut deux lumières « Shadow caster ». Ces lum
 
 Pour les utiliser :
 
-- Activez une ou deux lumières **Shadow Caster** via la tâche *Settings*. Sélectionnez la lumière dans le panneau *Navigator*, puis activez le paramètre "Enabled" (`Directional Light > Light > Enabled`).
+- Activez une ou deux lumières **Shadow Caster** : sélectionnez la lumière dans le panneau *Navigator*, puis, dans l’onglet *Paramètres* en dessous, activez le paramètre "Enabled" (`Directional Light > Light > Enabled`).
 - Activez le sol via les paramètres de scène (`Floor > Object > Visible`) ou à l’aide de l’outil [Environment](../advancedUses/tools.html#loutil-environnement). Sans sol, aucune surface ne peut recevoir les ombres.
 - Activez "ReceiveShadow" sur le modèle. Pour projeter des ombres sur le modèle lui-même, sélectionnez-le dans le panneau Navigator et activez "ReceiveShadow" (`Model > Model > ReceiveShadow`).
 

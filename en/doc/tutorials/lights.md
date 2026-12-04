@@ -36,8 +36,8 @@ There are two ways to edit lights :
 - The [Light tool](../advancedUses/tools.html#the-lighting-tool), available in the scene toolbar. This allows to set the intensity and the colors (if applicable) of all the lights.
 - Each light's settings. This allows set all the parameters of the lights, including their positions, and their shadow parameters if applicable.
 
-To edit the a light's settings, click on the *Settings* task in the top navigation bar. Then, select the light source you want to edit in the Navigator pannel on the left side.
-Below the Navigator pannel, the *Task* tab now displays all available settings for the selected light, including its position, color, intensity, and its shadow parameters.
+To edit a light's settings, select the light source you want to edit in the Navigator pannel on the left side.
+Below the Navigator pannel, the *Settings* tab now displays all available settings for the selected light, including its position, color, intensity, and its shadow parameters.
 
 ### Editing the environment Light
 
@@ -45,7 +45,7 @@ The environment light has only one setting : its intensity. You cannot rotate it
 However it is heavily influenced by the environment map. It is currently possible to chose between three environment maps using the [environment tool](../advancedUses/tools.html#the-environment-tool) or changing the `MapIndex` scene setting (`Environment > Environment > MapIndex`). The environment map can be rottated in the scene settings (`Environment > Environment > Rotation`)
 
 
-If you do not want to use the environment light, you can disable it by using the *Settings* task and setting "enabled" to *off*.
+If you do not want to use the environment light, you can disable it in its *Settings*, by setting "enabled" to *off*.
 
 
 ### Shadows using the default "Shadow caster" lights
@@ -58,7 +58,7 @@ If you do not want to use the environment light, you can disable it by using the
 The default Voyager scene comes with two "Shadow Caster" lights. These lights are set up to contribute very little to the overall light intensity, but still project shadows. (See [directional lights](#directional-light) for more details) 
 
 To use them:
-- Activate one or both "Shadow Caster" lights using the *Settings* task. Select the light to activate in the *Navigator* pannel. Then, in the task pannel just bellow, toggle the "Enabled" setting (`Directional Light > Light > Enabled`)  
+- Activate one or both "Shadow Caster" lights. Select the light to activate in the *Navigator* pannel. Then, in the *Settings* tab just below, toggle the "Enabled" setting (`Directional Light > Light > Enabled`)  
 - Activate the floor. Using the scene setting (`Floor > Object > Visible`) or the [environment tool](../advancedUses/tools.html#the-environment-tool). If the floor is not active, there is no surface on which to cast the shadows. 
 - Activate "ReceiveShadow" on model. If you want cast shadows on the model itself, select the model in the navigator pannel and activate the `ReceiveShadow` setting (`Model > Model > ReceiveShadow`)
 
