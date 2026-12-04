@@ -289,15 +289,24 @@
  },
  "Annotation_09": {
   "css": [
-   110,
-   110
+   167,
+   71
   ],
-  "stored": 165,
+  "stored": 251,
   "encoding": "lossy q82",
-  "bytes": 1616
+  "bytes": 2642
  },
  "Annotation_09_en": {
   "css": [
+   167,
+   71
+  ],
+  "stored": 251,
+  "encoding": "lossy q82",
+  "bytes": 2642
+ },
+ "Annotation_10": {
+  "css": [
    110,
    110
   ],
@@ -305,23 +314,14 @@
   "encoding": "lossy q82",
   "bytes": 1616
  },
- "Annotation_10": {
-  "css": [
-   167,
-   71
-  ],
-  "stored": 251,
-  "encoding": "lossy q82",
-  "bytes": 2642
- },
  "Annotation_10_en": {
   "css": [
-   167,
-   71
+   110,
+   110
   ],
-  "stored": 251,
+  "stored": 165,
   "encoding": "lossy q82",
-  "bytes": 2642
+  "bytes": 1616
  },
  "Annotation_11": {
   "css": [

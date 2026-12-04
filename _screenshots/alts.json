@@ -29,10 +29,10 @@
   "Annotation_06": "Éditeur d'annotations, bouton Supprimer",
   "Annotation_07": "Paramètres d'une annotation sélectionnée",
   "Annotation_08": "Paramètres Style, Scale, Offset et Color d'une annotation",
-  "Annotation_09": "Annotation de style Circle",
-  "Annotation_10": "Annotation de style Standard",
+  "Annotation_09": "Annotation de style Standard",
+  "Annotation_10": "Annotation de style Circle",
   "Annotation_11": "Annotation de style Extended, avec son titre et sa description",
-  "Annotation_12": "Annotation liée à un article, avec son lien « Lire la suite »"
+  "Annotation_12": "Annotation liée à un article, avec son lien « En savoir plus... »"
  },
  "en": {
   "Account_Connect_01": "eCorpus login page, with the username and password filled in",
@@ -64,8 +64,8 @@
   "Annotation_06": "Annotation editor, Delete button",
   "Annotation_07": "Settings of a selected annotation",
   "Annotation_08": "An annotation's Style, Scale, Offset and Color settings",
-  "Annotation_09": "An annotation in the Circle style",
-  "Annotation_10": "An annotation in the Standard style",
+  "Annotation_09": "An annotation in the Standard style",
+  "Annotation_10": "An annotation in the Circle style",
   "Annotation_11": "An annotation in the Extended style, with its title and description",
   "Annotation_12": "An annotation linked to an article, with its \"Read more\" link"
  }

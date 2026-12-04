@@ -332,7 +332,7 @@ export default [
     },
   },
   // Styles: shown on annotations that stay visible from their own view
-  ...[["Annotation_09", "Circle", ["HUGO ME FECIT", "HUGO ME FECIT"]], ["Annotation_10", "Standard", ["HUGO ME FECIT", "HUGO ME FECIT"]],
+  ...[["Annotation_09", "Standard", ["HUGO ME FECIT", "HUGO ME FECIT"]], ["Annotation_10", "Circle", ["HUGO ME FECIT", "HUGO ME FECIT"]],
       ["Annotation_11", "Extended", ["Un calice démontable", "A detachable chalice"]]].map(([name, style, [fr, en]]) => ({
     name,
     async run(page, { lang, t }) {
