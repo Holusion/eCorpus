@@ -38,7 +38,7 @@ De manière générale, la plupart des fonctions retrouvés dans ces paramètres
 
 * **Changer les paramètres d'affichage de scène dans l'icône paramètre** ne changeront pas les valeurs par défaut de l'affichage de votre scène. Les changements seront donc en local et seront remplacés par ses valeurs par défaut dés l'actualisation de la page sur votre navigateur.
 
-<img src="/assets/img/doc/Tools_01.jpg" width ="900" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_01.webp" alt="Visualiseur avec la barre d'outils ouverte sur l'outil Vue" width="1440" height="900" loading="lazy" />
 
 Pour faire **apparaître ces outils**, il suffit de cliquer sur l'icône correspondant, à gauche dans l'Explorer.
 
@@ -54,6 +54,7 @@ Pour faire **apparaître ces outils**, il suffit de cliquer sur l'icône corresp
 | | Droite| Réoriente le point de vue à droite de la scène| Non|
 | | Dessus| Réoriente le point de vue au dessus de la scène| Non|
 | | Dessous| Réoriente le point de vue en dessous de la scène| Non|
+|**Centrer**| Centrer| Recentre la vue sur les modèles de la scène| Non|
 
 **A noter** les points de vue sont fixés par rapport à la **scène**. Si votre objet n'apparait pas dans le bon angle en selectionnant une vue spécifique, c'est que l'objet est mal orienté par rapport à la scène.
 
@@ -63,21 +64,21 @@ Pour **réorienter l'objet**, sélectionnez le modèle dans le Navigator, puis c
 
 Il vous ait possible de **réaliser des orthophotos** avec une scène DPO-Voyager via l'utilisation de l'Outil Vue décrit ci-dessus.
 
-<img src="/assets/img/doc/Tools_02.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_02.webp" alt="Outil Vue : projection et points de vue" width="962" height="101" loading="lazy" />
 
 Pour ce faire, activer la barre d'Outil dans le mode Edition de scène. Rendez-vous ensuite dans les paramètre de l'Outil **Vue**
 
-<img src="/assets/img/doc/Tools_03.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_03.webp" alt="Outil Vue en projection orthographique" width="962" height="101" loading="lazy" />
 
 Par défaut, la projection est en **Perspective**. Cliquer sur **Orthographique** juste à côté du bouton Perspective.
 
 Une fois en projection orthographique, sélectionnez la vue voulue (parmi les 5 disponibles)
 
-<img src="/assets/img/doc/Tools_04.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_04.webp" alt="Panneau de la capture, bouton Take Screenshot" width="318" height="573" loading="lazy" />
 
 Allez ensuite dans l'onglet **"Capture"** en haut de l'Explorer. Cliquez sur **"Capture"** pour réaliser une capture d'écran de la vue orthographique désirée.
 
-<img src="/assets/img/doc/Tools_05.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_05.webp" alt="Panneau de la capture après la prise de vue, bouton Télécharger" width="318" height="573" loading="lazy" />
 
 Une fois la capture d'écran réalisée, une prévisualisation s'affichera en bas de l'onglet. Si l'image obtenue ne vous couvient pas, répéter le processus jusqu'à obtenir la photo désirée.
 
@@ -87,7 +88,7 @@ Une fois satisfait de votre capture, cliquer sur le bouton **"Download"** afin d
 
 ### L'outil Texture
 
-<img src="/assets/img/doc/Tools_06.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_06.webp" alt="Outil Texture et ses matériaux" width="962" height="101" loading="lazy" />
 
 |Fonction| Sous-fonction| Description | Animable Visites Guidées |
 |:----------|----------|----------|-----------:|
@@ -101,7 +102,7 @@ Une fois satisfait de votre capture, cliquer sur le bouton **"Download"** afin d
 
 #### Matériau par défaut
 
-<img src="/assets/img/doc/Tools_07.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_07.webp" alt="Statue avec son matériau par défaut" width="600" height="750" loading="lazy" />
 
 Affiche les modèles 3D de la scène avec les même informations de matériaux des fichiers .glb sources.
 
@@ -109,7 +110,7 @@ C'est le seul matériau de la liste affichant des informations de texture dite "
 
 #### Matériau argile
 
-<img src="/assets/img/doc/Tools_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_08.webp" alt="Statue avec le matériau Argile" width="600" height="750" loading="lazy" />
 
 Affiche les modèles 3D de la scène avec un matériau mimant les propriétés visuelles de l'argile.
 
@@ -121,7 +122,7 @@ Son absence permet donc d'apprécier la bonne définition des volumes et de leur
 
 #### Matériau Rayons X
 
-<img src="/assets/img/doc/Tools_09.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_09.webp" alt="Statue avec le matériau Rayons X" width="600" height="750" loading="lazy" />
 
 Affiche les modèles 3D de la scène avec un matériau semi-transparent, mimant un aspect visuel "fantomatique".
 
@@ -129,7 +130,7 @@ Il est surtout utile pour des aspects de mises en scène de Visites Guidées, po
 
 #### Matériau Normale
 
-<img src="/assets/img/doc/Tools_10.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_10.webp" alt="Statue avec le matériau Normales" width="600" height="750" loading="lazy" />
 
 Affiche les modèles 3D de la scène avec un matériau affichant les normales sous forme visuelle.
 
@@ -137,7 +138,7 @@ Ce matériau est utile pour vérifier la bonne présence d'une Normal Map dans v
 
 #### Matériau Fil de Fer
 
-<img src="/assets/img/doc/Tools_11.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_11.webp" alt="Statue avec le matériau Fil de fer : un maillage dense paraît plein" width="600" height="750" loading="lazy" />
 
 Affiche les modèles 3D de la scène avec un matériau transparent, ne laissant apparaître que les arrêtes et les sommets des maillages 3D.
 
@@ -147,11 +148,11 @@ Dans l'exemple du Nu au Fardeau, le maillage de l'objet et si dense que le maté
 
 A titre de comparaison, voici comment le matériau Fil de Fer réagit avec un autre modèle, au maillage plus léger:
 
-<img src="/assets/img/doc/Tools_12.jpg" width ="400" alt="illustration Media Voyager" /> <img src="/assets/img/doc/Tools_13.jpg" width ="400" alt="illustration Media Voyager" />
+<p class="shot-pair"><img class="shot-small" src="/assets/img/doc/Tools_12.webp" alt="Modèle au maillage plus léger, matériau par défaut" width="500" height="600" loading="lazy" /> <img class="shot-small" src="/assets/img/doc/Tools_13.webp" alt="Le même modèle en Fil de fer" width="500" height="600" loading="lazy" /></p>
 
 ### L'outil Environnement
 
-<img src="/assets/img/doc/Tools_14.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_14.webp" alt="Outil Environnement : arrière-plan, grille, sol et carte d'environnement" width="962" height="101" loading="lazy" />
 
 Ce outil se concentre principalement sur l'environnement de la scène, c'est-à-dire, **l'espace entourant les modèles importés**. 
 
@@ -170,7 +171,7 @@ Il sert donc à sa bonne mise en valeur, et peut être modifier pour s'approcher
 
 ### L'outil Eclairage
 
-<img src="/assets/img/doc/Tools_15.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_15.webp" alt="Outil Éclairage : intensité, couleur et choix de la lumière" width="962" height="159" loading="lazy" />
 
 Comme son nom l'indique, cet outil permet de modifier les paramètres d'éclairage présent dans la scène. Par défaut, une scène Voyager comprend 4 lumières, se basant sur les principes d'éclairage de studio photo, décrits ci-après.
 
@@ -209,7 +210,7 @@ Il est de coutume que cette lumière soit colorée pour ne pas contredire la Lum
 
 ### L'outil Mesure
 
-<img src="/assets/img/doc/Tools_16.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_16.webp" alt="Outil Mesure, désactivé" width="962" height="97" loading="lazy" />
 
 L'outil mesure permet de **mesurer la distance entre deux points selectionnés dans la scène**. Son fonctionnement est décrit ci-après.
 
@@ -219,17 +220,17 @@ L'outil mesure permet de **mesurer la distance entre deux points selectionnés d
 
 Afin d'utiliser cet outil, veuillez tout d'abord le selectionner dans la liste de paramètre d'Outils.
 
-<img src="/assets/img/doc/Tools_17.jpg" width ="900" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_17.webp" alt="Outil Mesure activé" width="1440" height="900" loading="lazy" />
 
 Ensuite, cliquez sur le bouton "Off" de manière à le faire passer en "On.
 
 Tant que l'Outil Mesure sera actif, il vous sera possible de cliquer sur n'importe quel partie de la scène, tant que vous vous appuyiez sur un modèle 3D visible.
 
-<img src="/assets/img/doc/Tools_18.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_18.webp" alt="Premier point de mesure posé sur la statue" width="440" height="560" loading="lazy" />
 
 Le premier clic placera un premier point sous forme de punaise. 
 
-<img src="/assets/img/doc/Tools_19.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_19.webp" alt="Distance mesurée entre deux points" width="440" height="560" loading="lazy" />
 
 Dans la même logique, le deuxième clic placera un seconde point qui entrainera l'apparition d'un tracé entre le premier et le dernier point. 
 
@@ -241,13 +242,13 @@ Les unités de mesures affichées par la distance sont liées au paramètre de *
 
 Pour **modifier cette unité de mesure**, sélectionnez un modèle dans le Navigator, à gauche de l'Explorer, puis cliquez sur le bouton **"Pose"** en haut de ses Paramètres : les unités se règlent dans le panneau qui s'ouvre.
 
-<img src="/assets/img/doc/Tools_26.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_26.webp" alt="Panneau Pose : unités globales et unités de l'objet" width="318" height="276" loading="lazy" />
 
 Un onglet en bas à gauche de l'Explorer s'affichera alors. Cliquez sur la flêche dans le conteneur du paramètre Global Units.
 
 ### L'outil Coupe
 
-<img src="/assets/img/doc/Tools_20.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_20.webp" alt="Outil Coupe activé" width="1440" height="900" loading="lazy" />
 
 Dernier dans la liste, mais pas des moindre, l'Outil Coupe permet de **séctionner un modèle 3D selon un axe donné**. Une partie du modèle est intacte tandis que l'autre disparait. Le trou dans le modèle obtenu par la tranche est rebouché et colorisé en bleu automatiquement.
 
@@ -266,7 +267,7 @@ Dernier dans la liste, mais pas des moindre, l'Outil Coupe permet de **séctionn
 
 #### L'Axe X
 
-<img src="/assets/img/doc/Tools_22.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_22.webp" alt="Coupe selon l'axe X" width="960" height="900" loading="lazy" />
 
 Si l'on considère que l'objet est placé selon la même orientation que la scène: découpe l'objet selon un axe X, représentant ici la longueur (gauche/droite).
 
@@ -274,7 +275,7 @@ Si l'on considère que l'objet est placé selon la même orientation que la scè
 
 #### L'Axe Y
 
-<img src="/assets/img/doc/Tools_23.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_23.webp" alt="Coupe selon l'axe Y" width="960" height="900" loading="lazy" />
 
 Si l'on considère que l'objet est placé selon la même orientation que la scène: découpe l'objet selon un axe Y, représentant ici la longueurhauteur (haut/bas).
 
@@ -282,7 +283,7 @@ Si l'on considère que l'objet est placé selon la même orientation que la scè
 
 #### L'Axe Z
 
-<img src="/assets/img/doc/Tools_24.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_24.webp" alt="Coupe selon l'axe Z" width="960" height="900" loading="lazy" />
 
 Si l'on considère que l'objet est placé selon la même orientation que la scène: découpe l'objet selon un axe Z, représentant ici la profondeur (avant/arrière).
 

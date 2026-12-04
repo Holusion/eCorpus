@@ -19,9 +19,9 @@ With them, you can, among other things, change the camera's point of view (switc
 * [List of available tools](#the-view-tool)
     * [The View tool](#the-view-tool)
         * [Creating an orthophoto](#creating-an-orthophoto-with-the-view-tool)
-    * [The Texture tool](#the-texture-tool)
+    * [The Texture tool](#the-material-tool)
     * [The Environment tool](#the-environment-tool)
-    * [The Lighting tool](#the-lighting-tool)
+    * [The Lighting tool](#the-lights-tool)
     * [The Measurement tool](#the-measurement-tool)
         * [Changing a scene's units of measurement](#changing-a-scenes-units-of-measurement)
     * [The Slice tool](#the-slice-tool)
@@ -38,7 +38,7 @@ Generally speaking, most of the functions found in these settings can also be fo
 
 * **Changing the scene display settings from the settings icon** will not change the default display values of your scene. The changes will therefore be local and will be replaced by the default values as soon as the page is refreshed in your browser.
 
-<img src="/assets/img/doc/Tools_01.jpg" width ="900" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_01_en.webp" alt="The viewer with its tool bar open on the View tool" width="1440" height="900" loading="lazy" />
 
 To **bring up these tools**, simply click the corresponding icon on the left side of the Explorer.
 
@@ -54,6 +54,7 @@ To **bring up these tools**, simply click the corresponding icon on the left sid
 | | Right| Reorients the point of view to the right of the scene| No|
 | | Top| Reorients the point of view above the scene| No|
 | | Bottom| Reorients the point of view below the scene| No|
+|**Center**| Center| Recenters the view on the scene's models| No|
 
 **Note** the points of view are fixed relative to the **scene**. If your object does not appear at the correct angle when you select a specific view, it means the object is poorly oriented relative to the scene.
 
@@ -63,21 +64,21 @@ To **reorient the object**, select the model in the Navigator, then click the **
 
 You can **create orthophotos** with a DPO-Voyager scene using the View tool described above.
 
-<img src="/assets/img/doc/Tools_02.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_02_en.webp" alt="View tool: projection and viewpoints" width="962" height="101" loading="lazy" />
 
 To do this, enable the toolbar in the scene Editing mode. Then go to the settings of the **View** tool.
 
-<img src="/assets/img/doc/Tools_03.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_03_en.webp" alt="View tool in orthographic projection" width="962" height="101" loading="lazy" />
 
 By default, the projection is set to **Perspective**. Click on **Orthographic** right next to the Perspective button.
 
 Once in orthographic projection, select the desired view (from the 5 available).
 
-<img src="/assets/img/doc/Tools_04.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_04_en.webp" alt="Capture panel, Take Screenshot button" width="318" height="573" loading="lazy" />
 
 Then go to the **"Capture"** tab at the top of the Explorer. Click **"Capture"** to take a screenshot of the desired orthographic view.
 
-<img src="/assets/img/doc/Tools_05.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_05_en.webp" alt="Capture panel after the shot, Download button" width="318" height="573" loading="lazy" />
 
 Once the screenshot is taken, a preview will appear at the bottom of the tab. If the resulting image does not suit you, repeat the process until you obtain the desired photo.
 
@@ -87,7 +88,7 @@ Once satisfied with your capture, click the **"Download"** button to download th
 
 ### The Texture tool
 
-<img src="/assets/img/doc/Tools_06.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_06_en.webp" alt="Material tool and its materials" width="962" height="101" loading="lazy" />
 
 |Function| Sub-function| Description | Animatable in Guided Tours |
 |:----------|----------|----------|-----------:|
@@ -101,7 +102,7 @@ Once satisfied with your capture, click the **"Download"** button to download th
 
 #### Default material
 
-<img src="/assets/img/doc/Tools_07.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_07.webp" alt="The statue with its default material" width="600" height="750" loading="lazy" />
 
 Displays the scene's 3D models with the same material information as the source .glb files.
 
@@ -109,7 +110,7 @@ It is the only material in the list that displays so-called "Albedo" texture inf
 
 #### Clay material
 
-<img src="/assets/img/doc/Tools_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_08.webp" alt="The statue with the Clay material" width="600" height="750" loading="lazy" />
 
 Displays the scene's 3D models with a material that mimics the visual properties of clay.
 
@@ -121,7 +122,7 @@ Its absence therefore makes it possible to appreciate the proper definition of t
 
 #### X-ray material
 
-<img src="/assets/img/doc/Tools_09.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_09.webp" alt="The statue with the X-Ray material" width="600" height="750" loading="lazy" />
 
 Displays the scene's 3D models with a semi-transparent material, mimicking a "ghostly" visual appearance.
 
@@ -129,7 +130,7 @@ It is mainly useful for staging aspects of Guided Tours, to represent a scanner 
 
 #### Normal material
 
-<img src="/assets/img/doc/Tools_10.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_10.webp" alt="The statue with the Normals material" width="600" height="750" loading="lazy" />
 
 Displays the scene's 3D models with a material that shows the normals in a visual form.
 
@@ -137,7 +138,7 @@ This material is useful for checking that a Normal Map is properly present in yo
 
 #### Wireframe material
 
-<img src="/assets/img/doc/Tools_11.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_11.webp" alt="The statue in Wireframe: a dense mesh looks solid" width="600" height="750" loading="lazy" />
 
 Displays the scene's 3D models with a transparent material, showing only the edges and vertices of the 3D meshes.
 
@@ -147,11 +148,11 @@ In the example of the Nu au Fardeau, the object's mesh is so dense that the Wire
 
 For comparison, here is how the Wireframe material behaves with another model, with a lighter mesh:
 
-<img src="/assets/img/doc/Tools_12.jpg" width ="400" alt="illustration Media Voyager" /> <img src="/assets/img/doc/Tools_13.jpg" width ="400" alt="illustration Media Voyager" />
+<p class="shot-pair"><img class="shot-small" src="/assets/img/doc/Tools_12.webp" alt="A model with a lighter mesh, default material" width="500" height="600" loading="lazy" /> <img class="shot-small" src="/assets/img/doc/Tools_13.webp" alt="The same model in Wireframe" width="500" height="600" loading="lazy" /></p>
 
 ### The Environment tool
 
-<img src="/assets/img/doc/Tools_14.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_14_en.webp" alt="Environment tool: background, grid, floor and environment map" width="962" height="101" loading="lazy" />
 
 This tool focuses mainly on the scene's environment, that is, **the space surrounding the imported models**.
 
@@ -170,7 +171,7 @@ It therefore serves to showcase them properly, and can be modified to match esta
 
 ### The Lighting tool
 
-<img src="/assets/img/doc/Tools_15.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_15_en.webp" alt="Lights tool: intensity, color and light selection" width="962" height="159" loading="lazy" />
 
 As its name suggests, this tool allows you to modify the lighting settings present in the scene. By default, a Voyager scene includes 4 lights, based on the principles of photo studio lighting, described below.
 
@@ -209,7 +210,7 @@ It is customary for this light to be colored so as not to contradict the Main Li
 
 ### The Measurement tool
 
-<img src="/assets/img/doc/Tools_16.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_16_en.webp" alt="Measure tool, off" width="962" height="97" loading="lazy" />
 
 The measurement tool allows you to **measure the distance between two points selected in the scene**. How it works is described below.
 
@@ -219,17 +220,17 @@ The measurement tool allows you to **measure the distance between two points sel
 
 To use this tool, first select it from the list of Tool settings.
 
-<img src="/assets/img/doc/Tools_17.jpg" width ="900" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_17_en.webp" alt="Measure tool on" width="1440" height="900" loading="lazy" />
 
 Then, click the "Off" button to switch it to "On".
 
 As long as the Measurement tool is active, you will be able to click on any part of the scene, as long as you land on a visible 3D model.
 
-<img src="/assets/img/doc/Tools_18.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_18_en.webp" alt="A first measuring point on the statue" width="440" height="560" loading="lazy" />
 
 The first click will place a first point in the form of a pin.
 
-<img src="/assets/img/doc/Tools_19.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_19_en.webp" alt="The distance measured between two points" width="440" height="560" loading="lazy" />
 
 Following the same logic, the second click will place a second point, which will cause a line to appear between the first and last point.
 
@@ -241,13 +242,13 @@ The units of measurement displayed by the distance are tied to the scene's **Glo
 
 To **change this unit of measurement**, select a model in the Navigator, on the left of the Explorer, then click the **"Pose"** button at the top of its Settings: the units are set in the panel that opens.
 
-<img src="/assets/img/doc/Tools_26.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Tools_26_en.webp" alt="Pose panel: global units and item units" width="318" height="276" loading="lazy" />
 
 A tab will then appear at the bottom left of the Explorer. Click the arrow in the container of the Global Units setting.
 
 ### The Slice tool
 
-<img src="/assets/img/doc/Tools_20.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_20_en.webp" alt="Slice tool on" width="1440" height="900" loading="lazy" />
 
 Last on the list, but by no means least, the Slice tool allows you to **section a 3D model along a given axis**. One part of the model remains intact while the other disappears. The hole in the model created by the slice is filled in and automatically colored blue.
 
@@ -266,7 +267,7 @@ Last on the list, but by no means least, the Slice tool allows you to **section 
 
 #### The X Axis
 
-<img src="/assets/img/doc/Tools_22.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_22_en.webp" alt="Slicing along the X axis" width="960" height="900" loading="lazy" />
 
 Assuming the object is placed in the same orientation as the scene: slices the object along an X axis, representing here the length (left/right).
 
@@ -274,7 +275,7 @@ Assuming the object is placed in the same orientation as the scene: slices the o
 
 #### The Y Axis
 
-<img src="/assets/img/doc/Tools_23.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_23_en.webp" alt="Slicing along the Y axis" width="960" height="900" loading="lazy" />
 
 Assuming the object is placed in the same orientation as the scene: slices the object along a Y axis, representing here the height (top/bottom).
 
@@ -282,7 +283,7 @@ Assuming the object is placed in the same orientation as the scene: slices the o
 
 #### The Z Axis
 
-<img src="/assets/img/doc/Tools_24.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Tools_24_en.webp" alt="Slicing along the Z axis" width="960" height="900" loading="lazy" />
 
 Assuming the object is placed in the same orientation as the scene: slices the object along a Z axis, representing here the depth (front/back).
 
