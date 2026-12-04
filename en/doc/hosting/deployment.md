@@ -33,7 +33,9 @@ curl -XPOST -H "Content-Type: application/json" \
 
  > Replace `<...>` with your desired username, password, and email address.
 
-Other accounts can then be created via the web interface.
+This request is only accepted while the instance has no user. The password must be at least 8 characters long.
+
+Other accounts can then be created via the web interface, on the "**users**" page of the [administration](/en/doc/advancedUses/userAdministration).
 
 ### Going further
 
@@ -90,6 +92,8 @@ volumes:
   postgres_data:
   app_data:
 ```
+
+In the Docker image, `PUBLIC` is `false`: new scenes are not public by default. Docker also sets `HOSTNAME` to the container's ID, which is used for the emails' sender address: add `HOSTNAME` or `CONTACT_EMAIL` to the `app` environment to use your domain name. See [Configure an instance](/en/doc/hosting/configuration).
 
 ### Setup a reverse proxy
 
@@ -173,12 +177,15 @@ socket:///var/run/postgresql/?db=mydatabase
 See the list of [releases](https://github.com/Holusion/eCorpus/releases/) on GitHub.
 
 ```bash
-curl -XGET -L https://github.com/Holusion/eCorpus/releases/download/v0.1.0/eCorpus-v0.1.0.zip
-unzip eCorpus.zip
+VERSION=v0.4.1 # the latest release
+curl -fL -o eCorpus.zip https://github.com/Holusion/eCorpus/releases/download/$VERSION/eCorpus-$VERSION.zip
+unzip eCorpus.zip -d eCorpus
 cd eCorpus
-npm i --omit=dev
-npm start
+npm ci --omit=dev
+NODE_ENV=production DIST_DIR="$PWD/client" npm start
 ```
+
+The archive holds the server (`dist/`), the user interface (`client/`, hence `DIST_DIR`), the `migrations/` and the `templates/`. The [mesh2gltf and meshtinker](./requirements#software-requirements) tools must be installed separately.
 
 Optionally, configure a `systemd` service to run the application in the background:
 
@@ -188,6 +195,8 @@ Description=Ecorpus instance
 After=network.target
 
 [Service]
+Environment=NODE_ENV=production
+Environment=DIST_DIR=/path/to/eCorpus/client
 WorkingDirectory=/path/to/eCorpus
 ExecStart=npm start
 
@@ -210,3 +219,14 @@ npm run build-ui # build the client JS bundle
 npm run build-server # Transpile the server down to javascript
 npm start # start your new eCorpus instance
 ```
+
+`npm start` runs the instance with `EXPERIMENTAL=1` and `ROOT_DIR` at the repository root: it is a development setting.
+
+## Upgrading an instance
+
+Back up the database and the files folder first (the `app_data` volume with Docker). Then:
+
+* with Docker, fetch the new image (`docker compose pull`) and restart (`docker compose up -d`);
+* without Docker, replace the archive's contents with the new release's, run `npm ci --omit=dev` again, update mesh2gltf and meshtinker if the [requirements](./requirements) changed, then restart the service.
+
+Database migrations are applied automatically on startup.

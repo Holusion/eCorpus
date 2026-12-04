@@ -25,10 +25,11 @@ It has been verified to work on systems as small as 1GB RAM and 1 vCPU with a sm
 
 #### Software requirements:
 
- - [nodejs](https://nodejs.org/){:target="_blank"} v18 (LTS) or greater (v20+ if building from source)
- - a [PostgreSQL](https://www.postgresql.org/){:target="_blank"} server (local or remote). The provided `docker-compose.yml` uses PostgreSQL 17.
+ - [nodejs](https://nodejs.org/){:target="_blank"} v22.12 or greater. The Docker image uses Node 22.
+ - a [PostgreSQL](https://www.postgresql.org/){:target="_blank"} server (local or remote), version 15 or later. The provided `docker-compose.yml` uses PostgreSQL 17.
+ - [mesh2gltf](https://github.com/Holusion/mesh2gltf){:target="_blank"} (v0.2.0) and [meshtinker](https://github.com/Holusion/meshtinker){:target="_blank"} (v0.1.0), in the `PATH`. eCorpus uses them to convert, inspect and optimize the uploaded 3D models.
 
-Alternatively, use [Docker](https://www.docker.com/){:target="_blank"}, which bundles both in a single `docker compose up`.
+Alternatively, use [Docker](https://www.docker.com/){:target="_blank"}: the image bundles Node and the mesh tools, and the compose file adds PostgreSQL, all in a single `docker compose up`.
 
 ### Production optimization
 
