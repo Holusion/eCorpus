@@ -360,6 +360,8 @@ describe("/auth/login", function(){
 
     it("obtains a valid login link (text/plain)", async function(){
       const maxAge = this.server.locals.sessionMaxAge;
+      //Before the session can be made: its expiry is at least that late
+      const before = Date.now();
       let res = await (await adminAgent(this.server)).get(`/auth/login/${user.username}/link`)
       .set("Accept", "text/plain")
       .expect(200)
@@ -378,7 +380,8 @@ describe("/auth/login", function(){
       let expiresText = /expires=([^;]+);/.exec(res.headers["set-cookie"]);
       expect(expiresText, `expected regex to match ${res.headers["set-cookie"]}`).to.be.ok;
       let expiresDate = new Date((expiresText as any)[1]);
-      expect(expiresDate.valueOf()).to.be.above(Date.now() + maxAge - 1000);
+      //A cookie's expiry only has whole seconds
+      expect(expiresDate.valueOf()).to.be.at.least(Math.floor((before + maxAge) / 1000) * 1000);
 
       //Verifies that the authentication does actually work
       res = await agent.get("/auth/login")
