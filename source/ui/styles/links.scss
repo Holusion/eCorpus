@@ -1,0 +1,59 @@
+/**
+ * Links: three kinds, see "Links" in /ui/design.
+ *
+ * Every rule here is wrapped in :where(): zero specificity, so that any
+ * component (.btn, .scene-card, .nav-link, .tag-name…) wins with a single class,
+ * without having to undo anything.
+ * The text-link and navigation-link styles only reach a *bare* <a>: a link that has
+ * a class is a component, and styles itself. Unless one of its classes is .link:
+ * a text link that needs a class for its layout.
+ */
+
+:where(a) {
+  color: var(--color-text);
+}
+
+// 1. Text link: a bare <a>, in running text
+:where(a:not([class]), a.link) {
+  text-decoration: underline;
+
+  &:where([href]:hover, [href]:focus-visible) {
+    background-color: var(--color-primary-light);
+    color: var(--color-dark);
+  }
+}
+
+// 2. Navigation link: a bare <a> in a navigation block, or that is a heading. The footer's are in sentences: text links.
+// .nav-link (navbar, toolbar) has the same colors, and its own layout: see nav.scss.
+:where(nav:not(footer nav), .nav-group, h1, h2, h3, h4, h5, h6) :where(a:not([class]), a.link) {
+  text-decoration: none;
+
+  &:where([href]:hover, [href]:focus-visible) {
+    background-color: transparent;
+    color: var(--color-primary-light);
+  }
+}
+
+// 3. "More" link: to the page of which a block only shows a part (all the scenes, all the collections, the documentation…).
+// Last thing in its block, on its own line, on the right.
+// A component, not a default: a class's specificity.
+.section-link {
+  display: block;
+  width: fit-content;
+  margin: .1rem 0 .5rem auto;
+  color: var(--color-primary);
+  text-decoration: none;
+
+  &::after {
+    // Not read out: the link's text says where it goes
+    content: "→" / "";
+    // An inline-block isn't underlined with its link
+    display: inline-block;
+    margin-left: .5ch;
+  }
+
+  &:where([href]:hover, [href]:focus-visible) {
+    color: var(--color-primary-light);
+    text-decoration: underline;
+  }
+}

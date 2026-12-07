@@ -10,8 +10,9 @@
     display: block;
     text-align: right;
   }
-  a:hover{
-    color: var(--color-secondary-light);
+  // Not the pager's buttons
+  a:not(.btn):hover{
+    color: var(--color-primary-light);
   }
 }
 

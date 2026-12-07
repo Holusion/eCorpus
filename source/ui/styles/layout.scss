@@ -124,7 +124,6 @@ section, .section{
 
 
 
-
 .main-grid{
   display: grid;
 
@@ -220,8 +219,8 @@ section, .section{
         @include flush-row();
       }
     }
-    > h3 :first-child,
-    > nav > h3:first-child{
+    > h3:first-child,
+    > :first-child > h3:first-child{
       margin-block-start: 0;
     }
     @media screen and (min-width: 992px){

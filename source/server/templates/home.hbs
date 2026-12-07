@@ -15,17 +15,13 @@
             <a href="/ui/scenes/{{encodeURIComponent name}}/edit"><ui-icon name="edit"></ui-icon></a>
           </li>
         {{/each}}
-        {{#if (test userOwnedScenes.length ">=" "10")}}
-          <li class="nav-line">
-             <a class="text-primary text-right" href="/ui/scenes/?author={{encodeURIComponent user.username}}">
-              {{i18n "labels.show"}} {{i18n "labels.all"}}…
-            </a>
-          </li>
-        {{/if}}
       </ul>
+      {{#if (test userOwnedScenes.length ">=" "10")}}
+        <a class="section-link" href="/ui/scenes/?author={{encodeURIComponent user.username}}">{{i18n "labels.show"}} {{i18n "labels.all"}}</a>
+      {{/if}}
       {{#unless userOwnedScenes.length}}
         <p>{{i18n "leads.noScenes"}}</p>
-        <a href="/ui/upload" class="text-primary text-right">{{i18n "buttons.uploadScene"}}</a>
+        <a class="section-link" href="/ui/upload">{{i18n "buttons.uploadScene"}}</a>
       {{/unless}}
     {{else}}
       <a class="btn btn-outline btn-primary" href="/auth/login/">
@@ -45,9 +41,7 @@
           {{>tagPreview }}
         {{/each}}
       </div>
-      <div style="text-align: right; margin-top: .5rem;">
-        <a class="btn btn-transparent btn-primary btn-inline" href="/ui/tags/">{{i18n "nav.tags"}} →</a>
-      </div>
+      <a class="section-link" href="/ui/tags/">{{i18n "nav.tags"}}</a>
     </div>
   {{/if}}
 
@@ -87,7 +81,7 @@
       <h2>{{i18n "titles.onboarding"}}</h2>
       <p>
         {{i18n "leads.appLead"}} —
-        <a class="text-primary" href="https://ecorpus.eu/{{lang}}/doc/tutorials/">{{i18n "nav.documentation"}}</a>
+        <a href="https://ecorpus.eu/{{lang}}/doc/tutorials/">{{i18n "nav.documentation"}}</a>
       </p>
 
       <div class="onboarding-steps">
@@ -96,7 +90,7 @@
           <div class="step-content">
             <h3>{{i18n "onboarding.import.title"}}</h3>
             <p>{{i18n "onboarding.import.lead"}}</p>
-            <a href="https://ecorpus.eu/{{lang}}/doc/tutorials/import.html">{{i18n "onboarding.import.link"}}</a>
+            <a class="section-link" href="https://ecorpus.eu/{{lang}}/doc/tutorials/import.html">{{i18n "onboarding.import.link"}}</a>
           </div>
         </div>
         <div class="onboarding-step">
@@ -104,7 +98,7 @@
           <div class="step-content">
             <h3>{{i18n "onboarding.annotate.title"}}</h3>
             <p>{{i18n "onboarding.annotate.lead"}}</p>
-            <a href="https://ecorpus.eu/{{lang}}/doc/tutorials/annotation.html">{{i18n "onboarding.annotate.link"}}</a>
+            <a class="section-link" href="https://ecorpus.eu/{{lang}}/doc/tutorials/annotation.html">{{i18n "onboarding.annotate.link"}}</a>
           </div>
         </div>
         <div class="onboarding-step">
@@ -112,7 +106,7 @@
           <div class="step-content">
             <h3>{{i18n "onboarding.publish.title"}}</h3>
             <p>{{i18n "onboarding.publish.lead"}}</p>
-            <a href="https://ecorpus.eu/{{lang}}/doc/tutorials/embed.html">{{i18n "onboarding.publish.link"}}</a>
+            <a class="section-link" href="https://ecorpus.eu/{{lang}}/doc/tutorials/embed.html">{{i18n "onboarding.publish.link"}}</a>
           </div>
         </div>
       </div>
@@ -128,8 +122,6 @@
         {{> sceneCard}}
       {{/each}}
     </div>
-    <p class="text-right">
-      <a class="btn btn-transparent btn-primary btn-inline" href="/ui/scenes/?orderBy=mtime&orderDirection=desc">{{i18n "buttons.searchScene"}} →</a>
-    </p>
+    <a class="section-link" href="/ui/scenes/?orderBy=mtime&orderDirection=desc">{{i18n "buttons.searchScene"}}</a>
   {{/if}}
 </div>

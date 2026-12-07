@@ -54,24 +54,24 @@ describe("Lists of tasks in the UI", function(){
     it("links the owner of a task to their tasks", async function(){
       await task();
       const {text} = await page(this.server, url, {as: "admin"});
-      expect(text).to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+      expect(text).to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
     });
 
     it("keeps the filters on type and status on that link", async function(){
       await task({status: "error", type: "some task"});
       const filtered = async (query: string)=> (await page(this.server, `${url}?${query}`, {as: "admin"})).text;
       expect(await filtered(`type=${encodeURIComponent("some task")}&status=error`))
-        .to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks?type=some%20task&amp;status=error">owner</a>`);
+        .to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks?type=some%20task&amp;status=error">owner</a>`);
       expect(await filtered(`type=${encodeURIComponent("some task")}`))
-        .to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks?type=some%20task">owner</a>`);
+        .to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks?type=some%20task">owner</a>`);
       expect(await filtered(`status=error`))
-        .to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks?status=error">owner</a>`);
+        .to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks?status=error">owner</a>`);
     });
 
     it("leaves out a status that doesn't filter anything", async function(){
       await task();
       const {text} = await page(this.server, `${url}?status=all`, {as: "admin"});
-      expect(text).to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+      expect(text).to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
     });
 
     it("is only for admins", async function(){
@@ -209,7 +209,7 @@ describe("Lists of tasks in the UI", function(){
       it("show the type of a task, and how to get to it", async function(){
         const id = await task();
         const {text} = await page(this.server, url);
-        expect(rowOf(text, id)).to.include(`<a class="task-row-type" ${link(id)}>testTask</a>`);
+        expect(rowOf(text, id)).to.include(`<a class="link task-row-type" ${link(id)}>testTask</a>`);
       });
 
       it("say what scene it's on, when it has one", async function(){
@@ -239,8 +239,8 @@ describe("Lists of tasks in the UI", function(){
         const id = await task();
         const {text} = await page(this.server, url);
         expect(rowOf(text, id)).to.match(new RegExp(
-          `</span>\\s*<small class="task-row-details" id="task-${id}-details">\\s*<a class="task-row-id" ${link(id)}>#${id}</a>`
-          +`\\s*&mdash;\\s*<[^>]+class="task-row-owner"[^>]*>owner</(a|span)>`
+          `</span>\\s*<small class="task-row-details" id="task-${id}-details">\\s*<a class="link task-row-id" ${link(id)}>#${id}</a>`
+          +`\\s*&mdash;\\s*<[^>]+class="(link )?task-row-owner"[^>]*>owner</(a|span)>`
           +`\\s*<time class="task-row-time" datetime="\\d{4}-[^"]+Z">[^<]*\\d[^<]*</time>\\s*</small>\\s*</div>\\s*</div>$`
         ));
       });
@@ -280,7 +280,7 @@ describe("Lists of tasks in the UI", function(){
       it("link the owner to their tasks, but not on that list itself", async function(){
         const id = await task();
         expect(rowOf((await page(this.server, "/ui/admin/tasks", {as: "admin"})).text, id))
-          .to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+          .to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
         for(const as of ["owner", "admin"]){
           const row = rowOf((await page(this.server, url, {as})).text, id);
           expect(row, as).to.include(`<span class="task-row-owner">owner</span>`);
@@ -349,7 +349,7 @@ describe("Lists of tasks in the UI", function(){
         const root = await task();
         const child = await task({parent: root});
         const {text} = await page(this.server, url);
-        expect(text.match(new RegExp(`<a class="task-row-type" ${link(child)}`, "g"))).to.have.length(1);
+        expect(text.match(new RegExp(`<a class="link task-row-type" ${link(child)}`, "g"))).to.have.length(1);
       });
 
       it("keeps a task with nothing under it simple", async function(){
@@ -395,7 +395,7 @@ describe("Lists of tasks in the UI", function(){
         const failed = await task({parent: root, status: "error"});
         const {text} = await page(this.server, `${url}?status=error`);
         expect(text).to.include(link(failed));
-        expect(text).not.to.include(`<a class="task-row-type" ${link(root)}`);
+        expect(text).not.to.include(`<a class="link task-row-type" ${link(root)}`);
       });
 
       it("shows what's under a task that matches a filter, whatever it is", async function(){
@@ -410,7 +410,7 @@ describe("Lists of tasks in the UI", function(){
         const child = await task({parent: root, status: "error"});
         const {text} = await page(this.server, `${url}?status=error`);
         expect(under(text, root)).to.include(link(child));
-        expect(text.match(new RegExp(`<a class="task-row-type" ${link(child)}`, "g"))).to.have.length(1);
+        expect(text.match(new RegExp(`<a class="link task-row-type" ${link(child)}`, "g"))).to.have.length(1);
       });
 
       it("works with a filter on the type", async function(){
@@ -418,7 +418,7 @@ describe("Lists of tasks in the UI", function(){
         const other = await task({parent: root, type: "otherTask"});
         const {text} = await page(this.server, `${url}?type=otherTask`);
         expect(text).to.include(link(other));
-        expect(text).not.to.include(`<a class="task-row-type" ${link(root)}`);
+        expect(text).not.to.include(`<a class="link task-row-type" ${link(root)}`);
       });
 
       it("doesn't show the tasks of others", async function(){

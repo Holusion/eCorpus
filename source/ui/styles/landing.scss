@@ -92,10 +92,12 @@
       margin: 0.4rem 0;
     }
 
-    a {
-      margin-top: auto;
-      color: var(--color-primary);
+    .section-link {
+      margin: auto auto 0;
       font-size: 0.85rem;
+      @media (max-width: 640px) {
+        margin-left: 0;
+      }
     }
   }
 }
@@ -131,10 +133,6 @@
     p {
       margin: .25rem 0;
       opacity: .9;
-    }
-
-    a {
-      color: var(--color-primary);
     }
   }
 }

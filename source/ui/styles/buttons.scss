@@ -13,10 +13,6 @@ button, input {
 }
 
 
-a{
-  color:var(--color-text);
-}
-
 
 .btn {
   --btn-color: var(--color-highlight2);
@@ -42,14 +38,23 @@ a{
     pointer-events: none;
   }
 
-  &:hover, &:focus {
+  // Kept after a click with :focus: only for the keyboard
+  &:hover, &:focus-visible {
     background-color: var(--btn-color-hover);
+    color: var(--btn-text-color-hover, var(--btn-text-color));
+  }
+
+  // Without a color variant: the hover of links (see links.scss).
+  // Not an addon: that's a part of its field.
+  &:not(.btn-main, .btn-primary, .btn-secondary, .btn-danger, .btn-success, .btn-info, .btn-addon) {
+    --btn-color-hover: var(--color-primary-light);
+    --btn-text-color-hover: var(--color-dark);
   }
 
   &[selected] {
     background-color: var(--color-primary);
 
-    &:hover, &:focus {
+    &:hover, &:focus-visible {
       background-color: var(--color-primary-light);
     }
   }
@@ -143,6 +148,7 @@ a{
 
   &.btn-pill {
     --btn-color-hover: var(--btn-color);
+    --btn-text-color-hover: var(--btn-text-color);
     padding: 0 .6em 0 .6em;
     line-height: calc(1.5em - 2px);
     min-width: auto;
@@ -160,9 +166,7 @@ a{
 
   &.btn-inline {
     display: inline;
-    height: 1.5em;
     padding: 0em .5em;
-    min-width: 0;
     border-radius: 4px;
   }
 
@@ -171,7 +175,7 @@ a{
     border: 1px solid var(--btn-color);
     color: var(--btn-color);
 
-    &:hover:not([disabled]) {
+    &:is(:hover, :focus-visible):not([disabled]) {
       background-color: var(--btn-color);
       color: var(--btn-text-color);
     }
@@ -190,6 +194,7 @@ a{
 
     // Without a color variant, it has no color worth deriving a hover from
     &:not(.btn-main, .btn-primary, .btn-secondary, .btn-danger, .btn-success, .btn-info) {
+      --btn-color: var(--color-text);
       --btn-color-hover: var(--color-primary-light);
     }
 

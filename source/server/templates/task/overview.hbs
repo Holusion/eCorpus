@@ -56,9 +56,7 @@
 {{/if}}
 
 {{#if (test root.status "==" "error")}}
-  <p style="text-align: right; margin-top: .5rem;">
-    <a class="btn btn-transparent btn-primary btn-inline" href="/ui/tasks/{{root.task_id}}/data#output">{{i18n "labels.seeTaskData"}} →</a>
-  </p>
+  <a class="section-link" href="/ui/tasks/{{root.task_id}}/data#output">{{i18n "labels.seeTaskData"}}</a>
 {{/if}}
 
 

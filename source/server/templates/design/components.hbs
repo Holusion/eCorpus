@@ -138,10 +138,8 @@
     top: 1rem;
   }
   .design-toc a{
-    text-decoration: none;
     padding: .25rem .5rem;
     border-left: 2px solid transparent;
-    color: var(--color-text);
     opacity: 0.8;
   }
   .design-toc a:hover{
@@ -387,9 +385,7 @@
       <code>/ui/tags/:tag</code> is the only view with an embed
       variant.
     </p>
-    <p>
-      <a href="/ui/design/embeds">Open the embed previews page →</a>
-    </p>
+    <a class="section-link" href="/ui/design/embeds">Open the embed previews page</a>
   </aside>
 </section>
 
@@ -437,7 +433,7 @@
     <h3>H3 — Sub-section</h3>
     <h4>H4 — Block heading</h4>
     <h5>H5 — Inline heading</h5>
-    <p>Body copy. <a href="#">An inline link</a> sits in the body text colour.</p>
+    <p>Body copy. <a href="#">An inline link</a> sits in the body text colour (see Links, below).</p>
     <p>
       <span class="text-primary">primary</span> ·
       <span class="text-success">success</span> ·
@@ -445,6 +441,120 @@
       <span class="text-error">error</span> ·
       <span class="text-muted">muted</span>
     </p>
+  </div>
+</section>
+
+
+<section>
+  <h3>Links</h3>
+  <div class="design-note">
+    Three kinds of links, in <code>styles/links.scss</code>. Which one a link is depends on
+    <em>where it takes the reader</em>, not on how much it should stand out: for that, it's a
+    <code>.btn</code> (see Buttons).
+    <br>The first two are defaults: they only reach a <strong>bare</strong> <code>&lt;a&gt;</code>, one without a
+    <code>class</code>. A link with a class is a component (<code>.btn</code>, <code>.scene-card</code>,
+    <code>.nav-link</code>, <code>.tag-name</code>…) and styles itself: nothing to undo. Their rules are in
+    <code>:where()</code>, so a single class wins over them anyway.
+    <br>A text link that needs a class for its layout keeps the default with <code>.link</code>:
+    <code>&lt;a class="link task-row-id"&gt;</code>.
+    <br>On hover, links take the primary colours: <code>--color-primary-light</code>. That goes for the links
+    inside components too (card tools and titles, tags). The secondary colours are for buttons
+    (<code>.btn-main</code>, <code>.btn-secondary</code>) and selection.
+  </div>
+
+  <h4>Text link — <code>&lt;a&gt;</code></h4>
+  <div class="design-note">
+    The default. A link in running text: a paragraph, a table cell, a list of names, a help block's lead.
+    Text colour, underlined; on hover (or keyboard focus) a <code>--color-primary-light</code> background.
+    The footer's links are text links: they're in sentences.
+  </div>
+  <div class="demo-frame" data-label="text link">
+    <p>Scenes are stored with their <a href="#">full history</a>, and can be restored from the
+      <a href="#">history page</a>.</p>
+    <table class="list-table">
+      <tbody><tr><td><a href="#">alice</a></td><td><a href="#">alice@example.org</a></td></tr></tbody>
+    </table>
+  </div>
+
+  <h4>Navigation link — <code>nav &lt;a&gt;</code>, <code>.nav-group &lt;a&gt;</code>, <code>.nav-link</code></h4>
+  <div class="design-note">
+    A link that <em>is</em> an entry of a menu or a list of places to go: the navbar, the toolbar's page menus,
+    the list of one's scenes on the home page, this page's table of contents.
+    Text colour, no underline; <code>--color-primary-light</code> text on hover.
+    A bare <code>&lt;a&gt;</code> gets it inside a <code>&lt;nav&gt;</code> or a <code>.nav-group</code> list;
+    <code>.nav-link</code> (made by the <code>navLink</code> helper) adds the icon, the padding and the
+    <code>.active</code> bar.
+    <br>Don't wrap a block in <code>&lt;nav&gt;</code> to get these colours: <code>nav</code> is also a flex
+    layout that makes the <code>.btn</code>s in it transparent. Use <code>&lt;ul class="nav-group"&gt;</code>.
+  </div>
+  <div class="demo-split">
+    <div class="demo-frame" data-label="nav-group">
+      <ul class="nav-group">
+        <li class="nav-line">
+          <a href="#">my-first-scene</a>
+          <a href="#" title="view"><ui-icon name="eye"></ui-icon></a>
+          <a href="#" title="edit"><ui-icon name="edit"></ui-icon></a>
+        </li>
+        <li class="nav-line">
+          <a href="#">another-scene</a>
+          <a href="#" title="view"><ui-icon name="eye"></ui-icon></a>
+          <a href="#" title="edit"><ui-icon name="edit"></ui-icon></a>
+        </li>
+      </ul>
+    </div>
+    <div class="demo-frame demo-narrow" data-label="nav-link">
+      <nav style="flex-direction: column;">
+        <a class="nav-link active" href="#"><ui-icon name="layout-panel-left"></ui-icon> <span>active</span></a>
+        <a class="nav-link" href="#"><ui-icon name="globe"></ui-icon> <span>other page</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <h4>"More" link — <code>a.section-link</code></h4>
+  <div class="design-note">
+    Leads to the page of which a block only shows a part — "show all", "all collections", "search scenes" —
+    or to the documentation that tells more about it. It's the last thing in its block, alone on its line,
+    on the right. <code>--color-primary</code>, no underline; <code>--color-primary-light</code> and
+    underlined on hover. The arrow comes from the stylesheet (hidden from screen readers):
+    <strong>don't write <code>→</code> in the text</strong> or in the translation.
+    <br>The class goes on the <code>&lt;a&gt;</code> itself: no wrapper. It's a block that is as wide as its
+    text, pushed to the right by <code>margin-left: auto</code>, which works in a block, a flex column or a grid.
+  </div>
+  <div class="demo-frame" data-label="section-link">
+    <div class="list-grid">
+      <div style="background: var(--color-element); padding: .75rem; text-align: center;">scene 1</div>
+      <div style="background: var(--color-element); padding: .75rem; text-align: center;">scene 2</div>
+    </div>
+    <a class="section-link" href="#">search scenes</a>
+  </div>
+  <pre class="code-sample"><code>&lt;a class="section-link" href="/ui/tags/"&gt;\{{i18n "nav.tags"}}&lt;/a&gt;</code></pre>
+
+  <h4>In help blocks</h4>
+  <div class="design-note">
+    Not a kind of their own. A help block's lead is text: links in it are text links. The link that closes it,
+    to the documentation, is a "more" link.
+  </div>
+  <div class="demo-frame" data-label="help-block">
+    <aside class="help-block">
+      <ui-icon name="info"></ui-icon>
+      <div class="help-block-content">
+        <h4>Groups</h4>
+        <p>Give a group access to a scene, and every <a href="#">member of the group</a> gets it.</p>
+        <a class="section-link" href="#">Read the permissions documentation</a>
+      </div>
+    </aside>
+  </div>
+
+  <h4>Not to do</h4>
+  <div class="design-note">
+    <ul style="margin: 0; padding-left: 1.2rem;">
+      <li><code>.text-primary</code> on a link to make it stand out: it's a "more" link, or a button.</li>
+      <li><code>.btn.btn-transparent.btn-primary.btn-inline</code> for a "more" link: use <code>.section-link</code>.</li>
+      <li>A link as the whole of a card or a tile, without its own class: it would get a text link's underline
+        and background. Give it its class (<code>.scene-card</code>, <code>.tag-name</code>…).</li>
+      <li>A class on a text link, for its layout or for tests, without <code>.link</code>: it loses the
+        text link's hover.</li>
+    </ul>
   </div>
 </section>
 
@@ -465,6 +575,8 @@
     the min-width and background and is used immediately after an
     <code>&lt;input&gt;</code> to glue a trailing action button to the
     input's right edge.
+    <br>On hover (and keyboard focus), a <code>.btn</code> without a color variant takes the links' hover:
+    <code>--color-primary-light</code>, with dark text. Except <code>.btn-addon</code>, a part of its field.
   </div>
 
   <h4>Color variants</h4>

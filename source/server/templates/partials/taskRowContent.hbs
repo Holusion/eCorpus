@@ -19,7 +19,7 @@
   </span>
   <div class="task-row-content">
     <span class="task-row-title" id="task-{{task_id}}-title">
-      <a class="task-row-type" href="/ui/tasks/{{task_id}}">{{type}}</a>
+      <a class="link task-row-type" href="/ui/tasks/{{task_id}}">{{type}}</a>
       {{#if scene}}
         <span class="task-row-scene">{{i18n "labels.taskOnScene"}} ‹<a href="/ui/scenes/{{encodeURIComponent scene}}">{{scene}}</a>›</span>
       {{/if}}
@@ -29,14 +29,14 @@
       {{/if}}
     </span>
     <small class="task-row-details" id="task-{{task_id}}-details">
-      <a class="task-row-id" href="/ui/tasks/{{task_id}}">#{{task_id}}</a>
+      <a class="link task-row-id" href="/ui/tasks/{{task_id}}">#{{task_id}}</a>
       {{#if user_id}}
         &mdash;
         {{!-- To their tasks, for whoever can see them: themselves and admins. Not on that list itself --}}
         {{#if @root.account}}
           <span class="task-row-owner">{{owner}}</span>
         {{else if (test (userLevel @root.user.level "admin") "||" (test user_id "==" @root.user.uid))}}
-          <a class="task-row-owner" href="/ui/users/{{user_id}}/tasks{{#if @root.params.type}}?type={{encodeURIComponent @root.params.type}}{{#if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}&amp;status={{@root.params.status}}{{/if}}{{else if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}?status={{@root.params.status}}{{/if}}">{{owner}}</a>
+          <a class="link task-row-owner" href="/ui/users/{{user_id}}/tasks{{#if @root.params.type}}?type={{encodeURIComponent @root.params.type}}{{#if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}&amp;status={{@root.params.status}}{{/if}}{{else if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}?status={{@root.params.status}}{{/if}}">{{owner}}</a>
         {{else}}
           <span class="task-row-owner">{{owner}}</span>
         {{/if}}

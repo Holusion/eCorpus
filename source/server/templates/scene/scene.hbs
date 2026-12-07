@@ -22,27 +22,7 @@
         {{/each}}
         {{#unless scene.tags}}
           {{#if (accessLevel access "admin")}}
-            <submit-fragment submit="tags" method="PATCH" action="/scenes/{{encodeURIComponent scene.name}}" encoding="application/json" onsubmit="window.location.reload()">
-              <form autocomplete="off" class="form-control tags-list">
-                <label class="form-item add-tag">
-                  <input id="new-tag" name="tags" list="tagSuggestions" type="text" value="" placeholder="{{i18n "fields.tag"}}" onchange=""/>
-                  <button type="submit" class="btn btn-main btn-addon"><ui-icon name="plus"></ui-icon></button>
-                  <datalist id="tagSuggestions">
-                    {{#each tagSuggestions }}
-                      <option value="{{.}}"/>
-                    {{/each}}
-                  </datalist>
-                  {{!This input _has_ to have the same name as the others but we want to prevent its change event from bubbling}}
-                  <script type="module">
-                    (()=>{
-                      const input = document.querySelector("#new-tag");
-                      if(!input) return console.warn("no new tag input found in this document");
-                      input.addEventListener("change", (e)=>e.stopPropagation());
-                    })();
-                  </script>
-                </label>
-              </form>
-            </submit-fragment>
+            <a href="./settings" class="btn btn-transparent btn-primary btn-inline">{{i18n "labels.addTag"}}</a>
           {{/if}}
         {{/unless}}
       </div>
@@ -100,7 +80,7 @@
   <h2>{{i18n "titles.onboarding"}}</h2>
   <p>
     {{i18n "leads.appLead"}} —
-    <a class="text-primary" href="https://ecorpus.eu/{{lang}}/doc/tutorials/">{{i18n "nav.documentation"}}</a>
+    <a href="https://ecorpus.eu/{{lang}}/doc/tutorials/">{{i18n "nav.documentation"}}</a>
   </p>
 
   <div class="onboarding-steps">
@@ -109,7 +89,7 @@
       <div class="step-content">
         <h3>{{i18n "onboarding.import.title"}}</h3>
         <p>{{i18n "onboarding.import.lead"}}</p>
-        <a href="https://ecorpus.eu/{{lang}}/doc/tutorials/import.html">{{i18n "onboarding.import.link"}}</a>
+        <a class="section-link" href="https://ecorpus.eu/{{lang}}/doc/tutorials/import.html">{{i18n "onboarding.import.link"}}</a>
       </div>
     </div>
     <div class="onboarding-step">
@@ -117,7 +97,7 @@
       <div class="step-content">
         <h3>{{i18n "onboarding.annotate.title"}}</h3>
         <p>{{i18n "onboarding.annotate.lead"}}</p>
-        <a href="https://ecorpus.eu/{{lang}}/doc/tutorials/annotation.html">{{i18n "onboarding.annotate.link"}}</a>
+        <a class="section-link" href="https://ecorpus.eu/{{lang}}/doc/tutorials/annotation.html">{{i18n "onboarding.annotate.link"}}</a>
       </div>
     </div>
     <div class="onboarding-step">
@@ -125,7 +105,7 @@
       <div class="step-content">
         <h3>{{i18n "onboarding.publish.title"}}</h3>
         <p>{{i18n "onboarding.publish.lead"}}</p>
-        <a href="https://ecorpus.eu/{{lang}}/doc/tutorials/embed.html">{{i18n "onboarding.publish.link"}}</a>
+        <a class="section-link" href="https://ecorpus.eu/{{lang}}/doc/tutorials/embed.html">{{i18n "onboarding.publish.link"}}</a>
       </div>
     </div>
   </div>

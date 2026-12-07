@@ -21,6 +21,8 @@
   justify-content: stretch;
   align-items: stretch;
   overflow: hidden;
+  // When the whole card is the link (scene-card-compact): not the browser's underline
+  text-decoration: none;
 
   @include card-background-style();
 
@@ -87,7 +89,7 @@
       justify-content: center;
       flex-wrap: wrap;
       &:hover{
-        color: var(--color-secondary-light);
+        color: var(--color-primary-light);
       }
     }
   }
@@ -107,7 +109,7 @@
     text-overflow: ellipsis;
     overflow: hidden;
     &:hover{
-      color: var(--color-secondary-light);
+      color: var(--color-primary-light);
     }
     @at-root .list-grid-compact &{
       display: -webkit-inline-box;
@@ -123,7 +125,7 @@
     line-height: 100%;
     color: var(--color-highlight2);
     &:hover{
-      color: var(--color-secondary-light);
+      color: var(--color-primary-light);
     }
   }
 

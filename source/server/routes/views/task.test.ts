@@ -251,9 +251,9 @@ describe("GET /ui/tasks/:id", function(){
         const child = await failedTask(new Error("Child failed"), {parent: task_id});
         const text = await page(this.server, `/ui/tasks/${task_id}`);
         expect(text).to.include(`<h3 id="task-subtasks-heading">Subtasks</h3>`);
-        expect(text).to.include(`<a class="task-row-type" href="/ui/tasks/${child}">testTask</a>`);
+        expect(text).to.include(`<a class="link task-row-type" href="/ui/tasks/${child}">testTask</a>`);
         expect(text).to.include(`<span class="task-row-reason text-error">Child failed</span>`);
-        expect(text).to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+        expect(text).to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
       });
 
       it("has what's under it in sight, all the way down", async function(){
