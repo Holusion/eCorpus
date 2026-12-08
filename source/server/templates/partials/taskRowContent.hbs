@@ -33,13 +33,11 @@
 {{#*inline "owner"}}
   <i>{{i18n "ui.by"}}</i>
   {{!-- To their tasks, for whoever can see them: themselves and admins --}}
-  <b>
-    {{#if (test (userLevel @root.user.level "admin") "||" (test user_id "==" @root.user.uid))}}
-      <a class="link task-row-owner" href="/ui/users/{{user_id}}/tasks{{#if @root.params.type}}?type={{encodeURIComponent @root.params.type}}{{#if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}&amp;status={{@root.params.status}}{{/if}}{{else if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}?status={{@root.params.status}}{{/if}}">{{owner}}</a>
-    {{else}}
-      <span class="task-row-owner">{{owner}}</span>
-    {{/if}}
-  </b>
+  {{#if (test (userLevel @root.user.level "admin") "||" (test user_id "==" @root.user.uid))}}
+    <a class="user-name" href="/ui/users/{{user_id}}/tasks{{#if @root.params.type}}?type={{encodeURIComponent @root.params.type}}{{#if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}&amp;status={{@root.params.status}}{{/if}}{{else if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}?status={{@root.params.status}}{{/if}}">{{owner}}</a>
+  {{else}}
+    <span class="user-name">{{owner}}</span>
+  {{/if}}
 {{/inline}}
 {{!-- What goes without saying isn't said: the scene, on the list of a scene's tasks; the owner, on the list of a user's.
   Unless it's another's: what's under a task may not be.

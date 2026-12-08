@@ -54,24 +54,24 @@ describe("Lists of tasks in the UI", function(){
     it("links the owner of a task to their tasks", async function(){
       await task();
       const {text} = await page(this.server, url, {as: "admin"});
-      expect(text).to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+      expect(text).to.include(`<a class="user-name" href="/ui/users/${owner}/tasks">owner</a>`);
     });
 
     it("keeps the filters on type and status on that link", async function(){
       await task({status: "error", type: "some task"});
       const filtered = async (query: string)=> (await page(this.server, `${url}?${query}`, {as: "admin"})).text;
       expect(await filtered(`type=${encodeURIComponent("some task")}&status=error`))
-        .to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks?type=some%20task&amp;status=error">owner</a>`);
+        .to.include(`<a class="user-name" href="/ui/users/${owner}/tasks?type=some%20task&amp;status=error">owner</a>`);
       expect(await filtered(`type=${encodeURIComponent("some task")}`))
-        .to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks?type=some%20task">owner</a>`);
+        .to.include(`<a class="user-name" href="/ui/users/${owner}/tasks?type=some%20task">owner</a>`);
       expect(await filtered(`status=error`))
-        .to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks?status=error">owner</a>`);
+        .to.include(`<a class="user-name" href="/ui/users/${owner}/tasks?status=error">owner</a>`);
     });
 
     it("leaves out a status that doesn't filter anything", async function(){
       await task();
       const {text} = await page(this.server, `${url}?status=all`, {as: "admin"});
-      expect(text).to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+      expect(text).to.include(`<a class="user-name" href="/ui/users/${owner}/tasks">owner</a>`);
     });
 
     it("is only for admins", async function(){
@@ -241,7 +241,7 @@ describe("Lists of tasks in the UI", function(){
         expect(rowOf(text, id)).to.match(new RegExp(
           `<a class="link task-row-type" ${link(id)}>testTask</a>\\s*<small class="text-id">#${id}</small>\\s*</span>\\s*</span>`
           +`\\s*<span class="entry-meta" id="task-${id}-details">`
-          +`\\s*<i>by</i>\\s*<b>\\s*<[^>]+class="(link )?task-row-owner"[^>]*>owner</(a|span)>\\s*</b>`
+          +`\\s*<i>by</i>\\s*<[^>]+class="user-name"[^>]*>owner</(a|span)>`
           +`\\s*<time class="entry-time" datetime="\\d{4}-[^"]+Z">[^<]*\\d[^<]*</time>\\s*</span>$`
         ));
       });
@@ -281,10 +281,10 @@ describe("Lists of tasks in the UI", function(){
       it("link the owner to their tasks, but don't name them on that list itself", async function(){
         const id = await task();
         expect(rowOf((await page(this.server, "/ui/admin/tasks", {as: "admin"})).text, id))
-          .to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+          .to.include(`<a class="user-name" href="/ui/users/${owner}/tasks">owner</a>`);
         for(const as of ["owner", "admin"]){
           const row = rowOf((await page(this.server, url, {as})).text, id);
-          expect(row, as).not.to.include("task-row-owner");
+          expect(row, as).not.to.include("user-name");
           expect(row, as).not.to.include("<i>by</i>");
         }
       });
@@ -293,8 +293,8 @@ describe("Lists of tasks in the UI", function(){
         const root = await task();
         const child = await task({parent: root, user_id: other});
         const {text} = await page(this.server, url, {as: "admin"});
-        expect(rowOf(text, root)).not.to.include("task-row-owner");
-        expect(rowOf(text, child)).to.include(`<a class="link task-row-owner" href="/ui/users/${other}/tasks">other</a>`);
+        expect(rowOf(text, root)).not.to.include("user-name");
+        expect(rowOf(text, child)).to.include(`<a class="user-name" href="/ui/users/${other}/tasks">other</a>`);
       });
 
       it("don't say what scene they're on, on the list of that scene's tasks", async function(){
@@ -303,7 +303,7 @@ describe("Lists of tasks in the UI", function(){
         const {text} = await page(this.server, "/ui/scenes/foo/tasks");
         expect(rowOf(text, id)).not.to.include("task-row-scene");
         //Its owner is still named
-        expect(rowOf(text, id)).to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+        expect(rowOf(text, id)).to.include(`<a class="user-name" href="/ui/users/${owner}/tasks">owner</a>`);
       });
 
       it("say everything on the admin's list, even filtered", async function(){
@@ -311,7 +311,7 @@ describe("Lists of tasks in the UI", function(){
         const id = await task({scene_id});
         const {text} = await page(this.server, "/ui/admin/tasks?type=testTask", {as: "admin"});
         expect(rowOf(text, id)).to.include("task-row-scene");
-        expect(rowOf(text, id)).to.include("task-row-owner");
+        expect(rowOf(text, id)).to.include("user-name");
       });
 
       it("are labelled by their title, details and status", async function(){

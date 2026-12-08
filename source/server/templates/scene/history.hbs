@@ -47,7 +47,7 @@
           {{i18n (join "ui." entry.changeKind)}}
         </span>
         <i>{{i18n "ui.by"}}</i>
-        <b>{{entry.author}}</b>
+        <span class="user-name">{{entry.author}}</span>
         <time class="entry-time" datetime="{{dateString entry.ctime "iso"}}">{{dateString entry.ctime}}</time>
       </span>
       {{> restoreActions restorePoint=entry.id label=(join entry.name "#" entry.generation) write=write disabled=(test entry.id "==" @root.headId) }}
@@ -91,7 +91,7 @@
                   </span>
                   <span class="entry-meta">
                     <i>{{i18n "ui.by"}}</i>
-                    <b>{{join authors separator=", "}}</b>
+                    <span class="user-name">{{join authors separator=", "}}</span>
                     <span class="entry-time">
                       {{dateString from}}{{#if hasRange}} — {{dateString to}}{{/if}}
                     </span>

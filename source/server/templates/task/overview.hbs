@@ -13,7 +13,7 @@
     {{/if}}
     {{!-- The owner links to their tasks for whoever can see them: themselves and admins --}}
     {{#if root.owner}}<span>{{i18n "labels.createdBy"}}
-      <b>{{#if (test (userLevel @root.user.level "admin") "||" (test root.user_id "==" @root.user.uid))}}<a href="/ui/users/{{root.user_id}}/tasks">{{root.owner}}</a>{{else}}{{root.owner}}{{/if}}</b></span>{{/if}}
+      {{#if (test (userLevel @root.user.level "admin") "||" (test root.user_id "==" @root.user.uid))}}<a class="user-name" href="/ui/users/{{root.user_id}}/tasks">{{root.owner}}</a>{{else}}<span class="user-name">{{root.owner}}</span>{{/if}}</span>{{/if}}
   </span>
   {{!-- As lists of tasks show it (see entries.scss) --}}
   <time class="entry-time" datetime="{{dateString root.ctime "iso"}}">{{dateString root.ctime}}</time>

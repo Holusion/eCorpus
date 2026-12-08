@@ -423,7 +423,9 @@
     (<code>.text-muted</code>, <code>.text-primary</code>,
     <code>.text-success</code>, <code>.text-info</code>,
     <code>.text-error</code>) recolor inline content. <code>.text-id</code> is an ID, or the number of a version:
-    <code>#12</code>, the same in lists, titles and tables; on an <code>&lt;a&gt;</code>, it's underlined on hover only. The
+    <code>#12</code>, the same in lists, titles and tables; on an <code>&lt;a&gt;</code>, it's underlined on hover only.
+    <code>.user-name</code> is a user, wherever they're shown: in bold; on an <code>&lt;a&gt;</code> (to their page, their tasks),
+    a navigation link. The
     <code>&lt;small&gt;</code> placed as a direct sibling of a
     <code>.form-item</code> turns into the row's help text — see the Forms
     section below.
@@ -442,7 +444,9 @@
       <span class="text-error">error</span> ·
       <span class="text-muted">muted</span> ·
       <span class="text-id">#12</span> ·
-      <a class="text-id" href="#">#12</a>
+      <a class="text-id" href="#">#12</a> ·
+      <span class="user-name">alice</span> ·
+      <a class="user-name" href="#">alice</a>
     </p>
   </div>
 </section>
@@ -479,10 +483,10 @@
     </table>
   </div>
 
-  <h4>Navigation link — <code>nav &lt;a&gt;</code>, <code>.nav-group &lt;a&gt;</code>, <code>.entry-title &lt;a&gt;</code>, <code>.nav-link</code></h4>
+  <h4>Navigation link — <code>nav &lt;a&gt;</code>, <code>.nav-group &lt;a&gt;</code>, <code>.entry-title &lt;a&gt;</code>, <code>a.user-name</code>, <code>.nav-link</code></h4>
   <div class="design-note">
     A link that <em>is</em> an entry of a menu or a list of places to go: the navbar, the toolbar's page menus,
-    the list of one's scenes on the home page, this page's table of contents, the names of entries of a list (see below).
+    the list of one's scenes on the home page, this page's table of contents, the names of entries of a list (see below). A user's name, wherever it is (see Typography).
     Text colour, no underline; <code>--color-primary-light</code> text on hover.
     A bare <code>&lt;a&gt;</code> gets it inside a <code>&lt;nav&gt;</code> or a <code>.nav-group</code> list;
     <code>.nav-link</code> (made by the <code>navLink</code> helper) adds the icon, the padding and the
@@ -1104,13 +1108,13 @@
         <details open>
           <summary class="entry-summary summary-marker">
             <span class="entry-title"><a class="link" href="#">createSceneFromFiles</a> <small class="text-id">#41</small></span>
-            <span class="entry-meta"><i>by</i> <b><a href="#">alice</a></b> <time class="entry-time">12/4/2026, 4:49:08 PM</time></span>
+            <span class="entry-meta"><i>by</i> <a class="user-name" href="#">alice</a> <time class="entry-time">12/4/2026, 4:49:08 PM</time></span>
           </summary>
           <ul class="entry-list">
             <li class="entry">
               <div class="entry-summary summary-marker">
                 <span class="entry-title"><a class="link" href="#">parseUserUpload</a> <small class="text-id">#42</small></span>
-                <span class="entry-meta"><i>by</i> <b><a href="#">alice</a></b> <time class="entry-time">12/4/2026, 4:49:09 PM</time></span>
+                <span class="entry-meta"><i>by</i> <a class="user-name" href="#">alice</a> <time class="entry-time">12/4/2026, 4:49:09 PM</time></span>
               </div>
             </li>
           </ul>
@@ -1119,7 +1123,7 @@
       <li class="entry">
         <div class="entry-summary summary-marker">
           <span class="entry-title">scene.svx.json <small class="text-id">#4</small></span>
-          <span class="entry-meta"><span class="text-warning">Modified</span> <i>by</i> <b>bob</b> <time class="entry-time">12/3/2026, 10:12:45 AM</time></span>
+          <span class="entry-meta"><span class="text-warning">Modified</span> <i>by</i> <span class="user-name">bob</span> <time class="entry-time">12/3/2026, 10:12:45 AM</time></span>
           <span class="entry-actions"><a class="btn btn-small btn-transparent btn-inline" href="#" title="view"><ui-icon name="eye"></ui-icon></a></span>
         </div>
       </li>

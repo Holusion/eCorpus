@@ -172,7 +172,7 @@ describe("GET /ui/tasks/:id", function(){
       it("says who made it and when on a second line", async function(){
         const {task_id} = await createTask();
         const text = await page(this.server, `/ui/tasks/${task_id}`);
-        expect(text).to.match(new RegExp(`</header>\\s*<p class="task-overview-byline">\\s*<span>\\s*<span>Created by\\s*<b><a href="/ui/users/${owner}/tasks">owner</a></b></span>\\s*</span>\\s*<time class="entry-time" datetime="\\d{4}-[^"]+Z">[^<]+</time>\\s*</p>`));
+        expect(text).to.match(new RegExp(`</header>\\s*<p class="task-overview-byline">\\s*<span>\\s*<span>Created by\\s*<a class="user-name" href="/ui/users/${owner}/tasks">owner</a></span>\\s*</span>\\s*<time class="entry-time" datetime="\\d{4}-[^"]+Z">[^<]+</time>\\s*</p>`));
       });
 
       it("links who made it to their tasks for an admin, not for others", async function(){
@@ -180,9 +180,9 @@ describe("GET /ui/tasks/:id", function(){
         await userManager.grant(scene_id, "other", "read");
         const {task_id} = await createTask({user_id: owner, scene_id});
         const as = async (username: string)=> (await request(this.server).get(`/ui/tasks/${task_id}`).set("Authorization", await bearer(username)).expect(200)).text;
-        expect(await as("admin")).to.match(new RegExp(`<span>Created by\\s*<b><a href="/ui/users/${owner}/tasks">owner</a></b></span>`));
+        expect(await as("admin")).to.match(new RegExp(`<span>Created by\\s*<a class="user-name" href="/ui/users/${owner}/tasks">owner</a></span>`));
         const other = await as("other");
-        expect(other).to.match(/<span>Created by\s*<b>owner<\/b><\/span>/);
+        expect(other).to.match(/<span>Created by\s*<span class="user-name">owner<\/span><\/span>/);
         expect(other).not.to.include(`href="/ui/users/${owner}/tasks"`);
       });
 
@@ -200,7 +200,7 @@ describe("GET /ui/tasks/:id", function(){
         expect(english).to.include(`href="/ui/tasks/${task_id}/data#output"`);
         const french = await page(this.server, `/ui/tasks/${task_id}`, "fr");
         expect(french).to.include(`<span class="task-status task-status-large status-error">Erreur</span>`);
-        expect(french).to.match(/<span>Créée par\s*<b><a [^>]*>owner<\/a><\/b><\/span>/);
+        expect(french).to.match(/<span>Créée par\s*<a class="user-name" [^>]*>owner<\/a><\/span>/);
         expect(french).to.include(`<p class="task-overview-reason text-error">Requête incorrecte</p>`);
       });
 
@@ -253,7 +253,7 @@ describe("GET /ui/tasks/:id", function(){
         expect(text).to.include(`<h3 id="task-subtasks-heading">Subtasks</h3>`);
         expect(text).to.include(`<a class="link task-row-type" href="/ui/tasks/${child}">testTask</a>`);
         expect(text).to.include(`<span class="task-row-reason text-error">Child failed</span>`);
-        expect(text).to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+        expect(text).to.include(`<a class="user-name" href="/ui/users/${owner}/tasks">owner</a>`);
       });
 
       it("has what's under it in sight, all the way down", async function(){
