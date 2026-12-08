@@ -124,7 +124,6 @@ section, .section{
 
 
 
-
 .main-grid{
   display: grid;
 
@@ -220,8 +219,8 @@ section, .section{
         @include flush-row();
       }
     }
-    > h3 :first-child,
-    > nav > h3:first-child{
+    > h3:first-child,
+    > :first-child > h3:first-child{
       margin-block-start: 0;
     }
     @media screen and (min-width: 992px){
@@ -431,4 +430,54 @@ footer {
 
 [aria-expanded="true"] > .if-collapsed{
   display: none;
+}
+
+//What a <summary> says, depending on whether its <details> is open
+details:not([open]) > summary .if-expanded,
+details[open] > summary .if-collapsed{
+  display: none;
+}
+//A <details>' marker, in place of the browser's: a triangle that points at what its <summary> opens.
+//On the <summary>, or on what in it the marker goes before (see taskRow.hbs).
+//Outside of a <summary>, it keeps the room of one without showing it, for what's beside one to line up with it.
+//It's drawn rather than a "▸", so that it turns around its own middle: a glyph's box is its line's, not its ink's.
+//Its box sits on the baseline, as the glyph did
+.summary-marker::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 var(--summary-marker-width, 1.25rem);
+  width: var(--summary-marker-width, 1.25rem);
+  height: .5em;
+  transform-origin: .25em 50%;
+  transition: transform .15s, background-color .15s;
+}
+
+summary.summary-marker,
+summary:has(.summary-marker) {
+  list-style: none;
+  cursor: pointer;
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+summary.summary-marker::before,
+summary .summary-marker::before {
+  background: currentColor;
+  clip-path: polygon(0 0, .5em 50%, 0 100%);
+}
+
+details[open] > summary.summary-marker::before,
+details[open] > summary .summary-marker::before {
+  transform: rotate(90deg);
+}
+
+//A <summary> under what it opens (in a <details> laid out as a column): it points up to it when it's open
+summary.summary-marker-below {
+  order: 1;
+}
+
+details[open] > summary.summary-marker-below::before,
+details[open] > summary.summary-marker-below .summary-marker::before {
+  transform: rotate(-90deg);
 }

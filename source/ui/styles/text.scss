@@ -28,6 +28,28 @@
   color: #666;
 }
 
+//A user, wherever they're shown: their name, in bold.
+//One that links to them (their page, their tasks) is a navigation link: see links.scss
+.user-name {
+  font-weight: bold;
+}
+
+//An ID, or the number of a version: #12. The same wherever it's shown: in lists, titles, tables.
+//A link that is one (to what it's the ID of) is underlined on hover only
+.text-id {
+  color: var(--color-info);
+  font-weight: normal;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+a.text-id {
+  text-decoration: none;
+  &:where([href]:hover, [href]:focus-visible) {
+    color: var(--color-primary-light);
+    text-decoration: underline;
+  }
+}
+
 @mixin text-colors{
   &.text-info, &.text-success, &.text-warning, &.text-error, &.text-primary{
     @content;

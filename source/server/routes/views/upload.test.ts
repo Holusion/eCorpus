@@ -105,7 +105,7 @@ describe("GET /ui/upload", function() {
     //How many, then each, out of sight until they're asked for
     const details = /<details class="notifications-outcome">(.*?)<\/details>/s.exec(text)?.[1] ?? "";
     //The date at the end of its first line
-    expect(details).to.match(/<summary>\s*<span [^>]*class="notifications-text">2 scenes imported<\/span>\s*<time [^>]*>[^<]+<\/time>\s*<\/summary>/);
+    expect(details).to.match(/<summary class="summary-marker">\s*<span [^>]*class="notifications-text">2 scenes imported<\/span>\s*<time [^>]*>[^<]+<\/time>\s*<\/summary>/);
     const [created, update] = [...details.matchAll(/<li>(.*?)<\/li>/gs)].map(([, line])=> line);
     expect(created).to.contain(`>from-archive</a>`);
     expect(created).to.contain(`>Created</span>`);
@@ -123,7 +123,7 @@ describe("GET /ui/upload", function() {
     await started("extractScenesArchives", {status: "success", output: [{name: "alone-in-archive", action: "create"}]});
     const text = await page.call(this);
     expect(text).not.to.contain(`<details`);
-    expect(text).to.match(/<div class="notifications-outcome">\s*<span class="notifications-scene">\s*<span class="notifications-action">Created<\/span>\s*<a [^>]*href="\/ui\/scenes\/alone-in-archive">alone-in-archive<\/a>/);
+    expect(text).to.match(/<div class="notifications-outcome summary-marker">\s*<span class="notifications-scene">\s*<span class="notifications-action">Created<\/span>\s*<a [^>]*href="\/ui\/scenes\/alone-in-archive">alone-in-archive<\/a>/);
   });
 
   it("translates errors of failed upload tasks", async function() {

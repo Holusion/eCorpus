@@ -92,7 +92,7 @@ test("uploads a scene zip", async ({page, request})=>{
   await page.getByRole("button", {name: "buttons.uploadArchive"}).click();
 
 
-  const uploads = page.getByRole("region", {name: "titles.createdScenes"});
+  const uploads = page.getByRole("region", {name: "titles.createdScene"});
   await expect(uploads).toBeVisible();
   //Don't check for actual progress bar visibility because that could be too quick to register
   const link = uploads.getByRole("link", {name: name});
@@ -158,7 +158,7 @@ test("uploads a multi-scene zip", async ({page, request})=>{
   await btn.click();
 
 
-  const uploads = page.getByRole("region", {name: "titles.createdScenes"});
+  const uploads = page.getByRole("region", {name: "titles.createdScene"});
   //Its scenes are out of sight until they're asked for
   await uploads.getByText("notifications.upload.scenesImported").click();
   for (let name of names){

@@ -138,10 +138,8 @@
     top: 1rem;
   }
   .design-toc a{
-    text-decoration: none;
     padding: .25rem .5rem;
     border-left: 2px solid transparent;
-    color: var(--color-text);
     opacity: 0.8;
   }
   .design-toc a:hover{
@@ -387,9 +385,7 @@
       <code>/ui/tags/:tag</code> is the only view with an embed
       variant.
     </p>
-    <p>
-      <a href="/ui/design/embeds">Open the embed previews page →</a>
-    </p>
+    <a class="section-link" href="/ui/design/embeds">Open the embed previews page</a>
   </aside>
 </section>
 
@@ -426,7 +422,10 @@
     <code>var(--font-body)</code>. Helper text classes
     (<code>.text-muted</code>, <code>.text-primary</code>,
     <code>.text-success</code>, <code>.text-info</code>,
-    <code>.text-error</code>) recolor inline content. The
+    <code>.text-error</code>) recolor inline content. <code>.text-id</code> is an ID, or the number of a version:
+    <code>#12</code>, the same in lists, titles and tables; on an <code>&lt;a&gt;</code>, it's underlined on hover only.
+    <code>.user-name</code> is a user, wherever they're shown: in bold; on an <code>&lt;a&gt;</code> (to their page, their tasks),
+    a navigation link. The
     <code>&lt;small&gt;</code> placed as a direct sibling of a
     <code>.form-item</code> turns into the row's help text — see the Forms
     section below.
@@ -437,14 +436,132 @@
     <h3>H3 — Sub-section</h3>
     <h4>H4 — Block heading</h4>
     <h5>H5 — Inline heading</h5>
-    <p>Body copy. <a href="#">An inline link</a> sits in the body text colour.</p>
+    <p>Body copy. <a href="#">An inline link</a> sits in the body text colour (see Links, below).</p>
     <p>
       <span class="text-primary">primary</span> ·
       <span class="text-success">success</span> ·
       <span class="text-info">info</span> ·
       <span class="text-error">error</span> ·
-      <span class="text-muted">muted</span>
+      <span class="text-muted">muted</span> ·
+      <span class="text-id">#12</span> ·
+      <a class="text-id" href="#">#12</a> ·
+      <span class="user-name">alice</span> ·
+      <a class="user-name" href="#">alice</a>
     </p>
+  </div>
+</section>
+
+
+<section>
+  <h3>Links</h3>
+  <div class="design-note">
+    Three kinds of links, in <code>styles/links.scss</code>. Which one a link is depends on
+    <em>where it takes the reader</em>, not on how much it should stand out: for that, it's a
+    <code>.btn</code> (see Buttons).
+    <br>The first two are defaults: they only reach a <strong>bare</strong> <code>&lt;a&gt;</code>, one without a
+    <code>class</code>. A link with a class is a component (<code>.btn</code>, <code>.scene-card</code>,
+    <code>.nav-link</code>, <code>.tag-name</code>…) and styles itself: nothing to undo. Their rules are in
+    <code>:where()</code>, so a single class wins over them anyway.
+    <br>A text link that needs a class for its layout keeps the default with <code>.link</code>:
+    <code>&lt;a class="link task-row-type"&gt;</code>.
+    <br>On hover, links take the primary colours: <code>--color-primary-light</code>. That goes for the links
+    inside components too (card tools and titles, tags). The secondary colours are for buttons
+    (<code>.btn-secondary</code>) and selection.
+  </div>
+
+  <h4>Text link — <code>&lt;a&gt;</code></h4>
+  <div class="design-note">
+    The default. A link in running text: a paragraph, a table cell, a list of names, a help block's lead.
+    Text colour, underlined; on hover (or keyboard focus) a <code>--color-primary-light</code> background.
+    The footer's links are text links: they're in sentences.
+  </div>
+  <div class="demo-frame" data-label="text link">
+    <p>Scenes are stored with their <a href="#">full history</a>, and can be restored from the
+      <a href="#">history page</a>.</p>
+    <table class="list-table">
+      <tbody><tr><td><a href="#">alice</a></td><td><a href="#">alice@example.org</a></td></tr></tbody>
+    </table>
+  </div>
+
+  <h4>Navigation link — <code>nav &lt;a&gt;</code>, <code>.nav-group &lt;a&gt;</code>, <code>.entry-title &lt;a&gt;</code>, <code>a.user-name</code>, <code>.nav-link</code></h4>
+  <div class="design-note">
+    A link that <em>is</em> an entry of a menu or a list of places to go: the navbar, the toolbar's page menus,
+    the list of one's scenes on the home page, this page's table of contents, the names of entries of a list (see below). A user's name, wherever it is (see Typography).
+    Text colour, no underline; <code>--color-primary-light</code> text on hover.
+    A bare <code>&lt;a&gt;</code> gets it inside a <code>&lt;nav&gt;</code> or a <code>.nav-group</code> list;
+    <code>.nav-link</code> (made by the <code>navLink</code> helper) adds the icon, the padding and the
+    <code>.active</code> bar.
+    <br>Don't wrap a block in <code>&lt;nav&gt;</code> to get these colours: <code>nav</code> is also a flex
+    layout that makes the <code>.btn</code>s in it transparent. Use <code>&lt;ul class="nav-group"&gt;</code>.
+  </div>
+  <div class="demo-split">
+    <div class="demo-frame" data-label="nav-group">
+      <ul class="nav-group">
+        <li class="nav-line">
+          <a href="#">my-first-scene</a>
+          <a href="#" title="view"><ui-icon name="eye"></ui-icon></a>
+          <a href="#" title="edit"><ui-icon name="edit"></ui-icon></a>
+        </li>
+        <li class="nav-line">
+          <a href="#">another-scene</a>
+          <a href="#" title="view"><ui-icon name="eye"></ui-icon></a>
+          <a href="#" title="edit"><ui-icon name="edit"></ui-icon></a>
+        </li>
+      </ul>
+    </div>
+    <div class="demo-frame demo-narrow" data-label="nav-link">
+      <nav style="flex-direction: column;">
+        <a class="nav-link active" href="#"><ui-icon name="layout-panel-left"></ui-icon> <span>active</span></a>
+        <a class="nav-link" href="#"><ui-icon name="globe"></ui-icon> <span>other page</span></a>
+      </nav>
+    </div>
+  </div>
+
+  <h4>"More" link — <code>a.section-link</code></h4>
+  <div class="design-note">
+    Leads to the page of which a block only shows a part — "show all", "all collections", "search scenes" —
+    or to the documentation that tells more about it. It's the last thing in its block, alone on its line,
+    on the right. <code>--color-primary</code>, no underline; <code>--color-primary-light</code> and
+    underlined on hover. The arrow comes from the stylesheet (hidden from screen readers):
+    <strong>don't write <code>→</code> in the text</strong> or in the translation.
+    <br>The class goes on the <code>&lt;a&gt;</code> itself: no wrapper. It's a block that is as wide as its
+    text, pushed to the right by <code>margin-left: auto</code>, which works in a block, a flex column or a grid.
+  </div>
+  <div class="demo-frame" data-label="section-link">
+    <div class="list-grid">
+      <div style="background: var(--color-element); padding: .75rem; text-align: center;">scene 1</div>
+      <div style="background: var(--color-element); padding: .75rem; text-align: center;">scene 2</div>
+    </div>
+    <a class="section-link" href="#">search scenes</a>
+  </div>
+  <pre class="code-sample"><code>&lt;a class="section-link" href="/ui/tags/"&gt;\{{i18n "nav.tags"}}&lt;/a&gt;</code></pre>
+
+  <h4>In help blocks</h4>
+  <div class="design-note">
+    Not a kind of their own. A help block's lead is text: links in it are text links. The link that closes it,
+    to the documentation, is a "more" link.
+  </div>
+  <div class="demo-frame" data-label="help-block">
+    <aside class="help-block">
+      <ui-icon name="info"></ui-icon>
+      <div class="help-block-content">
+        <h4>Groups</h4>
+        <p>Give a group access to a scene, and every <a href="#">member of the group</a> gets it.</p>
+        <a class="section-link" href="#">Read the permissions documentation</a>
+      </div>
+    </aside>
+  </div>
+
+  <h4>Not to do</h4>
+  <div class="design-note">
+    <ul style="margin: 0; padding-left: 1.2rem;">
+      <li><code>.text-primary</code> on a link to make it stand out: it's a "more" link, or a button.</li>
+      <li><code>.btn.btn-transparent.btn-primary.btn-inline</code> for a "more" link: use <code>.section-link</code>.</li>
+      <li>A link as the whole of a card or a tile, without its own class: it would get a text link's underline
+        and background. Give it its class (<code>.scene-card</code>, <code>.tag-name</code>…).</li>
+      <li>A class on a text link, for its layout or for tests, without <code>.link</code>: it loses the
+        text link's hover.</li>
+    </ul>
   </div>
 </section>
 
@@ -452,38 +569,88 @@
 <section>
   <h3>Buttons</h3>
   <div class="design-note">
-    Every clickable that is not a text link should be a
-    <code>.btn</code>. Color variants:
-    <code>.btn-main</code> (primary CTA, secondary palette),
-    <code>.btn-primary</code> (gold accent),
-    <code>.btn-secondary</code>, <code>.btn-danger</code>,
-    <code>.btn-success</code>, <code>.btn-info</code>. Stack with
-    <code>.btn-outline</code> or <code>.btn-transparent</code> for
-    decreasing visual weight. Size modifiers: <code>.btn-small</code> (icon
-    actions in rows), <code>.btn-inline</code> (sits inside running text),
-    <code>.btn-pill</code> (rounded badge). <code>.btn-addon</code> drops
-    the min-width and background and is used immediately after an
-    <code>&lt;input&gt;</code> to glue a trailing action button to the
-    input's right edge.
+    Every clickable that is not a link in text is a <code>.btn</code>, in <code>styles/buttons.scss</code>.
+    Its <strong>colour says what it does</strong>, its <strong>shape where it is</strong>.
   </div>
 
-  <h4>Color variants</h4>
-  <div class="demo-frame" data-label="filled" >
+  <h4>Colour: what it does</h4>
+  <div class="design-note">
+    <ul style="margin: 0; padding-left: 1.2rem;">
+      <li><code>.btn-primary</code>: creates, submits, calls to action — what a form or a page is for.
+        Create, upload, sign in, authorize, add (+), rename, send.</li>
+      <li><code>.btn-secondary</code>: saves, searches — what's done again and again.
+        Save, search, apply, preview, download.</li>
+      <li>No colour: a link that looks like a button, or what dismisses.
+        Previous / next, a group to go to; cancel, close, deny, log out, copy.
+        On hover, the links' hover: <code>--color-primary-light</code>, dark text.</li>
+      <li><code>.btn-danger</code>: deletes, revokes, archives — what can't be undone, or not easily.</li>
+      <li><code>.btn-success</code>, <code>.btn-info</code>: a state more than an action (restoring an archive,
+        a value that's been changed in the administration).</li>
+    </ul>
+    One primary per form: what's beside it (cancel, close) has no colour.
+  </div>
+  <div class="demo-frame" data-label="colours">
     <div class="btn-grid">
-      <button class="btn">btn</button>
-      <button class="btn btn-main">btn-main</button>
-      <button class="btn btn-primary">btn-primary</button>
-      <button class="btn btn-secondary">btn-secondary</button>
-      <button class="btn btn-danger">btn-danger</button>
-      <button class="btn btn-success">btn-success</button>
-      <button class="btn btn-info">btn-info</button>
+      <button class="btn btn-primary">Create</button>
+      <button class="btn btn-secondary">Save</button>
+      <button class="btn">Cancel</button>
+      <button class="btn btn-danger">Delete</button>
+      <button class="btn btn-success">Restore</button>
+      <button class="btn btn-info">Modified</button>
       <button class="btn" disabled>disabled</button>
     </div>
+  </div>
+
+  <h4>Shape: where it is</h4>
+  <div class="design-note">
+    <ul style="margin: 0; padding-left: 1.2rem;">
+      <li><code>.btn</code>: a button of its own, with its text (and an icon before it): at least 100px wide.</li>
+      <li><code>.btn-icon</code>: only an icon, in a square around it. Beside a field (search, add) or in a row.
+        Its name is in its <code>aria-label</code> (and <code>title</code>).</li>
+      <li><code>.btn-small</code>, <code>.btn-inline</code>: in a row of a list or a table, in running text.
+        A small one that's only an icon (<code>.btn-small.btn-icon</code>) is as tall as the small buttons beside it.</li>
+      <li><code>.btn-addon</code>: inside its field, acting on its value (revealing a password, the navbar's search):
+        see Forms.</li>
+    </ul>
+    Searching is the same everywhere: <code>.btn.btn-secondary.btn-icon</code> right after its field.
+    Adding is <code>.btn.btn-primary.btn-icon</code>.
+  </div>
+  <div class="demo-frame" data-label="beside a field">
+    <form class="form-control" onsubmit="return false">
+      <div class="form-item">
+        <input type="search" aria-label="Search" placeholder="Search…">
+        <button type="submit" class="btn btn-secondary btn-icon" aria-label="Search" title="Search"><ui-icon name="search"></ui-icon></button>
+      </div>
+      <div class="form-item">
+        <input type="text" aria-label="New group" placeholder="New group">
+        <button type="submit" class="btn btn-primary btn-icon" aria-label="Add" title="Add"><ui-icon name="plus"></ui-icon></button>
+      </div>
+      <div class="form-group">
+        <button type="button" class="btn">Cancel</button>
+        <button type="submit" class="btn btn-primary"><ui-icon name="plus"></ui-icon> Create</button>
+      </div>
+    </form>
+  </div>
+  <div class="demo-frame" data-label="sizes" >
+    <div class="btn-grid">
+      <button class="btn">default</button>
+      <button class="btn btn-icon" aria-label="edit" title="edit"><ui-icon name="edit"></ui-icon></button>
+      <button class="btn btn-small">small</button>
+      <button class="btn btn-small btn-transparent btn-danger" aria-label="delete" title="delete">
+        <ui-icon name="trash"></ui-icon>
+      </button>
+      <span>Used like <button class="btn btn-inline btn-primary">this</button> in running text.</span>
+    </div>
+  </div>
+
+  <h4>Weight</h4>
+  <div class="design-note">
+    <code>.btn-outline</code> and <code>.btn-transparent</code> lighten a button, keeping its colour: the actions of
+    a row of a list (restore, view, delete), the navbar's buttons, the home page's calls to action.
   </div>
   <div class="demo-frame" data-label="outline" >
     <div class="btn-grid">
       <button class="btn btn-outline">btn-outline</button>
-      <button class="btn btn-outline btn-main">main</button>
       <button class="btn btn-outline btn-primary">primary</button>
       <button class="btn btn-outline btn-secondary">secondary</button>
       <button class="btn btn-outline btn-danger">danger</button>
@@ -496,19 +663,6 @@
       <button class="btn btn-transparent btn-primary">primary</button>
       <button class="btn btn-transparent btn-danger">danger</button>
       <button class="btn btn-transparent btn-info">info</button>
-    </div>
-  </div>
-
-  <h4>Sizes</h4>
-  <div class="demo-frame" data-label="sizes" >
-    <div class="btn-grid">
-      <button class="btn">default</button>
-      <button class="btn btn-small">small</button>
-      <button class="btn btn-small btn-transparent btn-danger">
-        <ui-icon name="trash"></ui-icon>
-      </button>
-      <button class="btn btn-inline btn-primary">inline</button>
-      <span>Used like <button class="btn btn-inline btn-primary">this</button> in running text.</span>
     </div>
   </div>
 
@@ -529,22 +683,15 @@
     </div>
   </div>
 
-  <h4>Buttons with icons</h4>
+  <h4>Not to do</h4>
   <div class="design-note">
-    Drop a <code>&lt;ui-icon name="…"&gt;</code> inside a
-    <code>.btn</code> for an icon-only or icon+label button. For destructive
-    icon actions in a row, combine <code>.btn-small</code> with
-    <code>.btn-transparent.btn-danger</code> and a
-    <code>title</code>/<code>aria-label</code>.
-  </div>
-  <div class="demo-frame" data-label="icon buttons">
-    <div class="btn-grid">
-      <button class="btn btn-main"><ui-icon name="plus"></ui-icon> Create</button>
-      <button class="btn btn-primary"><ui-icon name="save"></ui-icon> Save</button>
-      <button class="btn btn-outline btn-danger"><ui-icon name="trash"></ui-icon> Delete</button>
-      <button class="btn btn-small btn-transparent" title="edit"><ui-icon name="edit"></ui-icon></button>
-      <button class="btn btn-small btn-transparent btn-danger" aria-label="delete" title="delete"><ui-icon name="trash"></ui-icon></button>
-    </div>
+    <ul style="margin: 0; padding-left: 1.2rem;">
+      <li><code>.btn-main</code>: it's gone. <code>.btn-primary</code> or <code>.btn-secondary</code>, by what it does.</li>
+      <li>A colour to make a button stand out: it says what the button does.</li>
+      <li>A colour on cancel or close: they dismiss, they don't do anything.</li>
+      <li>Inline styles for a square button (<code>aspect-ratio</code>, <code>min-width</code>): <code>.btn-icon</code>.</li>
+      <li>An icon-only button without an <code>aria-label</code>.</li>
+    </ul>
   </div>
 </section>
 
@@ -578,7 +725,7 @@
       </div>
       <div class="form-group">
         <button type="reset" class="btn btn-outline">Reset</button>
-        <button type="submit" class="btn btn-main">Save</button>
+        <button type="submit" class="btn btn-secondary">Save</button>
       </div>
     </form>
   </div>
@@ -689,7 +836,7 @@
       </div>
       <div class="form-group">
         <button type="reset" class="btn btn-outline">Reset</button>
-        <button type="submit" class="btn btn-main">Save</button>
+        <button type="submit" class="btn btn-secondary">Save</button>
       </div>
     </form>
   {{/inline}}
@@ -759,14 +906,14 @@
     <code>&lt;input&gt;</code> inside a <code>.form-item</code> to glue a
     trailing action to the input. The button stretches the input row only
     — never down into the help-text gap — thanks to the
-    <code>--form-item-help-pad</code> CSS variable. Pattern used for
-    password reveal, "create group" plus-button, etc.
+    <code>--form-item-help-pad</code> CSS variable. For what acts on the field's own value: revealing a password,
+    clearing it. What submits the form (search, add) is beside the field: a <code>.btn-icon</code> (see Buttons).
   </div>
   <div class="demo-frame" data-label="addon button">
     <form class="form-control">
       <div class="form-item">
         <input type="text" placeholder="New group name" required>
-        <button type="submit" class="btn btn-main btn-addon"><ui-icon name="plus"></ui-icon></button>
+        <button type="button" class="btn btn-addon" title="Clear" aria-label="Clear" onclick="this.previousElementSibling.value=''"><ui-icon name="close"></ui-icon></button>
       </div>
       <div class="form-item">
         <label for="design-pwd">Password</label>
@@ -796,7 +943,7 @@
         Mine
         <input type="checkbox" checked>
       </label>
-      <button type="submit" class="btn btn-main">Apply</button>
+      <button type="submit" class="btn btn-secondary">Apply</button>
     </form>
   </div>
 </section>
@@ -919,7 +1066,7 @@
               <input type="text" id="design-loader-name" name="name" value="Answered in 3 seconds">
             </div>
             <div class="form-group">
-              <button type="submit" class="btn btn-main">Save</button>
+              <button type="submit" class="btn btn-secondary">Save</button>
             </div>
           </form>
         </submit-fragment>
@@ -963,6 +1110,53 @@
       ? new Promise((resolve) => setTimeout(() => resolve(new Response(null, { status: 204 })), 3000))
       : send(input, init);
   </script>
+</section>
+
+
+<section>
+  <h3>Lists of entries</h3>
+  <div class="design-note">
+    A scene's history and lists of tasks, in <code>styles/entries.scss</code>. An entry says what it is, by name, with its
+    ID (<code>.text-id</code>); then, on a line of its own (<code>.entry-meta</code>), who did it and when
+    (<code>.entry-time</code>, on the right: dates read down a list are compared at a glance). What can be done with it is over to the right (<code>.entry-actions</code>).
+    <br>One that has others under it is a <code>&lt;details&gt;</code>: its <code>&lt;summary&gt;</code> is the
+    <code>.entry-summary</code>, with its marker (<code>.summary-marker</code>) in a column of its own. One that hasn't is a
+    <code>&lt;div class="entry-summary summary-marker"&gt;</code>, which keeps the marker's room: names all start in
+    the same place. The link of its name is a navigation link; the line under it is text, whose links are text links.
+    <br>Hovered, an entry's marker takes the hover colour (<code>--color-primary-light</code>); an open one also has a line in
+    that colour down the side of what's under it, from under the tip of its marker, to show how far it goes. Only the entry
+    under the pointer, not those it's under.
+    <br>What a list has of its own is an extension, in its page: the history's line over the hovered entry, where restoring would cut;
+    the status of a task in front of its type; the history's
+    restore buttons.
+  </div>
+  <div class="demo-frame" data-label="entry-list">
+    <ul class="entry-list">
+      <li class="entry">
+        <details open>
+          <summary class="entry-summary summary-marker">
+            <span class="entry-title"><a class="link" href="#">createSceneFromFiles</a> <small class="text-id">#41</small></span>
+            <span class="entry-meta"><i>by</i> <a class="user-name" href="#">alice</a> <time class="entry-time">12/4/2026, 4:49:08 PM</time></span>
+          </summary>
+          <ul class="entry-list">
+            <li class="entry">
+              <div class="entry-summary summary-marker">
+                <span class="entry-title"><a class="link" href="#">parseUserUpload</a> <small class="text-id">#42</small></span>
+                <span class="entry-meta"><i>by</i> <a class="user-name" href="#">alice</a> <time class="entry-time">12/4/2026, 4:49:09 PM</time></span>
+              </div>
+            </li>
+          </ul>
+        </details>
+      </li>
+      <li class="entry">
+        <div class="entry-summary summary-marker">
+          <span class="entry-title">scene.svx.json <small class="text-id">#4</small></span>
+          <span class="entry-meta"><span class="text-warning">Modified</span> <i>by</i> <span class="user-name">bob</span> <time class="entry-time">12/3/2026, 10:12:45 AM</time></span>
+          <span class="entry-actions"><a class="btn btn-small btn-transparent btn-inline" href="#" title="view"><ui-icon name="eye"></ui-icon></a></span>
+        </div>
+      </li>
+    </ul>
+  </div>
 </section>
 
 

@@ -2,7 +2,7 @@
 <div style="margin-bottom: 1.5rem; display: flex; flex-direction: row; justify-content: space-between; flex-wrap: wrap; align-items: end;">
   <h2>{{i18n "titles.userManager"}}</h2>
   {{#if (test @root.user.level "==" "admin")}}
-    <button class="btn btn-main" aria-label="{{i18n "labels.createUser"}}" onclick="document.querySelector('#create-user-modal').showModal()">
+    <button class="btn btn-primary" aria-label="{{i18n "labels.createUser"}}" onclick="document.querySelector('#create-user-modal').showModal()">
       <ui-icon name="plus"></ui-icon>
       {{i18n "buttons.create"}}
     </button>
@@ -13,7 +13,7 @@
   <div class="form-item">
     <input class="search-box-input" type="search" name="match" id="user-search" aria-label="{{i18n "titles.search"}}" placeholder="{{i18n "labels.searchUserPlaceholder"}}"
       value="{{params.match}}">
-    <button class="btn btn-main" style="margin-top:0" type="submit" aria-label="{{i18n "titles.search"}}"><ui-icon
+    <button class="btn btn-secondary btn-icon" type="submit" aria-label="{{i18n "titles.search"}}" title="{{i18n "titles.search"}}"><ui-icon
         name="search"></ui-icon></button>
   </div>
 </form>
@@ -153,7 +153,7 @@
       <input type="checkbox" name="send_onboarding" id="send_onboarding" value="on">
     </div>
     <div class="form-item" style="margin-top: 15px">
-      <input class="btn" type="submit" value="{{i18n "buttons.submit"}}" >
+      <input class="btn btn-primary" type="submit" value="{{i18n "buttons.submit"}}" >
     </div>
   </form>
 </dialog>

@@ -1,16 +1,14 @@
 {{!-- What a task was given, and what came out of it, whole: what its logs show on one line each.
-  Each starts with its first lines, and shows the rest when asked (see tasks.scss). --}}
+  What's long starts with its first lines, and shows the rest when asked (see tasks.scss). --}}
 {{#*inline "dataBlock"}}
-  <div class="task-data-block{{#if long}} task-data-long{{/if}}">
+  {{#if long}}
+    <details class="task-data-block">
+      <summary class="summary-marker summary-marker-below"><span class="if-collapsed">{{i18n "labels.showAll"}}</span><span class="if-expanded">{{i18n "labels.showLess"}}</span></summary>
+      <pre class="task-data-box">{{text}}</pre>
+    </details>
+  {{else}}
     <pre class="task-data-box">{{text}}</pre>
-    {{#if long}}
-      <label class="task-data-toggle">
-        <input type="checkbox" class="visually-hidden">
-        <span class="task-data-show-all">{{i18n "labels.showAll"}}</span>
-        <span class="task-data-show-less">{{i18n "labels.showLess"}}</span>
-      </label>
-    {{/if}}
-  </div>
+  {{/if}}
 {{/inline}}
 
 <header class="task-overview-header">
@@ -22,7 +20,7 @@
 </header>
 
 <section class="task-data-actions">
-  <a class="btn btn-outline btn-secondary" href="/tasks/{{root.task_id}}/artifact" download="task-{{root.task_id}}.zip">
+  <a class="btn btn-secondary" href="/tasks/{{root.task_id}}/artifact" download="task-{{root.task_id}}.zip">
     {{i18n "buttons.getTaskArtifacts"}}
   </a>
 </section>

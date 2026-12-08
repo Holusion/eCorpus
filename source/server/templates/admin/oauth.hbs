@@ -1,6 +1,6 @@
 <div style="margin-bottom: 1.5rem; display: flex; flex-direction: row; justify-content: space-between; flex-wrap: wrap; align-items: end; gap: 1rem;">
   <h2>{{i18n "titles.oauthClients"}}</h2>
-  <button class="btn btn-main" aria-label="{{i18n "labels.createClient"}}" onclick="document.querySelector('#create-client-modal').showModal()">
+  <button class="btn btn-primary" aria-label="{{i18n "labels.createClient"}}" onclick="document.querySelector('#create-client-modal').showModal()">
     <ui-icon name="plus"></ui-icon>
     {{i18n "labels.createClient"}}
   </button>
@@ -72,7 +72,7 @@
       <input type="checkbox" name="confidential" id="client-confidential" checked>
     </div>
     <div class="form-item" style="margin-top: 15px">
-      <input class="btn" type="submit" value="{{i18n "buttons.create"}}">
+      <input class="btn btn-primary" type="submit" value="{{i18n "buttons.create"}}">
     </div>
     <div class="form-item"><span id="clientcreate-error" role="alert" class="submit-error" style="color:var(--color-error); text-align:center;"></span></div>
   </form>
@@ -97,7 +97,7 @@
       </div>
     </div>
     <div class="form-item" style="margin-top: 15px; justify-content: end;">
-      <button type="button" class="btn btn-main" id="close-secret-modal">{{i18n "labels.close"}}</button>
+      <button type="button" class="btn" id="close-secret-modal">{{i18n "labels.close"}}</button>
     </div>
   </div>
 </dialog>

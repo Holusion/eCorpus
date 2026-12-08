@@ -1,15 +1,16 @@
-<li aria-labelledby="task-{{task_id}}-title task-{{task_id}}-details task-{{task_id}}-status">
+{{!-- A task, as an entry of a list (see entries.scss), with what's under it --}}
+<li class="entry" aria-labelledby="task-{{task_id}}-title task-{{task_id}}-details task-{{task_id}}-status">
   {{#if children.length}}
     {{!-- Collapsed, unless the page has them open (see the overview of a task) --}}
     <details{{#if @root.openTaskRows}} open{{/if}}>
-      <summary>{{> taskRowContent }}</summary>
-      <ul class="task-rows">
+      <summary class="entry-summary summary-marker">{{> taskRowContent }}</summary>
+      <ul class="entry-list">
         {{#each children}}
           {{> taskRow }}
         {{/each}}
       </ul>
     </details>
   {{else}}
-    {{> taskRowContent }}
+    <div class="entry-summary summary-marker">{{> taskRowContent }}</div>
   {{/if}}
 </li>

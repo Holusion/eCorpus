@@ -9,25 +9,33 @@
 <p class="task-overview-byline">
   <span>
     {{#if root.parent}}
-      <span>{{i18n "labels.childOf"}} <a href="/ui/tasks/{{root.parent}}">#{{root.parent}}</a>.</span>
+      <span>{{i18n "labels.childOf"}} <a class="text-id" href="/ui/tasks/{{root.parent}}">#{{root.parent}}</a>.</span>
     {{/if}}
     {{!-- The owner links to their tasks for whoever can see them: themselves and admins --}}
     {{#if root.owner}}<span>{{i18n "labels.createdBy"}}
-      {{#if (test (userLevel @root.user.level "admin") "||" (test root.user_id "==" @root.user.uid))}}<a href="/ui/users/{{root.user_id}}/tasks">{{root.owner}}</a>{{else}}{{root.owner}}{{/if}}</span>{{/if}}
+      {{#if (test (userLevel @root.user.level "admin") "||" (test root.user_id "==" @root.user.uid))}}<a class="user-name" href="/ui/users/{{root.user_id}}/tasks">{{root.owner}}</a>{{else}}<span class="user-name">{{root.owner}}</span>{{/if}}</span>{{/if}}
   </span>
-  <time datetime="{{dateString root.ctime "iso"}}">{{dateString root.ctime}}</time>
+  {{!-- As lists of tasks show it (see entries.scss) --}}
+  <time class="entry-time" datetime="{{dateString root.ctime "iso"}}">{{dateString root.ctime}}</time>
 </p>
 
 
-{{#if scenes.length}}
-  <section aria-labelledby="task-scenes-heading">
-    <h3 id="task-scenes-heading">{{i18n "titles.createdScenes"}}</h3>
-    {{!-- As search results show them --}}
-    <div class="list-items">
-      {{#each scenes}}
-        {{> sceneCard }}
-      {{/each}}
-    </div>
+{{!-- What it made: its scenes, then what else it says it did --}}
+{{#if (test scenes.length "||" messages.length)}}
+  <section{{#if scenes.length}} aria-labelledby="task-scenes-heading"{{/if}}>
+    {{#if scenes.length}}
+      <h3 id="task-scenes-heading">{{i18n "titles.createdScene" count=scenes.length}}</h3>
+      {{!-- As search results show them --}}
+      <div class="list-items">
+        {{#each scenes}}
+          {{> sceneCard }}
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#each messages}}
+      <p class="task-overview-message">{{text}}</p>
+    {{/each}}
   </section>
 {{/if}}
 
@@ -47,25 +55,15 @@
 {{/if}}
 
 
-{{#if messages }}
-  <section>
-    {{#each messages}}
-      <p class="task-overview-message">{{text}}</p>
-    {{/each}}
-  </section>
-{{/if}}
-
 {{#if (test root.status "==" "error")}}
-  <p style="text-align: right; margin-top: .5rem;">
-    <a class="btn btn-transparent btn-primary btn-inline" href="/ui/tasks/{{root.task_id}}/data#output">{{i18n "labels.seeTaskData"}} →</a>
-  </p>
+  <a class="section-link" href="/ui/tasks/{{root.task_id}}/data#output">{{i18n "labels.seeTaskData"}}</a>
 {{/if}}
 
 
 {{#if root.children.length}}
   <section aria-labelledby="task-subtasks-heading">
     <h3 id="task-subtasks-heading">{{i18n "titles.subtasks"}}</h3>
-    <ul class="task-rows">
+    <ul class="entry-list">
       {{#each root.children}}
         {{> taskRow }}
       {{/each}}

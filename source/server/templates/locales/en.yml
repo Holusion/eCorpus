@@ -328,7 +328,8 @@ titles:
   modifiedToday: Scenes modified today
   buildRef: Current version
   uiGuidelines: UI guidelines
-  createdScenes: Created scenes
+  createdScene_one: Created scene
+  createdScene_other: Created scenes
   myTasks: My tasks
   taskTree: Task tree
   logs: Logs
@@ -405,7 +406,7 @@ leads:
   noMetaAvailable: >
     No metadata could be extracted from this scene.
   historyEdition: |
-    This is the scene's history of changes, aggregated by day. Unfold the groups with the <span class="text-primary">+</span> icons to get more details.
+    This is the scene's history of changes, aggregated by day. Unfold the groups with the <span aria-hidden="true">▸</span> arrows to get more details.
     Click on <code class="text-primary">restore to</code> to add a set of changes that will set the scene's content to what it was at this point.
     No history entry will be deleted in this operation : changes will only be appended.
   canNotChangeSelfAccess: >
@@ -455,7 +456,8 @@ ui:
   modified: Modified
   deleted: Deleted
 info:
-  changeDay: "Changes on {{date}}"
+  changeDay_one: "{{count}} change on {{date}}"
+  changeDay_other: "{{count}} changes on {{date}}"
   restoreTo: "Restore to {{point}}"
   viewAtThisPoint: View scene at this point
   showDetails: show details

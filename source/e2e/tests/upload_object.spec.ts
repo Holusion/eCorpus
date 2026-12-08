@@ -80,7 +80,7 @@ test("uploads and rename a glb", async ({ page, request }) => {
   await f.getByRole("checkbox", { name: "labels.optimizeModel", exact: false }).uncheck();
   await page.getByRole("button", { name: "buttons.uploadScene" }).click();
 
-  const uploads = page.getByRole("region", { name: "titles.createdScenes" });
+  const uploads = page.getByRole("region", { name: "titles.createdScene" });
   await expect(uploads).toBeVisible({ timeout: 10000 });
   //Don't check for actual progress bar visibility because that could be too quick to register
   const link = uploads.getByRole("link", { name: name });
@@ -117,7 +117,7 @@ test("uploads and rename a glb (force FR)", async ({ page, request }) => {
   await expect(page.getByRole("listitem").getByText("✓")).toBeVisible();
 
   const f = page.getByRole("form", { name: "titles.createOrUpdateScene" });
-  const uploads = page.getByRole("region", { name: "titles.createdScenes" });
+  const uploads = page.getByRole("region", { name: "titles.createdScene" });
 
   await expect(f).toBeVisible();
   //What was started before, and hasn't been read, may be there
@@ -194,7 +194,7 @@ test("upload many glb", async ({ page, request }) => {
   //Submit
   await btn.click();
 
-  const uploads = page.getByRole("region", { name: "titles.createdScenes" });
+  const uploads = page.getByRole("region", { name: "titles.createdScene" });
   await expect(uploads).toBeVisible();
   const link = uploads.getByRole("link", { name: name });
   await link.click();
@@ -305,7 +305,7 @@ test("uploads an obj with mtl and texture", async ({ page, request }) => {
   await f.getByRole("textbox", { name: "labels.sceneName" }).fill(name);
   await page.getByRole("button", { name: "buttons.uploadScene" }).click();
 
-  const uploads = page.getByRole("region", { name: "titles.createdScenes" });
+  const uploads = page.getByRole("region", { name: "titles.createdScene" });
   await expect(uploads).toBeVisible();
   //Don't check for actual progress bar visibility because that could be too quick to register
   const link = uploads.getByRole("link", { name: name });
@@ -462,7 +462,7 @@ test("uploads and optimize a glb", async ({ page, request }) => {
 
   await page.getByRole("button", { name: "buttons.uploadScene" }).click();
 
-  const uploads = page.getByRole("region", { name: "titles.createdScenes" });
+  const uploads = page.getByRole("region", { name: "titles.createdScene" });
   await expect(uploads).toBeVisible({ timeout: 50000 });
   //Don't check for actual progress bar visibility because that could be too quick to register
   const link = uploads.getByRole("link", { name: name });

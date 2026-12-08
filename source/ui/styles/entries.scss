@@ -1,0 +1,105 @@
+/**
+ * Lists of entries: a scene's history (scene/history.hbs), lists of tasks (partials/taskRow.hbs).
+ * An entry is what it is, by name, with its ID (.text-id), then a line that says who did it, and when on the right.
+ * What can be done with it is over to the right, in .entry-actions.
+ *
+ * One that has others under it opens them: a <details>, whose <summary> is that entry, with its marker in front.
+ * One that hasn't keeps the room of the marker (.summary-marker, see layout.scss): the names of a list all start in the same place.
+ *
+ *   <ul class="entry-list">
+ *     <li class="entry">
+ *       <details>
+ *         <summary class="entry-summary summary-marker">
+ *           <span class="entry-title">name <small class="text-id">#12</small></span>
+ *           <span class="entry-meta"><i>by</i> <b>someone</b> <time class="entry-time">…</time></span>
+ *         </summary>
+ *         <ul class="entry-list">…</ul>
+ *       </details>
+ *     </li>
+ *     <li class="entry"><div class="entry-summary summary-marker">…</div></li>
+ *   </ul>
+ *
+ * The link of its name is a navigation link, those of the line under it are text links (see links.scss).
+ */
+.entry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+
+  //Under an entry: their markers under its name.
+  //With a line down their side when it's hovered, from under the tip of its marker (.5em wide, pointing down)
+  .entry-list {
+    --entry-line: 2px;
+    margin-left: calc(.25em - var(--entry-line) / 2);
+    padding: .25rem 0 .25rem calc(var(--summary-marker-width, 1.25rem) - .25em - var(--entry-line) / 2);
+    border-left: var(--entry-line) solid transparent;
+    transition: border-color .15s;
+    gap: .15rem;
+  }
+}
+
+.entry {
+  position: relative;
+  padding: .25rem .25rem .25rem 0;
+}
+
+//The one that's hovered, not the entry it's under too: its marker in the color of what's hovered,
+//and when it's open, the line down the side of what's under it, to see how far it goes.
+//The history also marks where restoring it would cut (see scene/history.hbs)
+.entry:hover:not(:has(.entry:hover)) {
+  > details > .summary-marker::before {
+    background: var(--color-primary-light);
+  }
+
+  > details[open] > .entry-list {
+    border-left-color: var(--color-primary-light);
+  }
+}
+
+//Its marker in a column of its own: each line after the first starts where its name does
+.entry-summary {
+  display: grid;
+  grid-template-columns: var(--summary-marker-width, 1.25rem) minmax(0, 1fr);
+  align-items: baseline;
+
+  > * {
+    grid-column: 2;
+  }
+}
+
+.entry-title {
+  font-size: 1.05em;
+  overflow-wrap: anywhere;
+}
+
+//Its date over to the right, where they're read down the list and compared at a glance:
+//under the rest when they don't fit on one line
+.entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: .3em;
+  opacity: .85;
+  font-size: .9em;
+}
+
+.entry-time {
+  margin-left: auto;
+  padding-left: .5rem;
+  font-family: var(--font-mono, monospace);
+  font-size: 90%;
+  opacity: .75;
+  white-space: nowrap;
+}
+
+.entry-actions {
+  position: absolute;
+  top: .25rem;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+}

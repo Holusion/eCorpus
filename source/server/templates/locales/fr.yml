@@ -336,7 +336,8 @@ titles:
   buildRef: Version actuelle
   uiGuidelines: Charte graphique
   myTasks: Mes tâches
-  createdScenes: Scènes créées
+  createdScene_one: Scène créée
+  createdScene_other: Scènes créées
   taskTree: Arbre des tâches
   logs: Journaux
   config: Paramètres
@@ -421,7 +422,7 @@ leads:
   noMetaAvailable: >
     Aucune métadonnée n'a pu être extraite de cette scène
   historyEdition: |
-    Ci-après, l'historique des modifications de la scène, groupées par jour. Dépliez les groupe à l'aide des icones <span class="text-primary">+</span> pour obtenir le détail.
+    Ci-après, l'historique des modifications de la scène, groupées par jour. Dépliez les groupes à l'aide des flèches <span aria-hidden="true">▸</span> pour obtenir le détail.
     Cliquer sur <code class="text-primary">restaurer à</code> ne supprimera pas les changements : de nouvelles entrées seront ajoutées à la date présente pour restaurer la scène dans l'état ou elle était à la date indiquée
   canNotChangeSelfAccess: >
     Vous ne pouvez pas changer vos propres droits d'accès à cette scène. Si nécessaire, demandez de l'aide à un administrateur
@@ -473,7 +474,8 @@ ui:
   modified: Modifié
   deleted: Supprimé
 info:
-  changeDay: "Modifications du {{date}}"
+  changeDay_one: "{{count}} modification le {{date}}"
+  changeDay_other: "{{count}} modifications le {{date}}"
   restoreTo: "Restaurer à {{point}}"
   viewAtThisPoint: Voir la scène à ce moment
   showDetails: voir le détail

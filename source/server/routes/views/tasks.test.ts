@@ -54,24 +54,24 @@ describe("Lists of tasks in the UI", function(){
     it("links the owner of a task to their tasks", async function(){
       await task();
       const {text} = await page(this.server, url, {as: "admin"});
-      expect(text).to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+      expect(text).to.include(`<a class="user-name" href="/ui/users/${owner}/tasks">owner</a>`);
     });
 
     it("keeps the filters on type and status on that link", async function(){
       await task({status: "error", type: "some task"});
       const filtered = async (query: string)=> (await page(this.server, `${url}?${query}`, {as: "admin"})).text;
       expect(await filtered(`type=${encodeURIComponent("some task")}&status=error`))
-        .to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks?type=some%20task&amp;status=error">owner</a>`);
+        .to.include(`<a class="user-name" href="/ui/users/${owner}/tasks?type=some%20task&amp;status=error">owner</a>`);
       expect(await filtered(`type=${encodeURIComponent("some task")}`))
-        .to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks?type=some%20task">owner</a>`);
+        .to.include(`<a class="user-name" href="/ui/users/${owner}/tasks?type=some%20task">owner</a>`);
       expect(await filtered(`status=error`))
-        .to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks?status=error">owner</a>`);
+        .to.include(`<a class="user-name" href="/ui/users/${owner}/tasks?status=error">owner</a>`);
     });
 
     it("leaves out a status that doesn't filter anything", async function(){
       await task();
       const {text} = await page(this.server, `${url}?status=all`, {as: "admin"});
-      expect(text).to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+      expect(text).to.include(`<a class="user-name" href="/ui/users/${owner}/tasks">owner</a>`);
     });
 
     it("is only for admins", async function(){
@@ -87,7 +87,7 @@ describe("Lists of tasks in the UI", function(){
 
     /** The markup of what's displayed for a task, without what's under it */
     const rowOf = (text: string, task_id: number)=>{
-      const row = text.match(/<div class="task-row">.*?<\/time>\s*<\/small>\s*<\/div>\s*<\/div>/gs)?.find(r=> r.includes(`id="task-${task_id}-details"`));
+      const row = text.match(/<span class="entry-title">.*?<\/time>\s*<\/span>/gs)?.find(r=> r.includes(`id="task-${task_id}-details"`));
       expect(row, `row of task #${task_id}`).to.be.a("string");
       return row!;
     };
@@ -145,8 +145,8 @@ describe("Lists of tasks in the UI", function(){
 
     describe("pages", function(){
       const unescape = (href?: string)=> href?.replace(/&#x3D;/g, "=").replace(/&amp;/g, "&");
-      const next = (text: string)=> unescape(text.match(/<a class="btn btn-main"\s*id="search-next" href="([^"]*)"/)?.[1]);
-      const previous = (text: string)=> unescape(text.match(/<a class="btn btn-main" id="search-previous" href="([^"]*)"/)?.[1]);
+      const next = (text: string)=> unescape(text.match(/<a [^>]*id="search-next" href="([^"]*)"/)?.[1]);
+      const previous = (text: string)=> unescape(text.match(/<a [^>]*id="search-previous" href="([^"]*)"/)?.[1]);
 
       it("have no pager when everything fits in one", async function(){
         await task();
@@ -209,7 +209,7 @@ describe("Lists of tasks in the UI", function(){
       it("show the type of a task, and how to get to it", async function(){
         const id = await task();
         const {text} = await page(this.server, url);
-        expect(rowOf(text, id)).to.include(`<a class="task-row-type" ${link(id)}>testTask</a>`);
+        expect(rowOf(text, id)).to.include(`<a class="link task-row-type" ${link(id)}>testTask</a>`);
       });
 
       it("say what scene it's on, when it has one", async function(){
@@ -217,16 +217,16 @@ describe("Lists of tasks in the UI", function(){
         const id = await task({scene_id});
         const none = await task();
         const {text} = await page(this.server, url);
-        expect(rowOf(text, id)).to.match(/>testTask<\/a>\s*<span class="task-row-scene">on ‹<a href="\/ui\/scenes\/foo">foo<\/a>›<\/span>/);
+        expect(rowOf(text, id)).to.match(/<span class="entry-meta" id="task-\d+-details">\s*<span class="task-row-scene">on <a href="\/ui\/scenes\/foo">foo<\/a><\/span>/);
         expect(rowOf(text, none)).not.to.include("/ui/scenes/");
-        expect(rowOf(text, none)).not.to.include("‹");
+        expect(rowOf(text, none)).not.to.include("task-row-scene");
       });
 
       it("say so in the language of the page", async function(){
         const scene_id = await vfs.createScene("foo", owner);
         const id = await task({scene_id});
         const {text} = await page(this.server, `${url}?lang=fr`);
-        expect(rowOf(text, id)).to.include("sur ‹");
+        expect(rowOf(text, id)).to.include("sur <a");
       });
 
       it("escape what comes from a scene's name", async function(){
@@ -235,13 +235,14 @@ describe("Lists of tasks in the UI", function(){
         expect(text).not.to.include("<b>foo</b>");
       });
 
-      it("have their ID, linking to the task, then their owner and date on a last line", async function(){
+      it("have their ID after their type, then their owner and date on a last line", async function(){
         const id = await task();
-        const {text} = await page(this.server, url);
+        const {text} = await page(this.server, "/ui/admin/tasks", {as: "admin"});
         expect(rowOf(text, id)).to.match(new RegExp(
-          `</span>\\s*<small class="task-row-details" id="task-${id}-details">\\s*<a class="task-row-id" ${link(id)}>#${id}</a>`
-          +`\\s*&mdash;\\s*<[^>]+class="task-row-owner"[^>]*>owner</(a|span)>`
-          +`\\s*<time class="task-row-time" datetime="\\d{4}-[^"]+Z">[^<]*\\d[^<]*</time>\\s*</small>\\s*</div>\\s*</div>$`
+          `<a class="link task-row-type" ${link(id)}>testTask</a>\\s*<small class="text-id">#${id}</small>\\s*</span>\\s*</span>`
+          +`\\s*<span class="entry-meta" id="task-${id}-details">`
+          +`\\s*<i>by</i>\\s*<[^>]+class="user-name"[^>]*>owner</(a|span)>`
+          +`\\s*<time class="entry-time" datetime="\\d{4}-[^"]+Z">[^<]*\\d[^<]*</time>\\s*</span>$`
         ));
       });
 
@@ -251,8 +252,8 @@ describe("Lists of tasks in the UI", function(){
         const {text} = await page(this.server, url);
         expect(rowOf(text, failed)).to.match(new RegExp(
           `<span class="task-row-title" id="task-${failed}-title">.*?`
-          +`<span class="task-row-reason text-error">Task failed</span>\\s*</span>`
-          +`\\s*<small class="task-row-details"`, "s"
+          +`<span class="task-row-reason text-error">Task failed</span>\\s*</span>\\s*</span>`
+          +`\\s*<span class="entry-meta"`, "s"
         ));
         expect(rowOf(text, done)).not.to.include("task-row-reason");
       });
@@ -263,7 +264,7 @@ describe("Lists of tasks in the UI", function(){
         const {task_id: running} = await taskScheduler.create({type: "testTask", data: {}, user_id: owner, status: "running"});
         const {task_id: initializing} = await taskScheduler.create({type: "testTask", data: {}, user_id: owner, status: "initializing"});
         const {text} = await page(this.server, url);
-        const status = (id: number)=> rowOf(text, id).match(new RegExp(`^<div class="task-row">\\s*<span class="task-row-status" id="task-${id}-status" title="([a-z]+)">\\s*(.*?)\\s*<span class="visually-hidden">([a-z]+)</span>\\s*</span>\\s*<div class="task-row-content">`, "s"))?.slice(1);
+        const status = (id: number)=> rowOf(text, id).match(new RegExp(`^<span class="entry-title">\\s*<span class="task-row-status" id="task-${id}-status" title="([a-z]+)">\\s*(.*?)\\s*<span class="visually-hidden">([a-z]+)</span>\\s*</span>\\s*<span class="task-row-title"`, "s"))?.slice(1);
         expect(status(done)).to.deep.equal(["success", `<ui-icon class="text-success" name="check"></ui-icon>`, "success"]);
         expect(status(failed)).to.deep.equal(["error", `<ui-icon class="text-error" name="error"></ui-icon>`, "error"]);
         expect(status(running)).to.deep.equal(["running", `<cube-loader></cube-loader>`, "running"]);
@@ -277,21 +278,46 @@ describe("Lists of tasks in the UI", function(){
         expect((await page(this.server, url)).text).to.include(`<span class="task-row-reason text-error">Bad Request</span>`);
       });
 
-      it("link the owner to their tasks, but not on that list itself", async function(){
+      it("link the owner to their tasks, but don't name them on that list itself", async function(){
         const id = await task();
         expect(rowOf((await page(this.server, "/ui/admin/tasks", {as: "admin"})).text, id))
-          .to.include(`<a class="task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+          .to.include(`<a class="user-name" href="/ui/users/${owner}/tasks">owner</a>`);
         for(const as of ["owner", "admin"]){
           const row = rowOf((await page(this.server, url, {as})).text, id);
-          expect(row, as).to.include(`<span class="task-row-owner">owner</span>`);
-          expect(row, as).not.to.include(">owner</a>");
+          expect(row, as).not.to.include("user-name");
+          expect(row, as).not.to.include("<i>by</i>");
         }
+      });
+
+      it("name the owner of what's under a task on their list, when it's another", async function(){
+        const root = await task();
+        const child = await task({parent: root, user_id: other});
+        const {text} = await page(this.server, url, {as: "admin"});
+        expect(rowOf(text, root)).not.to.include("user-name");
+        expect(rowOf(text, child)).to.include(`<a class="user-name" href="/ui/users/${other}/tasks">other</a>`);
+      });
+
+      it("don't say what scene they're on, on the list of that scene's tasks", async function(){
+        const scene_id = await vfs.createScene("foo", owner);
+        const id = await task({scene_id});
+        const {text} = await page(this.server, "/ui/scenes/foo/tasks");
+        expect(rowOf(text, id)).not.to.include("task-row-scene");
+        //Its owner is still named
+        expect(rowOf(text, id)).to.include(`<a class="user-name" href="/ui/users/${owner}/tasks">owner</a>`);
+      });
+
+      it("say everything on the admin's list, even filtered", async function(){
+        const scene_id = await vfs.createScene("foo", owner);
+        const id = await task({scene_id});
+        const {text} = await page(this.server, "/ui/admin/tasks?type=testTask", {as: "admin"});
+        expect(rowOf(text, id)).to.include("task-row-scene");
+        expect(rowOf(text, id)).to.include("user-name");
       });
 
       it("are labelled by their title, details and status", async function(){
         const id = await task();
         const {text} = await page(this.server, url);
-        expect(text).to.include(`<li aria-labelledby="task-${id}-title task-${id}-details task-${id}-status">`);
+        expect(text).to.include(`<li class="entry" aria-labelledby="task-${id}-title task-${id}-details task-${id}-status">`);
         for(const part of ["title", "details", "status"]){
           expect(text.match(new RegExp(` id="task-${id}-${part}"`, "g")), part).to.have.length(1);
         }
@@ -305,7 +331,7 @@ describe("Lists of tasks in the UI", function(){
         const start = text.indexOf(`id="task-${id}-details"`);
         expect(start, `task #${id}`).to.be.above(-1);
         const details = text.lastIndexOf("<details", start);
-        const opened = text.indexOf('<ul class="task-rows">', start);
+        const opened = text.indexOf('<ul class="entry-list">', start);
         expect(details, `collapsible tree of #${id}`).to.be.above(-1);
         let depth = 1, i = opened + 1;
         const tag = /<(\/?)ul[ >]/g;
@@ -322,7 +348,7 @@ describe("Lists of tasks in the UI", function(){
         const root = await task();
         const child = await task({parent: root});
         const {text} = await page(this.server, url);
-        expect(text).to.match(/<details>\s*<summary>/);
+        expect(text).to.match(/<details>\s*<summary class="entry-summary summary-marker">/);
         expect(text).not.to.include("<details open");
         expect(under(text, root)).to.include(link(child));
       });
@@ -349,7 +375,7 @@ describe("Lists of tasks in the UI", function(){
         const root = await task();
         const child = await task({parent: root});
         const {text} = await page(this.server, url);
-        expect(text.match(new RegExp(`<a class="task-row-type" ${link(child)}`, "g"))).to.have.length(1);
+        expect(text.match(new RegExp(`<a class="link task-row-type" ${link(child)}`, "g"))).to.have.length(1);
       });
 
       it("keeps a task with nothing under it simple", async function(){
@@ -395,7 +421,7 @@ describe("Lists of tasks in the UI", function(){
         const failed = await task({parent: root, status: "error"});
         const {text} = await page(this.server, `${url}?status=error`);
         expect(text).to.include(link(failed));
-        expect(text).not.to.include(`<a class="task-row-type" ${link(root)}`);
+        expect(text).not.to.include(`<a class="link task-row-type" ${link(root)}`);
       });
 
       it("shows what's under a task that matches a filter, whatever it is", async function(){
@@ -410,7 +436,7 @@ describe("Lists of tasks in the UI", function(){
         const child = await task({parent: root, status: "error"});
         const {text} = await page(this.server, `${url}?status=error`);
         expect(under(text, root)).to.include(link(child));
-        expect(text.match(new RegExp(`<a class="task-row-type" ${link(child)}`, "g"))).to.have.length(1);
+        expect(text.match(new RegExp(`<a class="link task-row-type" ${link(child)}`, "g"))).to.have.length(1);
       });
 
       it("works with a filter on the type", async function(){
@@ -418,7 +444,7 @@ describe("Lists of tasks in the UI", function(){
         const other = await task({parent: root, type: "otherTask"});
         const {text} = await page(this.server, `${url}?type=otherTask`);
         expect(text).to.include(link(other));
-        expect(text).not.to.include(`<a class="task-row-type" ${link(root)}`);
+        expect(text).not.to.include(`<a class="link task-row-type" ${link(root)}`);
       });
 
       it("doesn't show the tasks of others", async function(){

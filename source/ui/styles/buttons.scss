@@ -13,10 +13,6 @@ button, input {
 }
 
 
-a{
-  color:var(--color-text);
-}
-
 
 .btn {
   --btn-color: var(--color-highlight2);
@@ -42,14 +38,23 @@ a{
     pointer-events: none;
   }
 
-  &:hover, &:focus {
+  // Kept after a click with :focus: only for the keyboard
+  &:hover, &:focus-visible {
     background-color: var(--btn-color-hover);
+    color: var(--btn-text-color-hover, var(--btn-text-color));
+  }
+
+  // Without a color variant: the hover of links (see links.scss).
+  // Not an addon: that's a part of its field.
+  &:not(.btn-primary, .btn-secondary, .btn-danger, .btn-success, .btn-info, .btn-addon) {
+    --btn-color-hover: var(--color-primary-light);
+    --btn-text-color-hover: var(--color-dark);
   }
 
   &[selected] {
     background-color: var(--color-primary);
 
-    &:hover, &:focus {
+    &:hover, &:focus-visible {
       background-color: var(--color-primary-light);
     }
   }
@@ -63,7 +68,7 @@ a{
     pointer-events: none;
     background-color: var(--color-highlight2);
     filter: saturate(0.6) grayscale(0.4);
-    // Further style changes are delegated to the different flavors of buttons: btn-main, etc...
+    // Further style changes are delegated to the different flavors of buttons: btn-secondary, etc...
   }
 
   // --- Addon modifier (must come before color variants so they can override --btn-color) ---
@@ -74,9 +79,21 @@ a{
     box-shadow: none !important;
   }
 
-  // --- Color variants ---
+  // --- Color variants: what it does (see "Buttons" in /ui/design) ---
 
-  &.btn-main {
+  // Creates, submits, calls to action: what a form or a page is for
+  &.btn-primary {
+    --btn-color: var(--color-primary);
+    --btn-text-color: var(--color-dark);
+    --btn-color-hover: var(--color-primary-light);
+
+    &:hover:not([disabled]) {
+      box-shadow: 2px 2px rgba(20, 20, 20, 0.3);
+    }
+  }
+
+  // Saves, searches: what's done again and again
+  &.btn-secondary {
     --btn-color: var(--color-secondary);
     --btn-color-hover: var(--color-secondary-light);
 
@@ -89,21 +106,7 @@ a{
     }
   }
 
-  &.btn-primary {
-    --btn-color: var(--color-primary);
-    --btn-text-color: var(--color-dark);
-    --btn-color-hover: var(--color-primary-light);
-
-    &:hover:not([disabled]) {
-      box-shadow: 2px 2px rgba(20, 20, 20, 0.3);
-    }
-  }
-
-  &.btn-secondary {
-    --btn-color: var(--color-secondary);
-    --btn-color-hover: var(--color-secondary-light);
-  }
-
+  // Deletes, revokes: what can't be undone, or not easily
   &.btn-danger {
     --btn-color: var(--color-error);
     --btn-color-hover: oklch(from var(--color-error) l calc(c * 0.9) h);
@@ -115,6 +118,7 @@ a{
     }
   }
 
+  // A state more than an action: restoring, what's been changed (see the administration)
   &.btn-success {
     --btn-color: var(--color-success);
   }
@@ -126,23 +130,29 @@ a{
 
   // --- Size variants ---
 
-  // Fits around its icon. Comes first so that other sizes apply to it too.
+  // Only an icon: a square around it, beside a field or in a row. Comes first so that other sizes apply to it too.
+  // Its name is in its aria-label (and title)
   &.btn-icon {
     min-width: auto;
+    aspect-ratio: 1;
     padding: .5rem;
-    .ui-icon{
-      display: block;
-    }
   }
 
   &.btn-small {
     padding: 0 4px;
     min-width: auto;
     border-radius: 4px;
+
+    // Only an icon: as tall as the small buttons beside it, whatever they say
+    &.btn-icon {
+      padding: 0;
+      align-self: stretch;
+    }
   }
 
   &.btn-pill {
     --btn-color-hover: var(--btn-color);
+    --btn-text-color-hover: var(--btn-text-color);
     padding: 0 .6em 0 .6em;
     line-height: calc(1.5em - 2px);
     min-width: auto;
@@ -160,9 +170,7 @@ a{
 
   &.btn-inline {
     display: inline;
-    height: 1.5em;
     padding: 0em .5em;
-    min-width: 0;
     border-radius: 4px;
   }
 
@@ -171,7 +179,7 @@ a{
     border: 1px solid var(--btn-color);
     color: var(--btn-color);
 
-    &:hover:not([disabled]) {
+    &:is(:hover, :focus-visible):not([disabled]) {
       background-color: var(--btn-color);
       color: var(--btn-text-color);
     }
@@ -189,7 +197,8 @@ a{
     color: var(--btn-color);
 
     // Without a color variant, it has no color worth deriving a hover from
-    &:not(.btn-main, .btn-primary, .btn-secondary, .btn-danger, .btn-success, .btn-info) {
+    &:not(.btn-primary, .btn-secondary, .btn-danger, .btn-success, .btn-info) {
+      --btn-color: var(--color-text);
       --btn-color-hover: var(--color-primary-light);
     }
 

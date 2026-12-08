@@ -79,7 +79,8 @@
     fill: none;
   }
 
-  &:hover {
+  // The colors of a navigation link (see links.scss), that it has a class doesn't change
+  &:hover, &:focus-visible {
     color: var(--color-primary-light);
   }
 
@@ -98,18 +99,18 @@
 
 .nav-group {
   padding: 0;
+  margin-bottom: 0;
+  > li {
+    list-style: none;
+  }
+
   .nav-line {
     display: flex;
     flex-direction: row;
     a {
       padding: 4px 8px;
-      
-      &:hover {
-        color: var(--color-primary-light);
-      }
     }
     > *:first-child {
-      text-decoration: none;
       flex: 1 1 auto;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -126,9 +127,6 @@
 .nav-text, .nav-text-list {
   align-self: center;
   padding: .3rem 1ch;
-  a:hover {
-    color: var(--color-secondary-light);
-  }
 }
 
 .nav-text-list {
@@ -300,6 +298,7 @@ nav, .navbar {
     box-sizing: border-box;
     // Fits within the bar, whatever's next to it
     height: calc(var(--nav-height) - 14px);
+    min-width: auto;
     margin: auto 0 auto 6px;
     padding: 0 5px;
     border-radius: 4px;
