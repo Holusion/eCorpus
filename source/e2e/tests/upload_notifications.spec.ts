@@ -34,7 +34,7 @@ async function createScene(page: Page, name: string) {
 }
 
 function uploadsOf(page: Page) {
-  return page.getByRole("region", { name: "titles.createdScenes" });
+  return page.getByRole("region", { name: "titles.createdScene" });
 }
 
 /** The line of a notification that has a link of that name: not the list of scenes in it */

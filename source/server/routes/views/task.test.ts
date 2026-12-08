@@ -209,16 +209,18 @@ describe("GET /ui/tasks/:id", function(){
         const {task_id} = await taskScheduler.create({type: "createSceneFromFiles", status: "running", data: {}, user_id: owner});
         await taskScheduler.releaseTask(task_id, scene_id);
         const text = await page(this.server, `/ui/tasks/${task_id}`);
-        expect(text).to.include(`<h3 id="task-scenes-heading">Created scenes</h3>`);
+        expect(text).to.include(`<h3 id="task-scenes-heading">Created scene</h3>`);
         //As search results show them
         expect(text).to.match(new RegExp(`<div class="list-items">\\s*<div id="scene-${scene_id}" class="scene-card">`));
         expect(text).to.include(`href="/ui/scenes/made-by-a-task/view"`);
         expect(text).to.include(`href="/ui/scenes/made-by-a-task/edit"`);
       });
 
-      it("doesn't show scenes when it made none", async function(){
+      it("doesn't show scenes when it made none, nor an empty section", async function(){
         const {task_id} = await createTask();
-        expect(await page(this.server, `/ui/tasks/${task_id}`)).not.to.include("task-scenes-heading");
+        const text = await page(this.server, `/ui/tasks/${task_id}`);
+        expect(text).not.to.include("task-scenes-heading");
+        expect(text).not.to.match(/<section[^>]*>\s*<\/section>/);
       });
 
       it("counts warnings, in the language of the page, with a link to the logs", async function(){

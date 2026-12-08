@@ -336,7 +336,8 @@ titles:
   buildRef: Version actuelle
   uiGuidelines: Charte graphique
   myTasks: Mes tâches
-  createdScenes: Scènes créées
+  createdScene_one: Scène créée
+  createdScene_other: Scènes créées
   taskTree: Arbre des tâches
   logs: Journaux
   config: Paramètres

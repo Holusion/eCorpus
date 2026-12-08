@@ -5,7 +5,7 @@
   {{!-- What's been started from here, until it's been read: drawn by the server, kept up to date by the browser (see activity/page.ts).
     Always there, so that what's started can show in it: hidden while it's empty. --}}
   <section class="container notifications-page" aria-labelledby="createdScenes-heading"{{#unless uploads.length}} hidden{{/unless}}>
-    <h3 id="createdScenes-heading">{{i18n "titles.createdScenes" }}</h3>
+    <h3 id="createdScenes-heading">{{i18n "titles.createdScene" count=uploads.length }}</h3>
     <ul class="notifications-list" data-notifications data-unread-only data-follow="{{uploadTasks}}">
       {{#each uploads}}
         {{> notification }}

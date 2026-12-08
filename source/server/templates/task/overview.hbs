@@ -20,15 +20,22 @@
 </p>
 
 
-{{#if scenes.length}}
-  <section aria-labelledby="task-scenes-heading">
-    <h3 id="task-scenes-heading">{{i18n "titles.createdScenes"}}</h3>
-    {{!-- As search results show them --}}
-    <div class="list-items">
-      {{#each scenes}}
-        {{> sceneCard }}
-      {{/each}}
-    </div>
+{{!-- What it made: its scenes, then what else it says it did --}}
+{{#if (test scenes.length "||" messages.length)}}
+  <section{{#if scenes.length}} aria-labelledby="task-scenes-heading"{{/if}}>
+    {{#if scenes.length}}
+      <h3 id="task-scenes-heading">{{i18n "titles.createdScene" count=scenes.length}}</h3>
+      {{!-- As search results show them --}}
+      <div class="list-items">
+        {{#each scenes}}
+          {{> sceneCard }}
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#each messages}}
+      <p class="task-overview-message">{{text}}</p>
+    {{/each}}
   </section>
 {{/if}}
 
@@ -47,14 +54,6 @@
   </section>
 {{/if}}
 
-
-{{#if messages }}
-  <section>
-    {{#each messages}}
-      <p class="task-overview-message">{{text}}</p>
-    {{/each}}
-  </section>
-{{/if}}
 
 {{#if (test root.status "==" "error")}}
   <a class="section-link" href="/ui/tasks/{{root.task_id}}/data#output">{{i18n "labels.seeTaskData"}}</a>

@@ -328,7 +328,8 @@ titles:
   modifiedToday: Scenes modified today
   buildRef: Current version
   uiGuidelines: UI guidelines
-  createdScenes: Created scenes
+  createdScene_one: Created scene
+  createdScene_other: Created scenes
   myTasks: My tasks
   taskTree: Task tree
   logs: Logs
