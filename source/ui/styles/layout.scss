@@ -449,7 +449,7 @@ details[open] > summary .if-collapsed{
   width: var(--summary-marker-width, 1.25rem);
   height: .5em;
   transform-origin: .25em 50%;
-  transition: transform .15s;
+  transition: transform .15s, background-color .15s;
 }
 
 summary.summary-marker,

@@ -86,7 +86,7 @@ describe("scene/history.hbs", function () {
       }],
     }];
     const html = await t.render("scene/history.hbs", makeContext({ canAdmin: true, days }));
-    expect(html).to.contain('class="history-bucket"');
+    expect(html).to.contain('class="history-bucket entry"');
     expect(html).to.contain('details class="history-bucket-details"');
     expect(html).to.contain('history-restore-form');
     // entries inside the bucket

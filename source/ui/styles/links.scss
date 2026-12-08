@@ -23,9 +23,11 @@
   }
 }
 
-// 2. Navigation link: a bare <a> in a navigation block, or that is a heading. The footer's are in sentences: text links.
+// 2. Navigation link: a bare <a> in a navigation block, or that is a heading, or the name of an entry of a list (see entries.scss).
+// The line under that name is text: its links are text links.
+// The footer's are in sentences: text links.
 // .nav-link (navbar, toolbar) has the same colors, and its own layout: see nav.scss.
-:where(nav:not(footer nav), .nav-group, h1, h2, h3, h4, h5, h6) :where(a:not([class]), a.link) {
+:where(nav:not(footer nav), .nav-group, .entry-title, h1, h2, h3, h4, h5, h6) :where(a:not([class]), a.link) {
   text-decoration: none;
 
   &:where([href]:hover, [href]:focus-visible) {

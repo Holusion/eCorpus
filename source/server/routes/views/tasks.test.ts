@@ -87,7 +87,7 @@ describe("Lists of tasks in the UI", function(){
 
     /** The markup of what's displayed for a task, without what's under it */
     const rowOf = (text: string, task_id: number)=>{
-      const row = text.match(/<div class="task-row">.*?<\/time>\s*<\/small>\s*<\/div>\s*<\/div>/gs)?.find(r=> r.includes(`id="task-${task_id}-details"`));
+      const row = text.match(/<span class="entry-title">.*?<\/time>\s*<\/span>/gs)?.find(r=> r.includes(`id="task-${task_id}-details"`));
       expect(row, `row of task #${task_id}`).to.be.a("string");
       return row!;
     };
@@ -217,16 +217,16 @@ describe("Lists of tasks in the UI", function(){
         const id = await task({scene_id});
         const none = await task();
         const {text} = await page(this.server, url);
-        expect(rowOf(text, id)).to.match(/>testTask<\/a>\s*<span class="task-row-scene">on ‹<a href="\/ui\/scenes\/foo">foo<\/a>›<\/span>/);
+        expect(rowOf(text, id)).to.match(/<span class="entry-meta" id="task-\d+-details">\s*<span class="task-row-scene">on <a href="\/ui\/scenes\/foo">foo<\/a><\/span>/);
         expect(rowOf(text, none)).not.to.include("/ui/scenes/");
-        expect(rowOf(text, none)).not.to.include("‹");
+        expect(rowOf(text, none)).not.to.include("task-row-scene");
       });
 
       it("say so in the language of the page", async function(){
         const scene_id = await vfs.createScene("foo", owner);
         const id = await task({scene_id});
         const {text} = await page(this.server, `${url}?lang=fr`);
-        expect(rowOf(text, id)).to.include("sur ‹");
+        expect(rowOf(text, id)).to.include("sur <a");
       });
 
       it("escape what comes from a scene's name", async function(){
@@ -235,13 +235,14 @@ describe("Lists of tasks in the UI", function(){
         expect(text).not.to.include("<b>foo</b>");
       });
 
-      it("have their ID, linking to the task, then their owner and date on a last line", async function(){
+      it("have their ID after their type, then their owner and date on a last line", async function(){
         const id = await task();
-        const {text} = await page(this.server, url);
+        const {text} = await page(this.server, "/ui/admin/tasks", {as: "admin"});
         expect(rowOf(text, id)).to.match(new RegExp(
-          `</span>\\s*<small class="task-row-details summary-marker" id="task-${id}-details">\\s*<a class="link task-row-id" ${link(id)}>#${id}</a>`
-          +`\\s*&mdash;\\s*<[^>]+class="(link )?task-row-owner"[^>]*>owner</(a|span)>`
-          +`\\s*<time class="task-row-time" datetime="\\d{4}-[^"]+Z">[^<]*\\d[^<]*</time>\\s*</small>\\s*</div>\\s*</div>$`
+          `<a class="link task-row-type" ${link(id)}>testTask</a>\\s*<small class="text-id">#${id}</small>\\s*</span>\\s*</span>`
+          +`\\s*<span class="entry-meta" id="task-${id}-details">`
+          +`\\s*<i>by</i>\\s*<b>\\s*<[^>]+class="(link )?task-row-owner"[^>]*>owner</(a|span)>\\s*</b>`
+          +`\\s*<time class="entry-time" datetime="\\d{4}-[^"]+Z">[^<]*\\d[^<]*</time>\\s*</span>$`
         ));
       });
 
@@ -251,8 +252,8 @@ describe("Lists of tasks in the UI", function(){
         const {text} = await page(this.server, url);
         expect(rowOf(text, failed)).to.match(new RegExp(
           `<span class="task-row-title" id="task-${failed}-title">.*?`
-          +`<span class="task-row-reason text-error">Task failed</span>\\s*</span>`
-          +`\\s*<small class="task-row-details summary-marker"`, "s"
+          +`<span class="task-row-reason text-error">Task failed</span>\\s*</span>\\s*</span>`
+          +`\\s*<span class="entry-meta"`, "s"
         ));
         expect(rowOf(text, done)).not.to.include("task-row-reason");
       });
@@ -263,7 +264,7 @@ describe("Lists of tasks in the UI", function(){
         const {task_id: running} = await taskScheduler.create({type: "testTask", data: {}, user_id: owner, status: "running"});
         const {task_id: initializing} = await taskScheduler.create({type: "testTask", data: {}, user_id: owner, status: "initializing"});
         const {text} = await page(this.server, url);
-        const status = (id: number)=> rowOf(text, id).match(new RegExp(`^<div class="task-row">\\s*<span class="task-row-status" id="task-${id}-status" title="([a-z]+)">\\s*(.*?)\\s*<span class="visually-hidden">([a-z]+)</span>\\s*</span>\\s*<div class="task-row-content">`, "s"))?.slice(1);
+        const status = (id: number)=> rowOf(text, id).match(new RegExp(`^<span class="entry-title">\\s*<span class="task-row-status" id="task-${id}-status" title="([a-z]+)">\\s*(.*?)\\s*<span class="visually-hidden">([a-z]+)</span>\\s*</span>\\s*<span class="task-row-title"`, "s"))?.slice(1);
         expect(status(done)).to.deep.equal(["success", `<ui-icon class="text-success" name="check"></ui-icon>`, "success"]);
         expect(status(failed)).to.deep.equal(["error", `<ui-icon class="text-error" name="error"></ui-icon>`, "error"]);
         expect(status(running)).to.deep.equal(["running", `<cube-loader></cube-loader>`, "running"]);
@@ -291,7 +292,7 @@ describe("Lists of tasks in the UI", function(){
       it("are labelled by their title, details and status", async function(){
         const id = await task();
         const {text} = await page(this.server, url);
-        expect(text).to.include(`<li aria-labelledby="task-${id}-title task-${id}-details task-${id}-status">`);
+        expect(text).to.include(`<li class="entry" aria-labelledby="task-${id}-title task-${id}-details task-${id}-status">`);
         for(const part of ["title", "details", "status"]){
           expect(text.match(new RegExp(` id="task-${id}-${part}"`, "g")), part).to.have.length(1);
         }
@@ -305,7 +306,7 @@ describe("Lists of tasks in the UI", function(){
         const start = text.indexOf(`id="task-${id}-details"`);
         expect(start, `task #${id}`).to.be.above(-1);
         const details = text.lastIndexOf("<details", start);
-        const opened = text.indexOf('<ul class="task-rows">', start);
+        const opened = text.indexOf('<ul class="entry-list">', start);
         expect(details, `collapsible tree of #${id}`).to.be.above(-1);
         let depth = 1, i = opened + 1;
         const tag = /<(\/?)ul[ >]/g;
@@ -322,7 +323,7 @@ describe("Lists of tasks in the UI", function(){
         const root = await task();
         const child = await task({parent: root});
         const {text} = await page(this.server, url);
-        expect(text).to.match(/<details>\s*<summary>/);
+        expect(text).to.match(/<details>\s*<summary class="entry-summary summary-marker">/);
         expect(text).not.to.include("<details open");
         expect(under(text, root)).to.include(link(child));
       });

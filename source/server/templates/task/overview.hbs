@@ -9,13 +9,14 @@
 <p class="task-overview-byline">
   <span>
     {{#if root.parent}}
-      <span>{{i18n "labels.childOf"}} <a href="/ui/tasks/{{root.parent}}">#{{root.parent}}</a>.</span>
+      <span>{{i18n "labels.childOf"}} <a class="text-id" href="/ui/tasks/{{root.parent}}">#{{root.parent}}</a>.</span>
     {{/if}}
     {{!-- The owner links to their tasks for whoever can see them: themselves and admins --}}
     {{#if root.owner}}<span>{{i18n "labels.createdBy"}}
-      {{#if (test (userLevel @root.user.level "admin") "||" (test root.user_id "==" @root.user.uid))}}<a href="/ui/users/{{root.user_id}}/tasks">{{root.owner}}</a>{{else}}{{root.owner}}{{/if}}</span>{{/if}}
+      <b>{{#if (test (userLevel @root.user.level "admin") "||" (test root.user_id "==" @root.user.uid))}}<a href="/ui/users/{{root.user_id}}/tasks">{{root.owner}}</a>{{else}}{{root.owner}}{{/if}}</b></span>{{/if}}
   </span>
-  <time datetime="{{dateString root.ctime "iso"}}">{{dateString root.ctime}}</time>
+  {{!-- As lists of tasks show it (see entries.scss) --}}
+  <time class="entry-time" datetime="{{dateString root.ctime "iso"}}">{{dateString root.ctime}}</time>
 </p>
 
 
@@ -63,7 +64,7 @@
 {{#if root.children.length}}
   <section aria-labelledby="task-subtasks-heading">
     <h3 id="task-subtasks-heading">{{i18n "titles.subtasks"}}</h3>
-    <ul class="task-rows">
+    <ul class="entry-list">
       {{#each root.children}}
         {{> taskRow }}
       {{/each}}

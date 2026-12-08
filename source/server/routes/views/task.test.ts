@@ -148,7 +148,7 @@ describe("GET /ui/tasks/:id", function(){
       const {task_id} = await createTask();
       for(const tab of tabs){
         const text = await page(this.server, `/ui/tasks/${task_id}${tab}`);
-        expect(text).to.include(`<h1 class="grid-header">Task #${task_id}</h1>`);
+        expect(text).to.include(`<h1 class="grid-header">Task <span class="text-id">#${task_id}</span></h1>`);
         for(const other of tabs){
           expect(text, `link to ${other || "the overview"} from ${tab || "the overview"}`)
             .to.include(`<a class="nav-link${other === tab ? " active" : ""}" href="/ui/tasks/${task_id}${other}">`);
@@ -172,7 +172,7 @@ describe("GET /ui/tasks/:id", function(){
       it("says who made it and when on a second line", async function(){
         const {task_id} = await createTask();
         const text = await page(this.server, `/ui/tasks/${task_id}`);
-        expect(text).to.match(new RegExp(`</header>\\s*<p class="task-overview-byline">\\s*<span>\\s*<span>Created by\\s*<a href="/ui/users/${owner}/tasks">owner</a></span>\\s*</span>\\s*<time datetime="\\d{4}-[^"]+Z">[^<]+</time>\\s*</p>`));
+        expect(text).to.match(new RegExp(`</header>\\s*<p class="task-overview-byline">\\s*<span>\\s*<span>Created by\\s*<b><a href="/ui/users/${owner}/tasks">owner</a></b></span>\\s*</span>\\s*<time class="entry-time" datetime="\\d{4}-[^"]+Z">[^<]+</time>\\s*</p>`));
       });
 
       it("links who made it to their tasks for an admin, not for others", async function(){
@@ -180,16 +180,16 @@ describe("GET /ui/tasks/:id", function(){
         await userManager.grant(scene_id, "other", "read");
         const {task_id} = await createTask({user_id: owner, scene_id});
         const as = async (username: string)=> (await request(this.server).get(`/ui/tasks/${task_id}`).set("Authorization", await bearer(username)).expect(200)).text;
-        expect(await as("admin")).to.match(new RegExp(`<span>Created by\\s*<a href="/ui/users/${owner}/tasks">owner</a></span>`));
+        expect(await as("admin")).to.match(new RegExp(`<span>Created by\\s*<b><a href="/ui/users/${owner}/tasks">owner</a></b></span>`));
         const other = await as("other");
-        expect(other).to.match(/<span>Created by\s*owner<\/span>/);
+        expect(other).to.match(/<span>Created by\s*<b>owner<\/b><\/span>/);
         expect(other).not.to.include(`href="/ui/users/${owner}/tasks"`);
       });
 
       it("says when, without anyone who made it", async function(){
         const {task_id} = await createTask({user_id: null});
         const text = (await request(this.server).get(`/ui/tasks/${task_id}`).set("Authorization", await bearer("admin")).expect(200)).text;
-        expect(text).to.match(/<p class="task-overview-byline">\s*<span>\s*<\/span>\s*<time /);
+        expect(text).to.match(/<p class="task-overview-byline">\s*<span>\s*<\/span>\s*<time class="entry-time" /);
       });
 
       it("says why it failed, in the language of the page, after that, with a link to the whole error", async function(){
@@ -200,7 +200,7 @@ describe("GET /ui/tasks/:id", function(){
         expect(english).to.include(`href="/ui/tasks/${task_id}/data#output"`);
         const french = await page(this.server, `/ui/tasks/${task_id}`, "fr");
         expect(french).to.include(`<span class="task-status task-status-large status-error">Erreur</span>`);
-        expect(french).to.match(/<span>Créée par\s*<a [^>]*>owner<\/a><\/span>/);
+        expect(french).to.match(/<span>Créée par\s*<b><a [^>]*>owner<\/a><\/b><\/span>/);
         expect(french).to.include(`<p class="task-overview-reason text-error">Requête incorrecte</p>`);
       });
 
@@ -243,7 +243,7 @@ describe("GET /ui/tasks/:id", function(){
         const {task_id: parent} = await createTask();
         const {task_id} = await taskScheduler.create({type: "testTask", status: "success", data: {}, user_id: owner, scene_id, parent});
         const text = await page(this.server, `/ui/tasks/${task_id}`);
-        expect(text).to.include(`<a href="/ui/tasks/${parent}">#${parent}</a>`);
+        expect(text).to.include(`<a class="text-id" href="/ui/tasks/${parent}">#${parent}</a>`);
       });
 
       it("lists what's under it as lists of tasks do, with why they failed", async function(){

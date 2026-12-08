@@ -1,8 +1,9 @@
-{{!-- A task's status shows as a notification's does (see partials/notification.hbs): an icon on the left, the cube while it hasn't settled.
+{{!-- What a task is, as an entry of a list (see entries.scss): its status, type and ID, then why it failed if it did;
+  then on a line of its own, its scene, owner and date, over to the right.
+  Its status shows as a notification's does (see partials/notification.hbs): an icon, the cube while it hasn't settled.
   Except while it waits for its data from a client: nothing's at work on it then, and it might never come.
-  Its name is there for those who can't see it.
-  Then what it is, why it failed if it did, and its ID, owner and date. --}}
-<div class="task-row">
+  Its name is there for those who can't see it. --}}
+<span class="entry-title">
   <span class="task-row-status" id="task-{{task_id}}-status" title="{{status}}">
     {{#if (test status "==" "success")}}
       <ui-icon class="text-success" name="check"></ui-icon>
@@ -17,31 +18,31 @@
     {{/if}}
     <span class="visually-hidden">{{status}}</span>
   </span>
-  <div class="task-row-content">
-    <span class="task-row-title" id="task-{{task_id}}-title">
-      <a class="link task-row-type" href="/ui/tasks/{{task_id}}">{{type}}</a>
-      {{#if scene}}
-        <span class="task-row-scene">{{i18n "labels.taskOnScene"}} ‹<a href="/ui/scenes/{{encodeURIComponent scene}}">{{scene}}</a>›</span>
+  <span class="task-row-title" id="task-{{task_id}}-title">
+    <a class="link task-row-type" href="/ui/tasks/{{task_id}}">{{type}}</a>
+    <small class="text-id">#{{task_id}}</small>
+    {{!-- Why it failed, as its notification says it: whole --}}
+    {{#if (test status "==" "error")}}
+      <span class="task-row-reason text-error">{{errorMessage output}}</span>
+    {{/if}}
+  </span>
+</span>
+<span class="entry-meta" id="task-{{task_id}}-details">
+  {{#if scene}}
+    <span class="task-row-scene">{{i18n "labels.taskOnScene"}} <a href="/ui/scenes/{{encodeURIComponent scene}}">{{scene}}</a></span>
+  {{/if}}
+  {{#if user_id}}
+    <i>{{i18n "ui.by"}}</i>
+    {{!-- To their tasks, for whoever can see them: themselves and admins. Not on that list itself --}}
+    <b>
+      {{#if @root.account}}
+        <span class="task-row-owner">{{owner}}</span>
+      {{else if (test (userLevel @root.user.level "admin") "||" (test user_id "==" @root.user.uid))}}
+        <a class="link task-row-owner" href="/ui/users/{{user_id}}/tasks{{#if @root.params.type}}?type={{encodeURIComponent @root.params.type}}{{#if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}&amp;status={{@root.params.status}}{{/if}}{{else if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}?status={{@root.params.status}}{{/if}}">{{owner}}</a>
+      {{else}}
+        <span class="task-row-owner">{{owner}}</span>
       {{/if}}
-      {{!-- Why it failed, as its notification says it: whole --}}
-      {{#if (test status "==" "error")}}
-        <span class="task-row-reason text-error">{{errorMessage output}}</span>
-      {{/if}}
-    </span>
-    <small class="task-row-details summary-marker" id="task-{{task_id}}-details">
-      <a class="link task-row-id" href="/ui/tasks/{{task_id}}">#{{task_id}}</a>
-      {{#if user_id}}
-        &mdash;
-        {{!-- To their tasks, for whoever can see them: themselves and admins. Not on that list itself --}}
-        {{#if @root.account}}
-          <span class="task-row-owner">{{owner}}</span>
-        {{else if (test (userLevel @root.user.level "admin") "||" (test user_id "==" @root.user.uid))}}
-          <a class="link task-row-owner" href="/ui/users/{{user_id}}/tasks{{#if @root.params.type}}?type={{encodeURIComponent @root.params.type}}{{#if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}&amp;status={{@root.params.status}}{{/if}}{{else if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}?status={{@root.params.status}}{{/if}}">{{owner}}</a>
-        {{else}}
-          <span class="task-row-owner">{{owner}}</span>
-        {{/if}}
-      {{/if}}
-      <time class="task-row-time" datetime="{{dateString ctime "iso"}}">{{dateString ctime}}</time>
-    </small>
-  </div>
-</div>
+    </b>
+  {{/if}}
+  <time class="entry-time" datetime="{{dateString ctime "iso"}}">{{dateString ctime}}</time>
+</span>

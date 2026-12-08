@@ -1,6 +1,6 @@
 {{!-- The pages of a task: its overview, its logs, its data (see routes/views/tasks.ts) --}}
 {{#> main }}
-  <h1 class="grid-header">{{i18n "labels.task"}} #{{root.task_id}}</h1>
+  <h1 class="grid-header">{{i18n "labels.task"}} <span class="text-id">#{{root.task_id}}</span></h1>
   <div class="grid-toolbar">
     <nav>
       {{#navLink (join "/ui/tasks/" root.task_id) "exact"}}<ui-icon name="info"></ui-icon> <span>{{i18n "nav.overview"}}</span>{{/navLink}}
