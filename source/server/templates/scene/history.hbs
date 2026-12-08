@@ -69,8 +69,7 @@
   {{#each days}}
     <details class="history-day" id="{{id}}" {{#if (test index "<" 2)}}open{{/if}}>
       <summary class="history-day-header summary-marker">
-        {{i18n "info.changeDay" date=(dateString date "date")}}
-        <small class="text-info history-day-count">{{buckets.length}}</small>
+        {{i18n "info.changeDay" count=buckets.length date=(dateString date "date")}}
       </summary>
       <ul class="entry-list history-day-content" role="group">
         {{#each buckets}}
@@ -133,11 +132,6 @@
     border-bottom: 2px solid var(--color-background);
     font-weight: bold;
     font-family: var(--font-body);
-  }
-  .history-day-count{
-    margin-left: .5rem;
-    font-weight: normal;
-    opacity: .65;
   }
   /* Their markers under the day's date */
   .history-day-content{

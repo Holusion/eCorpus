@@ -473,7 +473,8 @@ ui:
   modified: Modifié
   deleted: Supprimé
 info:
-  changeDay: "Modifications du {{date}}"
+  changeDay_one: "{{count}} modification le {{date}}"
+  changeDay_other: "{{count}} modifications le {{date}}"
   restoreTo: "Restaurer à {{point}}"
   viewAtThisPoint: Voir la scène à ce moment
   showDetails: voir le détail

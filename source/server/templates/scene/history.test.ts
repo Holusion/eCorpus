@@ -60,6 +60,16 @@ describe("scene/history.hbs", function () {
     expect(html).to.contain('href="history/42/view"');
   });
 
+  it("says how many changes a day has, in its language", async function () {
+    const ctime = new Date("2024-06-15T10:00:00Z");
+    const entry = (id: number) => ({ id, name: "a.html", generation: 1, size: 0, mime: "text/html", author: "alice", author_id: 1, ctime, changeKind: "created" as const });
+    const day = (count: number) => ({ id: "day-0", index: 0, date: ctime, buckets: Array.from({ length: count }, (_, i) => ({ id: `b${i}`, isSingle: true, entries: [entry(i)] })) });
+    const header = (html: string) => html.match(/<summary class="history-day-header summary-marker">\s*(.*?)\s*<\/summary>/s)?.[1];
+    expect(header(await t.render("scene/history.hbs", makeContext({ lang: "en", days: [day(1)] })))).to.match(/^1 change on \S+$/);
+    expect(header(await t.render("scene/history.hbs", makeContext({ lang: "en", days: [day(2)] })))).to.match(/^2 changes on \S+$/);
+    expect(header(await t.render("scene/history.hbs", makeContext({ lang: "fr", days: [day(2)] })))).to.match(/^2 modifications le \S+$/);
+  });
+
   it("renders multi-entry buckets with a collapsible details element", async function () {
     const ctime = new Date("2024-06-15T10:00:00Z");
     const entries = [

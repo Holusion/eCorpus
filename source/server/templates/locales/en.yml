@@ -455,7 +455,8 @@ ui:
   modified: Modified
   deleted: Deleted
 info:
-  changeDay: "Changes on {{date}}"
+  changeDay_one: "{{count}} change on {{date}}"
+  changeDay_other: "{{count}} changes on {{date}}"
   restoreTo: "Restore to {{point}}"
   viewAtThisPoint: View scene at this point
   showDetails: show details
