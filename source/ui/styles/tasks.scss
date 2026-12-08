@@ -106,26 +106,29 @@
   background: var(--color-element);
 }
 
-.task-data-long:not(:has(.task-data-toggle :checked)) .task-data-box {
-  max-height: calc(8lh + 1.26rem);
-  overflow-y: hidden;
-  mask-image: linear-gradient(to bottom, black 60%, transparent);
-}
+//Closed, it still shows its first lines: where ::details-content isn't supported, it shows only its summary.
+//Its summary comes after them, where the rest would be
+details.task-data-block {
+  display: flex;
+  flex-direction: column;
 
-.task-data-toggle {
-  display: inline-block;
-  margin-top: .25rem;
-  color: var(--color-secondary-light);
-  text-decoration: underline;
-  cursor: pointer;
-
-  &:has(:focus-visible) {
-    outline: 2px solid var(--color-primary);
-    outline-offset: 2px;
+  &::details-content {
+    content-visibility: visible;
   }
-  &:has(:checked) .task-data-show-all,
-  &:not(:has(:checked)) .task-data-show-less {
-    display: none;
+
+  &:not([open]) .task-data-box {
+    max-height: calc(8lh + 1.26rem);
+    overflow-y: hidden;
+    mask-image: linear-gradient(to bottom, black 60%, transparent);
+  }
+
+  //Under what it opens (.summary-marker-below)
+  > summary {
+    margin-top: .25rem;
+
+    &::before {
+      margin-left: 4px;
+    }
   }
 }
 
@@ -237,15 +240,8 @@
   min-width: 0;
   opacity: .75;
   white-space: nowrap;
-
-  //Where a row that has others under it shows whether they are
-  &::before {
-    content: "";
-    flex: 0 0 1.1rem;
-    margin-right: -.4rem;
-    text-align: center;
-    transition: transform .1s;
-  }
+  //Where a row that has others under it shows whether they are (.summary-marker): 1.1rem, with the gap
+  --summary-marker-width: .7rem;
 }
 
 .task-row-id {
@@ -275,23 +271,7 @@
   }
 }
 
-.task-rows {
-  summary {
-    display: flex;
-    align-items: center;
-    list-style: none;
-    cursor: pointer;
-
-    &::-webkit-details-marker {
-      display: none;
-    }
-
-    .task-row-details::before {
-      content: "▸";
-    }
-  }
-
-  details[open] > summary .task-row-details::before {
-    transform: rotate(90deg);
-  }
+.task-rows summary {
+  display: flex;
+  align-items: center;
 }

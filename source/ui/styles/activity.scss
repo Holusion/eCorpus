@@ -427,7 +427,7 @@ $sync-delay: .6s;
   // What came out of it, under what it says (see notifications/outcomes.ts): its first line, with the date at its end,
   // and the rest out of sight until it's asked for. The date stays where it is when it's open.
   .notifications-outcome {
-    --outcome-marker: .75rem;
+    --summary-marker-width: .75rem;
     margin-top: .15rem;
     > summary, &:not(details) {
       display: flex;
@@ -448,27 +448,8 @@ $sync-delay: .6s;
         margin-left: auto;
       }
     }
-    // Laid out as a row, it has no marker of its own anymore
-    > summary {
-      cursor: pointer;
-      list-style: none;
-      &::-webkit-details-marker {
-        display: none;
-      }
-      &::before {
-        content: "▸";
-        flex: 0 0 var(--outcome-marker);
-        transition: transform .15s;
-      }
-    }
-    &[open] > summary::before {
-      transform: rotate(90deg);
-    }
-    // Without a marker, its text starts where it does after one
-    &:not(details) {
-      height: 22px; //Match detail caret height
-      padding-left: calc(var(--outcome-marker) + .5rem);
-    }
+    // Laid out as a row, it has no marker of its own anymore: it's a .summary-marker,
+    // which keeps its room without a <summary>, for its text to start where it does after one
     // Closed, its first line is all there is: it's cut before the date. Open, it's whole.
     &:not([open]) .notifications-text {
       white-space: nowrap;
@@ -486,7 +467,7 @@ $sync-delay: .6s;
     // Under the text of its first line, past its marker
     > ul {
       margin: .25rem 0 0;
-      padding: 0 0 0 calc(var(--outcome-marker) + .5rem);
+      padding: 0 0 0 calc(var(--summary-marker-width) + .5rem);
       list-style: none;
       > li + li {
         margin-top: .15rem;

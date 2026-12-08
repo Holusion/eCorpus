@@ -46,7 +46,7 @@
     {{/if}}
     {{#if outcome.rest.length}}
       <details class="notifications-outcome">
-        <summary>{{> outcomeLine outcome.first }}{{> date }}</summary>
+        <summary class="summary-marker">{{> outcomeLine outcome.first }}{{> date }}</summary>
         <ul>
           {{#each outcome.rest}}
             <li>{{> outcomeLine }}</li>
@@ -54,7 +54,7 @@
         </ul>
       </details>
     {{else if outcome}}
-      <div class="notifications-outcome">{{> outcomeLine outcome.first }}{{> date }}</div>
+      <div class="notifications-outcome summary-marker">{{> outcomeLine outcome.first }}{{> date }}</div>
     {{else}}
       {{> date }}
     {{/if}}

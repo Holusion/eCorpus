@@ -239,7 +239,7 @@ describe("Lists of tasks in the UI", function(){
         const id = await task();
         const {text} = await page(this.server, url);
         expect(rowOf(text, id)).to.match(new RegExp(
-          `</span>\\s*<small class="task-row-details" id="task-${id}-details">\\s*<a class="link task-row-id" ${link(id)}>#${id}</a>`
+          `</span>\\s*<small class="task-row-details summary-marker" id="task-${id}-details">\\s*<a class="link task-row-id" ${link(id)}>#${id}</a>`
           +`\\s*&mdash;\\s*<[^>]+class="(link )?task-row-owner"[^>]*>owner</(a|span)>`
           +`\\s*<time class="task-row-time" datetime="\\d{4}-[^"]+Z">[^<]*\\d[^<]*</time>\\s*</small>\\s*</div>\\s*</div>$`
         ));
@@ -252,7 +252,7 @@ describe("Lists of tasks in the UI", function(){
         expect(rowOf(text, failed)).to.match(new RegExp(
           `<span class="task-row-title" id="task-${failed}-title">.*?`
           +`<span class="task-row-reason text-error">Task failed</span>\\s*</span>`
-          +`\\s*<small class="task-row-details"`, "s"
+          +`\\s*<small class="task-row-details summary-marker"`, "s"
         ));
         expect(rowOf(text, done)).not.to.include("task-row-reason");
       });

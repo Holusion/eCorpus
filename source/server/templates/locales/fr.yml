@@ -421,7 +421,7 @@ leads:
   noMetaAvailable: >
     Aucune métadonnée n'a pu être extraite de cette scène
   historyEdition: |
-    Ci-après, l'historique des modifications de la scène, groupées par jour. Dépliez les groupe à l'aide des icones <span class="text-primary">+</span> pour obtenir le détail.
+    Ci-après, l'historique des modifications de la scène, groupées par jour. Dépliez les groupes à l'aide des flèches <span aria-hidden="true">▸</span> pour obtenir le détail.
     Cliquer sur <code class="text-primary">restaurer à</code> ne supprimera pas les changements : de nouvelles entrées seront ajoutées à la date présente pour restaurer la scène dans l'état ou elle était à la date indiquée
   canNotChangeSelfAccess: >
     Vous ne pouvez pas changer vos propres droits d'accès à cette scène. Si nécessaire, demandez de l'aide à un administrateur

@@ -342,7 +342,7 @@ describe("GET /ui/tasks/:id", function(){
       it("shows the whole error of a task that failed", async function(){
         const task_id = await failedTask(new Error("Task failed"));
         const output = blockOf(await page(this.server, `/ui/tasks/${task_id}/data`), "output");
-        expect(output).to.match(/<h3 id="task-output-heading" class="text-error">Error<\/h3>\s*<div class="task-data-block[^"]*">\s*<pre class="task-data-box">Error: Task failed\n\s+at /);
+        expect(output).to.match(/<h3 id="task-output-heading" class="text-error">Error<\/h3>\s*(<details class="task-data-block">\s*<summary[^>]*>.*<\/summary>\s*)?<pre class="task-data-box">Error: Task failed\n\s+at /);
       });
 
       it("says when there's no output", async function(){
@@ -360,18 +360,17 @@ describe("GET /ui/tasks/:id", function(){
         const text = await page(this.server, `/ui/tasks/${task_id}/data`);
         for(const id of ["input", "output"] as const){
           const block = blockOf(text, id);
-          expect(block, id).to.include(`<div class="task-data-block task-data-long">`);
+          expect(block, id).to.match(/<details class="task-data-block">\s*<summary class="summary-marker summary-marker-below"><span class="if-collapsed">Show all<\/span><span class="if-expanded">Show less<\/span><\/summary>\s*<pre class="task-data-box">/);
           //All of it is there, for the browser to show
           expect(block, id).to.include(`&quot;key19&quot;: 19`);
-          expect(block, id).to.match(/<label class="task-data-toggle">\s*<input type="checkbox" class="visually-hidden">\s*<span class="task-data-show-all">Show all<\/span>\s*<span class="task-data-show-less">Show less<\/span>\s*<\/label>/);
         }
       });
 
       it("shows what's short as it is", async function(){
         const {task_id} = await createTask();
         const input = blockOf(await page(this.server, `/ui/tasks/${task_id}/data`), "input");
-        expect(input).to.include(`<div class="task-data-block">`);
-        expect(input).not.to.include("task-data-toggle");
+        expect(input).to.include(`<pre class="task-data-box">`);
+        expect(input).not.to.include("<details");
       });
     });
   });
