@@ -145,8 +145,8 @@ describe("Lists of tasks in the UI", function(){
 
     describe("pages", function(){
       const unescape = (href?: string)=> href?.replace(/&#x3D;/g, "=").replace(/&amp;/g, "&");
-      const next = (text: string)=> unescape(text.match(/<a class="btn btn-main"\s*id="search-next" href="([^"]*)"/)?.[1]);
-      const previous = (text: string)=> unescape(text.match(/<a class="btn btn-main" id="search-previous" href="([^"]*)"/)?.[1]);
+      const next = (text: string)=> unescape(text.match(/<a [^>]*id="search-next" href="([^"]*)"/)?.[1]);
+      const previous = (text: string)=> unescape(text.match(/<a [^>]*id="search-previous" href="([^"]*)"/)?.[1]);
 
       it("have no pager when everything fits in one", async function(){
         await task();

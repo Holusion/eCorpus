@@ -96,6 +96,20 @@
         //above it, it would push past a narrower form
         min-width: 0;
       }
+      // A field and the square button that goes with it (search, add: see "Buttons" in /ui/design) stay side by side.
+      // Its label, if it has one, above them
+      &:has(> input + .btn-icon){
+        flex-direction: row;
+        flex-wrap: wrap;
+        > label {
+          flex: 1 0 100%;
+        }
+        //A basis of its own, not to fit beside its label
+        > input {
+          flex: 1 1 8rem;
+          min-width: 0;
+        }
+      }
       // Single-toggle rows keep their side-by-side [label · checkbox] layout.
       // Composite controls that merely contain a checkbox (e.g. the token
       // scope matrix and its "all" toggle) still stack like any other row.
@@ -331,7 +345,7 @@
     &:not(.btn){
       --form-rule-base: light-dark(#cccccc, #2a2a2a);
       --form-rule-active: var(--color-primary);
-      &:has(+ .btn-main){
+      &:has(+ .btn-secondary){
         --form-rule-active: var(--color-secondary);
       }
 

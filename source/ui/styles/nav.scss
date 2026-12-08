@@ -298,6 +298,7 @@ nav, .navbar {
     box-sizing: border-box;
     // Fits within the bar, whatever's next to it
     height: calc(var(--nav-height) - 14px);
+    min-width: auto;
     margin: auto 0 auto 6px;
     padding: 0 5px;
     border-radius: 4px;

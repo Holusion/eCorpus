@@ -138,7 +138,7 @@
                           {{> inputs/option selected=false value="admin" text=(i18n "fields.admin")}}
                         </select>
                       </div>
-                      <button type="submit" class="btn btn-primary btn-addon"><ui-icon name="plus"></ui-icon></button>
+                      <button type="submit" class="btn btn-primary btn-icon" aria-label="{{i18n "labels.addGroup"}}" title="{{i18n "labels.addGroup"}}"><ui-icon name="plus"></ui-icon></button>
 
                     </div>
                   </div>
@@ -217,7 +217,7 @@
                           {{> inputs/option selected=false value="admin" text=(i18n "fields.admin")}}
                         </select>
                       </div>
-                      <button type="submit" class="btn btn-primary btn-addon"><ui-icon name="plus"></ui-icon></button>
+                      <button type="submit" class="btn btn-primary btn-icon" aria-label="{{i18n "labels.addUser"}}" title="{{i18n "labels.addUser"}}"><ui-icon name="plus"></ui-icon></button>
 
                     </div>
                   </div>
@@ -272,7 +272,7 @@
           {{i18n "labels.addTag" }}
         </label>
         <input id="new-tag" name="tags" list="tagSuggestions" type="text" value="" placeholder="{{i18n "fields.tag"}}" />
-        <button type="submit" class="btn btn-main"><ui-icon name="plus"></ui-icon></button>
+        <button type="submit" class="btn btn-primary btn-icon" aria-label="{{i18n "labels.addTag"}}" title="{{i18n "labels.addTag"}}"><ui-icon name="plus"></ui-icon></button>
         <datalist id="tagSuggestions">
           {{#each tagSuggestions }}
             <option value="{{.}}"/>
@@ -300,7 +300,7 @@
       <form class="form-control" style="padding: 0 0 10px 0;display:flex;justify-content:end;align-items: stetch;">
         <input type="hidden" name="archived" value="false"/>
         <input id="scene-name-input" type="text" name="name" style="flex-grow: 1;background: var(--color-element);" value=""/>
-        <button role="submit" id="btn-unarchiveScene" class="btn">
+        <button role="submit" id="btn-unarchiveScene" class="btn btn-primary">
           <ui-icon name="restore"></ui-icon>
           {{i18n "labels.restore"}}
         </button>
@@ -339,7 +339,7 @@
             </div>
             <div class="form-group">
               <button class="btn" type="reset" onclick="this.closest('dialog').close()">{{i18n "buttons.cancel"}}</button>
-              <button type="submit" id="btn-renameScene" class="btn btn-main">
+              <button type="submit" id="btn-renameScene" class="btn btn-primary">
                 <ui-icon name="edit"></ui-icon>
                 {{i18n "buttons.rename"}}
               </button>
@@ -359,7 +359,7 @@
         </script>
       </dialog>
 
-      <a class="btn btn-main" download="{{scene.name}}.zip"
+      <a class="btn btn-secondary" download="{{scene.name}}.zip"
         href="/scenes/{{encodeURIComponent scene.name}}?format=zip">
         <ui-icon name="save"></ui-icon>
         <span class="tool-text">{{i18n "buttons.download"}}</span>
@@ -372,7 +372,7 @@
 
       <submit-fragment method="DELETE" action="/scenes/{{encodeURIComponent scene.name}}?archive=true" encoding="application/json" onsubmit="window.location.href='/ui/scenes/{{encodeURIComponent (join scene.name "#" scene.id)}}'">
         <form>
-          <button role="submit" id="btn-archiveScene" class="btn">
+          <button role="submit" id="btn-archiveScene" class="btn btn-danger">
             <ui-icon name="trash"></ui-icon>
             {{i18n "buttons.archive"}}
           </button>

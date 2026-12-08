@@ -61,10 +61,10 @@
         {{#navLink 
           (join "/auth/login/?redirect=" (encodeURIComponent location))
           title="/auth/login/"
-          class="btn btn-outline btn-icon nav-btn nav-user"
+          class="btn btn-outline nav-btn nav-user"
         }}<ui-icon name="user"></ui-icon><span class="nav-user-name">{{i18n "nav.login"}}</span>{{/navLink}}
       {{else if user.username}}
-        {{#navLink (join "/ui/users/" user.uid "/") class="btn btn-outline btn-icon nav-btn nav-user"}}<ui-icon name="user"></ui-icon><span class="nav-user-name">{{user.username}}</span>{{/navLink}}
+        {{#navLink (join "/ui/users/" user.uid "/") class="btn btn-outline nav-btn nav-user"}}<ui-icon name="user"></ui-icon><span class="nav-user-name">{{user.username}}</span>{{/navLink}}
       {{/if}}
     </div>
   </div>

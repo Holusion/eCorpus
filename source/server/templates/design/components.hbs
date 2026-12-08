@@ -466,7 +466,7 @@
     <code>&lt;a class="link task-row-type"&gt;</code>.
     <br>On hover, links take the primary colours: <code>--color-primary-light</code>. That goes for the links
     inside components too (card tools and titles, tags). The secondary colours are for buttons
-    (<code>.btn-main</code>, <code>.btn-secondary</code>) and selection.
+    (<code>.btn-secondary</code>) and selection.
   </div>
 
   <h4>Text link — <code>&lt;a&gt;</code></h4>
@@ -569,40 +569,88 @@
 <section>
   <h3>Buttons</h3>
   <div class="design-note">
-    Every clickable that is not a text link should be a
-    <code>.btn</code>. Color variants:
-    <code>.btn-main</code> (primary CTA, secondary palette),
-    <code>.btn-primary</code> (gold accent),
-    <code>.btn-secondary</code>, <code>.btn-danger</code>,
-    <code>.btn-success</code>, <code>.btn-info</code>. Stack with
-    <code>.btn-outline</code> or <code>.btn-transparent</code> for
-    decreasing visual weight. Size modifiers: <code>.btn-small</code> (icon
-    actions in rows), <code>.btn-inline</code> (sits inside running text),
-    <code>.btn-pill</code> (rounded badge). <code>.btn-addon</code> drops
-    the min-width and background and is used immediately after an
-    <code>&lt;input&gt;</code> to glue a trailing action button to the
-    input's right edge.
-    <br>On hover (and keyboard focus), a <code>.btn</code> without a color variant takes the links' hover:
-    <code>--color-primary-light</code>, with dark text. Except <code>.btn-addon</code>, a part of its field.
+    Every clickable that is not a link in text is a <code>.btn</code>, in <code>styles/buttons.scss</code>.
+    Its <strong>colour says what it does</strong>, its <strong>shape where it is</strong>.
   </div>
 
-  <h4>Color variants</h4>
-  <div class="demo-frame" data-label="filled" >
+  <h4>Colour: what it does</h4>
+  <div class="design-note">
+    <ul style="margin: 0; padding-left: 1.2rem;">
+      <li><code>.btn-primary</code>: creates, submits, calls to action — what a form or a page is for.
+        Create, upload, sign in, authorize, add (+), rename, send.</li>
+      <li><code>.btn-secondary</code>: saves, searches — what's done again and again.
+        Save, search, apply, preview, download.</li>
+      <li>No colour: a link that looks like a button, or what dismisses.
+        Previous / next, a group to go to; cancel, close, deny, log out, copy.
+        On hover, the links' hover: <code>--color-primary-light</code>, dark text.</li>
+      <li><code>.btn-danger</code>: deletes, revokes, archives — what can't be undone, or not easily.</li>
+      <li><code>.btn-success</code>, <code>.btn-info</code>: a state more than an action (restoring an archive,
+        a value that's been changed in the administration).</li>
+    </ul>
+    One primary per form: what's beside it (cancel, close) has no colour.
+  </div>
+  <div class="demo-frame" data-label="colours">
     <div class="btn-grid">
-      <button class="btn">btn</button>
-      <button class="btn btn-main">btn-main</button>
-      <button class="btn btn-primary">btn-primary</button>
-      <button class="btn btn-secondary">btn-secondary</button>
-      <button class="btn btn-danger">btn-danger</button>
-      <button class="btn btn-success">btn-success</button>
-      <button class="btn btn-info">btn-info</button>
+      <button class="btn btn-primary">Create</button>
+      <button class="btn btn-secondary">Save</button>
+      <button class="btn">Cancel</button>
+      <button class="btn btn-danger">Delete</button>
+      <button class="btn btn-success">Restore</button>
+      <button class="btn btn-info">Modified</button>
       <button class="btn" disabled>disabled</button>
     </div>
+  </div>
+
+  <h4>Shape: where it is</h4>
+  <div class="design-note">
+    <ul style="margin: 0; padding-left: 1.2rem;">
+      <li><code>.btn</code>: a button of its own, with its text (and an icon before it): at least 100px wide.</li>
+      <li><code>.btn-icon</code>: only an icon, in a square around it. Beside a field (search, add) or in a row.
+        Its name is in its <code>aria-label</code> (and <code>title</code>).</li>
+      <li><code>.btn-small</code>, <code>.btn-inline</code>: in a row of a list or a table, in running text.
+        A small one that's only an icon (<code>.btn-small.btn-icon</code>) is as tall as the small buttons beside it.</li>
+      <li><code>.btn-addon</code>: inside its field, acting on its value (revealing a password, the navbar's search):
+        see Forms.</li>
+    </ul>
+    Searching is the same everywhere: <code>.btn.btn-secondary.btn-icon</code> right after its field.
+    Adding is <code>.btn.btn-primary.btn-icon</code>.
+  </div>
+  <div class="demo-frame" data-label="beside a field">
+    <form class="form-control" onsubmit="return false">
+      <div class="form-item">
+        <input type="search" aria-label="Search" placeholder="Search…">
+        <button type="submit" class="btn btn-secondary btn-icon" aria-label="Search" title="Search"><ui-icon name="search"></ui-icon></button>
+      </div>
+      <div class="form-item">
+        <input type="text" aria-label="New group" placeholder="New group">
+        <button type="submit" class="btn btn-primary btn-icon" aria-label="Add" title="Add"><ui-icon name="plus"></ui-icon></button>
+      </div>
+      <div class="form-group">
+        <button type="button" class="btn">Cancel</button>
+        <button type="submit" class="btn btn-primary"><ui-icon name="plus"></ui-icon> Create</button>
+      </div>
+    </form>
+  </div>
+  <div class="demo-frame" data-label="sizes" >
+    <div class="btn-grid">
+      <button class="btn">default</button>
+      <button class="btn btn-icon" aria-label="edit" title="edit"><ui-icon name="edit"></ui-icon></button>
+      <button class="btn btn-small">small</button>
+      <button class="btn btn-small btn-transparent btn-danger" aria-label="delete" title="delete">
+        <ui-icon name="trash"></ui-icon>
+      </button>
+      <span>Used like <button class="btn btn-inline btn-primary">this</button> in running text.</span>
+    </div>
+  </div>
+
+  <h4>Weight</h4>
+  <div class="design-note">
+    <code>.btn-outline</code> and <code>.btn-transparent</code> lighten a button, keeping its colour: the actions of
+    a row of a list (restore, view, delete), the navbar's buttons, the home page's calls to action.
   </div>
   <div class="demo-frame" data-label="outline" >
     <div class="btn-grid">
       <button class="btn btn-outline">btn-outline</button>
-      <button class="btn btn-outline btn-main">main</button>
       <button class="btn btn-outline btn-primary">primary</button>
       <button class="btn btn-outline btn-secondary">secondary</button>
       <button class="btn btn-outline btn-danger">danger</button>
@@ -615,19 +663,6 @@
       <button class="btn btn-transparent btn-primary">primary</button>
       <button class="btn btn-transparent btn-danger">danger</button>
       <button class="btn btn-transparent btn-info">info</button>
-    </div>
-  </div>
-
-  <h4>Sizes</h4>
-  <div class="demo-frame" data-label="sizes" >
-    <div class="btn-grid">
-      <button class="btn">default</button>
-      <button class="btn btn-small">small</button>
-      <button class="btn btn-small btn-transparent btn-danger">
-        <ui-icon name="trash"></ui-icon>
-      </button>
-      <button class="btn btn-inline btn-primary">inline</button>
-      <span>Used like <button class="btn btn-inline btn-primary">this</button> in running text.</span>
     </div>
   </div>
 
@@ -648,22 +683,15 @@
     </div>
   </div>
 
-  <h4>Buttons with icons</h4>
+  <h4>Not to do</h4>
   <div class="design-note">
-    Drop a <code>&lt;ui-icon name="…"&gt;</code> inside a
-    <code>.btn</code> for an icon-only or icon+label button. For destructive
-    icon actions in a row, combine <code>.btn-small</code> with
-    <code>.btn-transparent.btn-danger</code> and a
-    <code>title</code>/<code>aria-label</code>.
-  </div>
-  <div class="demo-frame" data-label="icon buttons">
-    <div class="btn-grid">
-      <button class="btn btn-main"><ui-icon name="plus"></ui-icon> Create</button>
-      <button class="btn btn-primary"><ui-icon name="save"></ui-icon> Save</button>
-      <button class="btn btn-outline btn-danger"><ui-icon name="trash"></ui-icon> Delete</button>
-      <button class="btn btn-small btn-transparent" title="edit"><ui-icon name="edit"></ui-icon></button>
-      <button class="btn btn-small btn-transparent btn-danger" aria-label="delete" title="delete"><ui-icon name="trash"></ui-icon></button>
-    </div>
+    <ul style="margin: 0; padding-left: 1.2rem;">
+      <li><code>.btn-main</code>: it's gone. <code>.btn-primary</code> or <code>.btn-secondary</code>, by what it does.</li>
+      <li>A colour to make a button stand out: it says what the button does.</li>
+      <li>A colour on cancel or close: they dismiss, they don't do anything.</li>
+      <li>Inline styles for a square button (<code>aspect-ratio</code>, <code>min-width</code>): <code>.btn-icon</code>.</li>
+      <li>An icon-only button without an <code>aria-label</code>.</li>
+    </ul>
   </div>
 </section>
 
@@ -697,7 +725,7 @@
       </div>
       <div class="form-group">
         <button type="reset" class="btn btn-outline">Reset</button>
-        <button type="submit" class="btn btn-main">Save</button>
+        <button type="submit" class="btn btn-secondary">Save</button>
       </div>
     </form>
   </div>
@@ -808,7 +836,7 @@
       </div>
       <div class="form-group">
         <button type="reset" class="btn btn-outline">Reset</button>
-        <button type="submit" class="btn btn-main">Save</button>
+        <button type="submit" class="btn btn-secondary">Save</button>
       </div>
     </form>
   {{/inline}}
@@ -878,14 +906,14 @@
     <code>&lt;input&gt;</code> inside a <code>.form-item</code> to glue a
     trailing action to the input. The button stretches the input row only
     — never down into the help-text gap — thanks to the
-    <code>--form-item-help-pad</code> CSS variable. Pattern used for
-    password reveal, "create group" plus-button, etc.
+    <code>--form-item-help-pad</code> CSS variable. For what acts on the field's own value: revealing a password,
+    clearing it. What submits the form (search, add) is beside the field: a <code>.btn-icon</code> (see Buttons).
   </div>
   <div class="demo-frame" data-label="addon button">
     <form class="form-control">
       <div class="form-item">
         <input type="text" placeholder="New group name" required>
-        <button type="submit" class="btn btn-main btn-addon"><ui-icon name="plus"></ui-icon></button>
+        <button type="button" class="btn btn-addon" title="Clear" aria-label="Clear" onclick="this.previousElementSibling.value=''"><ui-icon name="close"></ui-icon></button>
       </div>
       <div class="form-item">
         <label for="design-pwd">Password</label>
@@ -915,7 +943,7 @@
         Mine
         <input type="checkbox" checked>
       </label>
-      <button type="submit" class="btn btn-main">Apply</button>
+      <button type="submit" class="btn btn-secondary">Apply</button>
     </form>
   </div>
 </section>
@@ -1038,7 +1066,7 @@
               <input type="text" id="design-loader-name" name="name" value="Answered in 3 seconds">
             </div>
             <div class="form-group">
-              <button type="submit" class="btn btn-main">Save</button>
+              <button type="submit" class="btn btn-secondary">Save</button>
             </div>
           </form>
         </submit-fragment>
