@@ -278,15 +278,40 @@ describe("Lists of tasks in the UI", function(){
         expect((await page(this.server, url)).text).to.include(`<span class="task-row-reason text-error">Bad Request</span>`);
       });
 
-      it("link the owner to their tasks, but not on that list itself", async function(){
+      it("link the owner to their tasks, but don't name them on that list itself", async function(){
         const id = await task();
         expect(rowOf((await page(this.server, "/ui/admin/tasks", {as: "admin"})).text, id))
           .to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
         for(const as of ["owner", "admin"]){
           const row = rowOf((await page(this.server, url, {as})).text, id);
-          expect(row, as).to.include(`<span class="task-row-owner">owner</span>`);
-          expect(row, as).not.to.include(">owner</a>");
+          expect(row, as).not.to.include("task-row-owner");
+          expect(row, as).not.to.include("<i>by</i>");
         }
+      });
+
+      it("name the owner of what's under a task on their list, when it's another", async function(){
+        const root = await task();
+        const child = await task({parent: root, user_id: other});
+        const {text} = await page(this.server, url, {as: "admin"});
+        expect(rowOf(text, root)).not.to.include("task-row-owner");
+        expect(rowOf(text, child)).to.include(`<a class="link task-row-owner" href="/ui/users/${other}/tasks">other</a>`);
+      });
+
+      it("don't say what scene they're on, on the list of that scene's tasks", async function(){
+        const scene_id = await vfs.createScene("foo", owner);
+        const id = await task({scene_id});
+        const {text} = await page(this.server, "/ui/scenes/foo/tasks");
+        expect(rowOf(text, id)).not.to.include("task-row-scene");
+        //Its owner is still named
+        expect(rowOf(text, id)).to.include(`<a class="link task-row-owner" href="/ui/users/${owner}/tasks">owner</a>`);
+      });
+
+      it("say everything on the admin's list, even filtered", async function(){
+        const scene_id = await vfs.createScene("foo", owner);
+        const id = await task({scene_id});
+        const {text} = await page(this.server, "/ui/admin/tasks?type=testTask", {as: "admin"});
+        expect(rowOf(text, id)).to.include("task-row-scene");
+        expect(rowOf(text, id)).to.include("task-row-owner");
       });
 
       it("are labelled by their title, details and status", async function(){

@@ -27,22 +27,37 @@
     {{/if}}
   </span>
 </span>
+{{#*inline "scene"}}
+  <span class="task-row-scene">{{i18n "labels.taskOnScene"}} <a href="/ui/scenes/{{encodeURIComponent scene}}">{{scene}}</a></span>
+{{/inline}}
+{{#*inline "owner"}}
+  <i>{{i18n "ui.by"}}</i>
+  {{!-- To their tasks, for whoever can see them: themselves and admins --}}
+  <b>
+    {{#if (test (userLevel @root.user.level "admin") "||" (test user_id "==" @root.user.uid))}}
+      <a class="link task-row-owner" href="/ui/users/{{user_id}}/tasks{{#if @root.params.type}}?type={{encodeURIComponent @root.params.type}}{{#if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}&amp;status={{@root.params.status}}{{/if}}{{else if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}?status={{@root.params.status}}{{/if}}">{{owner}}</a>
+    {{else}}
+      <span class="task-row-owner">{{owner}}</span>
+    {{/if}}
+  </b>
+{{/inline}}
+{{!-- What goes without saying isn't said: the scene, on the list of a scene's tasks; the owner, on the list of a user's.
+  Unless it's another's: what's under a task may not be.
+  Compared only on those pages: test() takes nothing to compare to as a mistake --}}
 <span class="entry-meta" id="task-{{task_id}}-details">
   {{#if scene}}
-    <span class="task-row-scene">{{i18n "labels.taskOnScene"}} <a href="/ui/scenes/{{encodeURIComponent scene}}">{{scene}}</a></span>
+    {{#if @root.scene.name}}
+      {{#if (test scene "!=" @root.scene.name)}}{{> scene }}{{/if}}
+    {{else}}
+      {{> scene }}
+    {{/if}}
   {{/if}}
   {{#if user_id}}
-    <i>{{i18n "ui.by"}}</i>
-    {{!-- To their tasks, for whoever can see them: themselves and admins. Not on that list itself --}}
-    <b>
-      {{#if @root.account}}
-        <span class="task-row-owner">{{owner}}</span>
-      {{else if (test (userLevel @root.user.level "admin") "||" (test user_id "==" @root.user.uid))}}
-        <a class="link task-row-owner" href="/ui/users/{{user_id}}/tasks{{#if @root.params.type}}?type={{encodeURIComponent @root.params.type}}{{#if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}&amp;status={{@root.params.status}}{{/if}}{{else if (test @root.params.status "&&" (test @root.params.status "!=" "all"))}}?status={{@root.params.status}}{{/if}}">{{owner}}</a>
-      {{else}}
-        <span class="task-row-owner">{{owner}}</span>
-      {{/if}}
-    </b>
+    {{#if @root.account}}
+      {{#if (test user_id "!=" @root.account.uid)}}{{> owner }}{{/if}}
+    {{else}}
+      {{> owner }}
+    {{/if}}
   {{/if}}
   <time class="entry-time" datetime="{{dateString ctime "iso"}}">{{dateString ctime}}</time>
 </span>
