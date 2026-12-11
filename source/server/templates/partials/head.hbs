@@ -102,6 +102,10 @@
 </style>
 
 
+{{!-- The faces the interfaces are drawn in, eCorpus' and Voyager's: asked for now, they're there for the first layout.
+  Otherwise the browser only asks for each one when it lays out text in it, and lays the page out again when it arrives. --}}
+<link rel="preload" href="/dist/fonts/open-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/dist/fonts/open-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/dist/fonts/fonts.css">
 {{!-- eCorpus UI styles: left out of Voyager pages (bare), which bring their own and would clash with them --}}
 {{#unless bare}}
