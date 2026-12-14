@@ -37,9 +37,9 @@ TCP port used by the service. Also accepts a filesystem path to listen on a Unix
 
 ##### PUBLIC
 
- > `true`
+ > `true` (`false` in the Docker image)
 
-Default access of newly created scenes.
+Public access of newly created scenes: `true` makes them readable by anyone, `false` keeps them to signed-in users.
 
 Does not modify existing scenes. It is still possible to create a publicly accessible scene by changing its permissions even if `PUBLIC=0`.
 
@@ -75,6 +75,12 @@ Sometimes useful to repair migration errors, but generates a risk of data loss.
  > `true`
 
 Set to `false` to disable periodic database cleanup.
+
+##### DATABASE_POOL_SIZE
+
+ > `8`
+
+Number of connections the pool may open. The server uses one more, for notifications: keep this below the database's connection limit, with some room for maintenance.
 
 #### Directories
 
@@ -180,6 +186,8 @@ Name of the instance. Replaces **eCorpus** in the interface.
 
 Hostname advertised by the instance (used in particular to build the default [CONTACT_EMAIL](#contact_email)).
 
+In a container, Docker itself sets `HOSTNAME` to the container's ID, which locks the option to that value. Set `HOSTNAME` (or `CONTACT_EMAIL`) in the compose file to use your domain name.
+
 ##### COLOR_PRIMARY / COLOR_SECONDARY
 
 *Hot-editable*
@@ -187,6 +195,14 @@ Hostname advertised by the instance (used in particular to build the default [CO
  > `#e6b900` / `#4735df`
 
 Interface theme colors, as a CSS color value (e.g. `#rrggbb`).
+
+##### DEFAULT_LANGUAGE
+
+*Hot-editable*
+
+ > `en`
+
+Interface language (`en` or `fr`) used when the visitor expressed no supported preference.
 
 #### Scheduled tasks
 
@@ -213,6 +229,14 @@ Retention period (in days) for failed tasks. `0` disables cleanup.
  > `3600`
 
 Maximum time (in seconds) before a stuck task is aborted and marked as failed. `0` disables the timeout.
+
+##### ACTIVITY_STREAM_SECONDS
+
+*Hot-editable*
+
+ > `900`
+
+How long (in seconds, within 20%) an activity stream stays open before it has to reconnect. It is the longest a change of permissions can take to reach an open stream.
 
 #### Experimental features
 

@@ -1,0 +1,14 @@
+{
+  "name": "ecorpus-docs-screenshots",
+  "private": true,
+  "type": "module",
+  "description": "Captures and encodes the doc site's eCorpus screenshots",
+  "scripts": {
+    "capture": "node capture.mjs",
+    "encode": "node encode.mjs"
+  },
+  "dependencies": {
+    "@playwright/test": "1.64.1",
+    "sharp": "^0.34.0"
+  }
+}

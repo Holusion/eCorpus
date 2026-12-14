@@ -61,7 +61,7 @@ ndfort PLY (.PLY)](#a-partir-dun-format-ply)
 
 Les modèles utilisent un système de PBR (*Physically Based Rendering*) permettant des rendus aussi photoréalistes que possible.
 
-<img src="/assets/img/doc/gltf_maps.jpg" width="100%" alt="types de textures supportées sur gltf" />
+<img class="shot" src="/assets/img/doc/gltf_maps.jpg" alt="types de textures supportées sur gltf" width="1405" height="952" loading="lazy" />
 
 
 
@@ -89,7 +89,7 @@ Les modèles utilisent un système de PBR (*Physically Based Rendering*) permett
 
 Vous pouvez utiliser [ce modèle au format .glb](/assets/3d/DamagedHelmet.glb).
 
-[<img src="/assets/img/doc/DamagedHelmet_Preview.jpg" width="35%" alt="Prévisualisation du modèle de Test" />](/assets/3d/DamagedHelmet.glb)
+[<img class="shot-small" src="/assets/img/doc/DamagedHelmet_Preview.jpg" alt="Aperçu du modèle de test DamagedHelmet" width="320" height="292" loading="lazy" />](/assets/3d/DamagedHelmet.glb)
 
 Vous n'avez pas de compte eCorpus ? Pas de soucis ! Le mode Stand Alone vous permet de tester vos modèles 3D sans avoir de compte sur une base eCorpus : 
 
@@ -126,7 +126,7 @@ Pour importer un modèle 3D, veuillez vous rendre dans la barre d'onglets tout e
 
 * File> Import> Sélectionner le format correspondant au modèle à importer
 
-<img src="/assets/img/doc/ExportSTLtoGLB_01.jpg" width ="500" height="500" alt="illustration models" />
+<img class="shot-small" src="/assets/img/doc/ExportSTLtoGLB_01.jpg" alt="illustration models" width="500" height="470" loading="lazy" />
 
 
 ##### Ajouter un add-on
@@ -305,7 +305,7 @@ Une fois votre modèle importé et édité sur Blender, vous pouvez l'exporter f
 * Selectionnez le ou les objets à exporter (Shift + clic Gauche pour ajouter des objets à votre sélection);
 * Allez dans File> Export> glTF 2.0 (.glb/.glft).
 
-<img src="/assets/img/doc/ExportSTLtoGLB_02.jpg" width ="500" height="500" alt="illustration models"/>
+<img class="shot-small" src="/assets/img/doc/ExportSTLtoGLB_02.jpg" alt="illustration models" width="500" height="470" loading="lazy" />
 
 #### Si l'extension GLB n'apparait pas dans la liste
 
@@ -315,7 +315,7 @@ Il est possible que l'extention glTF n'apparaisse pas dans la liste de format di
 
 Une fois le bouton d'export glTF cliqué, un pop-up apparaitra pour vous demander dans quel dossier et sous quel nom votre fichier sera enregistré. Vous trouverez également des paramètres d'export à droite de cette nouvelle fenêtre.
 
-<img src="/assets/img/doc/ExportGLB_00.jpg" width ="300" height="700" alt="illustration models"/>
+<img class="shot-small" src="/assets/img/doc/ExportGLB_00.jpg" alt="illustration models" width="296" height="789" loading="lazy" />
 
 Voici les paramètres recommandés pour vos exports en GLB. 
 

@@ -7,7 +7,7 @@ rank: 8
 
 Un objet 3D est constitué d'informations numériques destiné à recréer une surace en relief. Cette surface se traduit d'un maillage composé de polygones, notamment de triangles et de <span style="text-decoration: underline dotted; cursor: help;" title="Un quad est une structure polygonale composée de 4 côtés, soit deux triangles">**quads**</span>.
 
-<img src="/assets/img/doc/Blender_Mesh_01.jpg" width ="35%" alt="schéma de la composition d'un polygone 3D"/>
+<img class="shot-small" src="/assets/img/doc/Blender_Mesh_01.jpg" alt="schéma de la composition d'un polygone 3D" width="469" height="339" loading="lazy" />
 
 Un maillage est donc constitué de faces, <span style="text-decoration: underline dotted; cursor: help;" title="Un edge correspond à l'arrête d'une figure">**d'edges**</span> et <span style="text-decoration: underline dotted; cursor: help;" title="Un vertex correspond au sommet d'une figure">**de vertices**</span>, et peut être plus ou moins complexe en fonction du nombre de polygones qui le constitue.
 

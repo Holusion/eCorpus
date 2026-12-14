@@ -11,7 +11,7 @@ Guided tours of eCorpus scenes are the perfect tool to provide a guideline for y
 
 ## Presentation of guided tours
 
-<iframe src="https://pod.univ-lille.fr/video/40137-creation-dune-visite-guidee-sur-ecorpus/?is_iframe=true" width="800" height="450" style="padding: 0; margin: 0; border:0" allowfullscreen title="Création d'une visite guidée sur eCorpus" ></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://pod.univ-lille.fr/video/40137-creation-dune-visite-guidee-sur-ecorpus/?is_iframe=true" title="Création d'une visite guidée sur eCorpus" allowfullscreen loading="lazy"></iframe></div>
 
 
 ### Summary
@@ -29,13 +29,13 @@ Guided tours constitute the most complex eCorpus functionality to use, but also 
 This functionality allows the creation of a real path, composed of steps, which will guide the user through the scene. 
 
 
-<img src="/assets/img/doc/Tour_01.jpg" width ="800" alt="illustration tours"/>
+<img class="shot" src="/assets/img/doc/Tour_01_en.webp" alt="List of guided tours in the viewer" width="1440" height="900" loading="lazy" />
 
 
 A **Tour** icon is displayed when the scene contains at least one guided tour. To view the list of available guided tours, simply click on the **Tour** icon.
 
 ## Create a guided tour
-<img src="/assets/img/doc/Tour_02.jpg" width ="800" alt="illustration tours"/>
+<img class="shot" src="/assets/img/doc/Tour_02_en.webp" alt="Voyager Story's Tours task" width="1440" height="900" loading="lazy" />
 
 
 Guided tours work very similar to articles. To create a guided tour, select the **Tours** button (**Tours** if your scene is in English) at the top of the Explorer.
@@ -46,7 +46,7 @@ The Task tab at the bottom left will then display the list of guided tours.
 Like articles, guided tours are stored directly in 3D models. It doesn't matter much which model you store your visits in. We therefore recommend only creating visits and articles in a single 3D model to help you find your way around.
 
 
-<img src="/assets/img/doc/Tour_03.jpg" width ="400" alt="illustration tours"/>
+<img class="shot-small" src="/assets/img/doc/Tour_03_en.webp" alt="List of guided tours and settings of the selected tour" width="318" height="573" loading="lazy" />
 
 To create a new guided tour, select a template and click on the **+** button.
 
@@ -59,12 +59,12 @@ We advise you to add a meaningful title and a catchy description to make your us
 
 ## Add steps to your visit
 
-<img src="/assets/img/doc/Tour_04.jpg" width ="800" alt="illustration tours"/>
+<img class="shot" src="/assets/img/doc/Tour_04_en.webp" alt="A selected tour: the tour editor opens below the 3D view" width="1440" height="900" loading="lazy" />
 
 
-To add stops to your guided tour, you must first select the tour in question in the “Guided Tour” section. Then, go to the **Tour editor** tab below the Explorer.
+To add stops to your guided tour, you must first select the tour in question in the “Guided Tour” section. The tour editor then opens below the Explorer.
 
-<img src="/assets/img/doc/Tour_05.jpg" width ="700" alt="illustration tours"/>
+<img class="shot" src="/assets/img/doc/Tour_05_en.webp" alt="Tour editor: steps and the Create button" width="1120" height="257" loading="lazy" />
 
 
 Once in the Tour Editor, click on the **Create** button to create a new stage.
@@ -76,7 +76,7 @@ You can change the step title via the **Title** parameter on the far right.
 
 
 ### Update your step
-<img src="/assets/img/doc/Tour_06.jpg" width ="700" alt="illustration tours"/>
+<img class="shot" src="/assets/img/doc/Tour_06_en.webp" alt="Tour editor: the Update button and the step's duration" width="1120" height="257" loading="lazy" />
 
 If you want to change or update a state shown in a stage, click the **Update** button in the Tour Editor.
 

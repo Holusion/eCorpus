@@ -10,7 +10,7 @@ Guided tours are an important tool in DPO-Voyager due to their utility and high 
 
 Essentially, guided tours serve to provide a narrative framework for an eCorpus scene. The steps are most often used to highlight different viewpoints of the same model, encourage the reading of articles or annotations... However, it is also possible to go further, by animating parts of an object to show how it works, for example.
 
-<iframe name="eCorpus Voyager" src="https://ecorpus.holusion.com/ui/scenes/Lock_Stator/view?lang=FR" width="800" height="450" allow="xr; xr-spatial-tracking; fullscreen"></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://ecorpus.holusion.com/ui/scenes/Lock_Stator/view?lang=FR" title="eCorpus Voyager" allow="xr; xr-spatial-tracking; fullscreen" loading="lazy"></iframe></div>
 
 
 
@@ -133,7 +133,7 @@ _For example, a lever will have its pivot point at its base, while a door will h
 
 Pivot points can be changed directly on the **GLB file** via a modeling application, such as Blender. However, they are **automatically recalculated based on their location in the DPO-Voyager scene**.
 
-_Note the difference between the object's "local" pivot point, which influences the translation parameters in the Pose tab, and the object's "global" pivot point, which is defined by its orientation and position in the Pose tab._
+_Note the difference between the object's "local" pivot point, which influences the translation parameters in the Pose panel, and the object's "global" pivot point, which is defined by its orientation and position in the Pose panel._
 
 ##### How to correctly reposition your object's pivot point
 
@@ -141,11 +141,11 @@ The pivot point of an object imported into eCorpus is automatically set accordin
 
 Consequently, centering an object in the center of the scene in its initial configuration will automatically define its pivot point at the center of the object.
 
-**Note** this configuration change is made only in the **"Pose"** tab of DPO-Voyager's Edit mode. You can learn more about this tool in [this guide](..//tutorials/import).
+**Note** this configuration change is made only in the **"Pose"** panel of DPO-Voyager's Edit mode. You can learn more about this tool in [this guide](..//tutorials/import).
 
 **Tip** If you wish to reposition the pivot point on your object without changing its location in the scene, you can "compensate" for the modifications made by the **Pose** changes by editing the Position **Parameters** of your object.
 
-_Example: If you move your object by 0.5 on an axis in the Pose tab, add the inverse value, here -0.5, in the correct axis of the object's Parameter tab._
+_Example: If you move your object by 0.5 on an axis in the Pose panel, add the inverse value, here -0.5, in the correct axis of the object's Parameter tab._
 
 * If you want to improve your object's **rotation**, make sure to change its position relative to the center of the scene.
 
@@ -202,13 +202,13 @@ This state is **animatable in guided tours**, which can be very practical to avo
 
 By default, annotations do not have Tags when they are created. The container provided to receive this information is empty.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_24.jpg" width ="400" alt="Tag parameter in an annotation" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_24.jpg" alt="Tag parameter in an annotation" width="400" height="776" loading="lazy" />
 
 To add Tags, no particular creation step is needed. Select the desired annotation and write the name of your chosen Tag in the container provided for this purpose.
 
 You will notice the appearance of this Tag in a small pane at the bottom of the Explorer, as shown in the example below.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_23.jpg" width ="700" alt="Example of an annotation and its Tag displayed in the Explorer" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_23.jpg" alt="Example of an annotation and its Tag displayed in the Explorer" width="1683" height="806" loading="lazy" />
 
 **Warning** the name of a Tag constitutes an annotation category to be displayed visible by all viewers of the scene. Therefore, please ensure that **this name best reflects the category** it represents.
 
@@ -240,15 +240,15 @@ Thanks to this system, it is therefore possible to **make several 3D models appe
 
 In order to simplify the creation of Guided Tour steps, not all features that can be taken into account in their animation are activated by default. For example, if you wish to change the color of your model from one step to another, you will first need to activate the corresponding function in the **guided tour parameters**.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_09.jpg" width ="700" alt="Highlighted Guided Tours tab" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09_en.webp" alt="Voyager Story's task bar, with the Tours task active" width="1440" height="47" loading="lazy" />
 
 These **Parameters** are available in the **"Tours"** tab at the top of the Explorer. In the lower left, in the list of created guided tours, a series of icons is available.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_11.jpg" width ="400" alt="Highlighted Guided Tour Parameters tab" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11_en.webp" alt="Tours task: the tour settings button, on the right" width="318" height="573" loading="lazy" />
 
 The guided tour parameters icon is represented by three horizontal bars, on the far right of the line.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_12.jpg" width ="400" alt="Highlighted Guided Tour Parameters tab" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12_en.webp" alt="Settings the tour animates: Interface, Reader, Viewer, Navigation… Slicer, Models" width="318" height="573" loading="lazy" />
 
 You will notice that three icons are already active in this list: Reader, Viewer, and Navigation. **It is not recommended to deactivate them** to avoid creating errors in the application.
 
@@ -267,7 +267,7 @@ They correspond to the data to be taken into account when creating guided tour s
 |**Model**| Quality| Allows you to change the Derivative of your model. Changes the model based on the quality chosen during its import| Models |
 |**Object** | Visible| Allows you to make your object appear or disappear| Models |
 |**Material**| Override| Decides whether the changes defined in these parameters are visible or not| Models|
-| | Slicer Enabled| Decides whether the object is affected by the Cut Tool| Models |
+| | Slicer Enabled| Decides whether the object is affected by the Slice Tool| Models |
 | | Base Color| Adds a definable tint to your model's texture by multiplication| Models |
 | | Opacity| Defines your model's transparency (only visible with a Default Shader) | Models |
 | | Roughness| Defines your model's shininess (a low value defines a shiny object)| Models |
@@ -286,11 +286,11 @@ As a practical example, here is an exercise that we will explain step-by-step so
 
 **If you do not yet have an eCorpus base or account, you can still participate in this exercise via a [StandAlone](https://ecorpus.fr-scv.fr/ui/standalone) scene.**
 
-<iframe name="eCorpus Voyager" src="https://ecorpus.fr-scv.fr/ui/standalone?lang=FR" width="800" height="450" allow="xr; xr-spatial-tracking; fullscreen"></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://ecorpus.fr-scv.fr/ui/standalone?lang=FR" title="eCorpus Voyager" allow="xr; xr-spatial-tracking; fullscreen" loading="lazy"></iframe></div>
 
 Here's what the scene looks like once this exercise is complete:
 
-<iframe name="eCorpus Voyager" src="https://ecorpus.holusion.com/ui/scenes/eCorpusTutorial_AnimatedTours/view?lang=FR" width="800" height="450" allow="xr; xr-spatial-tracking; fullscreen"></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://ecorpus.holusion.com/ui/scenes/eCorpusTutorial_AnimatedTours/view?lang=FR" title="eCorpus Voyager" allow="xr; xr-spatial-tracking; fullscreen" loading="lazy"></iframe></div>
 
 #### Step 1: Define the fragmentation of your 3D model
 
@@ -319,7 +319,7 @@ This kind of reasoning is not simple and requires experience, don't worry if thi
 
 You can download the main 3D models used in this exercise: [By clicking here](/assets/3d/ExerciceTuto.zip)
 
-[<img src="/assets/img/doc/AnimatedTour_Exo_25.jpg" width="400" alt="Test model preview" />](/assets/3d/ExerciceTuto.zip)
+[<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_25.jpg" alt="Preview of the exercise's lock" width="400" height="221" loading="lazy" />](/assets/3d/ExerciceTuto.zip)
 
 #### Step 2: Import your 3D models into the scene
 
@@ -329,21 +329,21 @@ _Warning, the chosen name will be visible in the scene link. It is therefore imp
 
 If you are using the StandAlone scene, you will not need to go through this scene creation step.
 
-Once your scene is created, switch it to edit mode, and drag and drop the rest of the models.
+Once your scene is created, switch it to edit mode, and import the rest of the models one by one: drop each file in the page, or click the Navigator's "**Import**" button. The "**Import File**" window opens.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_01.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_01_en.webp" alt="&quot;Import File&quot; window with the Lock_Ressort2.glb file" width="472" height="438" loading="lazy" />
 
-For each model, remember to choose a Derivative quality (preferably High).
+For each model, remember to choose its quality under "**Qualities**" (preferably High).
 
-<img src="/assets/img/doc/AnimatedTour_Exo_02.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_02_en.webp" alt="Importing a new model named &quot;Ressort 2&quot;, in High quality" width="472" height="438" loading="lazy" />
 
-* If you want to replace an object in your scene, select the name of the object to replace in this menu.
+* If you want to replace an object in your scene, choose "**Existing model**", then the object to replace.
 
-* If you want to add a new object to the scene, click on the frame titled "Add a model" and name it so that you can easily recognize it.
+* If you want to add a new object to the scene, choose "**New model**" and name it so that you can easily recognize it.
 
-You can then click on "Import a model" to finish importing your model.
+You can then click on "**Import Model**" to finish importing your model.
 
-_At the top of this menu is the name of the file you are trying to import. Following this example image, we are trying to import the Lock_Ressort1.glb file. The chosen quality is High, the "add a model" parameter is selected and named "Ressort" accordingly._
+_At the top of this menu is the name of the file you are trying to import. Following this example image, we are trying to import the Lock_Ressort1.glb file. The chosen quality is High, "New model" is selected and named "Ressort" accordingly._
 
 **You don't see your models appearing in the scene?** This is normal, we will see in the next point how to solve this problem.
 
@@ -353,17 +353,17 @@ Between the export and import of 3D models, it is very common for the measuremen
 
 To check the measurement units of your model, we will go to the parameters of our objects.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_04.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_04_en.webp" alt="The key selected: its settings show below the Navigator" width="1440" height="900" loading="lazy" />
 
 Then select the key, either by clicking on its 3D model in the Explorer, or by clicking on its name in the Navigator.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_03.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_03_en.webp" alt="The exercise scene's Navigator, with the key selected" width="318" height="331" loading="lazy" />
 
 In the object's parameters, you will find the "Local Units" option. This is the current unit of measurement of the selected object.
 
 Note that the key has measurement units specified in meters (m).
 
-<img src="/assets/img/doc/AnimatedTour_Exo_05.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_05_en.webp" alt="The key's settings: transform, model, object and material" width="320" height="600" loading="lazy" />
 
 By checking the rest of the objects, we can see that their units of measurement are defined in centimeters (cm).
 
@@ -375,11 +375,11 @@ Now, all the objects in the scene are too small. DPO-Voyager scenes have a unit 
 
 If LocalUnits define the unit of measurement of an object, GlobalUnits define the unit of measurement of the scene.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_06.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_06_en.webp" alt="The Pose button at the top of the key's settings" width="320" height="56" loading="lazy" />
 
-This parameter is located in the Pose tab at the top of the Explorer.
+This parameter is in the Pose panel: select a model in the Navigator, then click the **Pose** button at the top of its **Settings**.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_07.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_07_en.webp" alt="Pose panel: Global Units and Item Units" width="318" height="276" loading="lazy" />
 
 In **Global Units**, change the units from meters (m) to centimeters (cm). If you haven't already, you can also take the opportunity to change the object's units to cm in ItemUnits (parameter just below GlobalUnits).
 
@@ -387,7 +387,7 @@ In **Global Units**, change the units from meters (m) to centimeters (cm). If yo
 
 In this step, we will check, object by object, their parameters, their correct rotation axes, and modify their material to assign them a color.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_04.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_04_en.webp" alt="The key selected: its settings show below the Navigator" width="1440" height="900" loading="lazy" />
 
 In the **Parameters** tab, select each object to ensure they function as you wish. Here are the verification steps to help you:
 
@@ -397,7 +397,7 @@ First, we check the stator. This part hides the finest pieces, like the pins, so
 
 * **Transform** If you remember [step 1](#step-1-define-the-fragmentation-of-your-3d-model), the stator does not move, so no verification is necessary at this level.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** These parameters are used to change the visual aspect of the object.
 
@@ -421,7 +421,7 @@ Next, we check the key:
 
     * The most important rotation is when the key performs a rolling motion to operate the cylinder. After verification, this movement occurs without problems on the Z-axis.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** These parameters are used to change the visual aspect of the object.
 
@@ -441,7 +441,7 @@ Next, we check the Cylinder and the Bolt (both in the same object):
 
     * The most important rotation is when the cylinder performs a rolling motion by key actuation. After verification, this movement occurs without problems on the Z-axis.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** These parameters are used to change the visual aspect of the object.
 
@@ -463,7 +463,7 @@ Next, we check the Pins one by one:
 
     * The most important rotation is when the pin performs a rolling motion by the action of the key and the cylinder. After verification, this movement occurs without problems on the Z-axis.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** These parameters are used to change the visual aspect of the object.
 
@@ -483,7 +483,7 @@ Next, we check the Counter-Pins one by one:
 
     * The most important movement is when the counter-pin moves up and down depending on whether the key is inserted into the stator or not. After verification, this movement occurs without problems on the Y-axis.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** These parameters are used to change the visual aspect of the object.
 
@@ -511,7 +511,7 @@ To be as practical as possible, we want the spring to maintain a fixed point at 
 
 To learn more about repositioning a pivot point, please refer to [this guide](#how-to-properly-position-an-objects-pivot-point).
 
-In the Pose tab, we will reposition each spring so that its lowest part is positioned at the center of the scene (at the intersection of the three colored axes). For better visibility, do not hesitate to make the other objects invisible.
+In the Pose panel, we will reposition each spring so that its lowest part is positioned at the center of the scene (at the intersection of the three colored axes). For better visibility, do not hesitate to make the other objects invisible.
 
 **Reminder** Once the object is repositioned, note its new position values. In the object's parameters, enter the opposite values in the corresponding axes (_example_: if Y = 10 in the Pose, Y = -10 in the object's parameters).
 
@@ -534,7 +534,7 @@ Here are the correct values for each spring (spring 1 is closest to the cylinder
     * **Parameters** X = 0 / Y = -0.26 / Z = 0.18
 
 
-<img src="/assets/img/doc/AnimatedTour_Exo_08.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_08.jpg" alt="illustration Media Voyager" width="400" height="382" loading="lazy" />
 
 * **Material** These parameters are used to change the visual aspect of the object.
 
@@ -550,31 +550,31 @@ Here are the correct values for each spring (spring 1 is closest to the cylinder
 
 Once all these preparations are complete, we can move on to creating the guided tour.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_09.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_09_en.webp" alt="Voyager Story's task bar, with the Tours task active" width="1440" height="47" loading="lazy" />
 
 In the **Tours** tab (at the top of the Explorer).
 
-<img src="/assets/img/doc/AnimatedTour_Exo_10.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_10_en.webp" alt="Tours task: the button that creates a tour" width="318" height="573" loading="lazy" />
 
 Create a new guided tour.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_11.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_11_en.webp" alt="Tours task: the tour settings button, on the right" width="318" height="573" loading="lazy" />
 
 Open the Guided Tour parameters by clicking on the icon forming three horizontal bars, on the far right.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_12.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_12_en.webp" alt="Settings the tour animates: Interface, Reader, Viewer, Navigation… Slicer, Models" width="318" height="573" loading="lazy" />
 
 For this exercise, we will need to select the parameters:
 
 * **Models** to animate the change of object parameters (their visibility, material properties, etc.);
 
-* **Slicers** to allow the stator to be cut using the Cut Tool.
+* **Slicers** to allow the stator to be cut using the Slice Tool.
 
 In the **Parameters**, select the Stator and make it visible again.
 
 **Remember to save your scene regularly**, unless you are using standalone mode.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_13.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_13_en.webp" alt="Tour editor of a tour with no step yet" width="1120" height="257" loading="lazy" />
 
 Next, we will create the first step of our guided tour. The creation of these steps is not always done in chronological order, but in the order in which it is most logical to create them. Therefore, it is advisable to rename your steps only at the very end, when they have finished being created and the tour's composition is sure to be suitable.
 
@@ -582,37 +582,37 @@ This created step is a perfect example: the key, the pin-related mechanisms, etc
 
 For the purposes of this exercise, we will call it **step A**.
 
-Before creating a new step, it is important to prepare the object parameters to prepare the animation of the Cut Tool.
+Before creating a new step, it is important to prepare the object parameters to prepare the animation of the Slice Tool.
 
-##### Animating the Cut Tool
+##### Animating the Slice Tool
 
 The stator is here represented as solid: it is therefore impossible to see the internal mechanism. In the Lock scene presented in the introduction of this page, the stator is present in the form of two distinct models: a solid stator, and a stator cut in half. The two objects alternate as needed via the **Visible** Options in the object parameters.
 
-Here, we will use another method: with a single model, that of the solid stator, we will be able to obtain a stator cut in half via the **Cut Tool**.
+Here, we will use another method: with a single model, that of the solid stator, we will be able to obtain a stator cut in half via the **Slice Tool**.
 
 During step 4, we activated the **Slicer** guided tour parameter, which allows the animation of this tool in guided tours. We can therefore indicate in the step which objects will be affected by this tool.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_14.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_14.jpg" alt="illustration Media Voyager" width="1247" height="549" loading="lazy" />
 
 We will display the Scene Tools by clicking on the corresponding icon to the left of the Explorer. A tab will then open at the bottom of the Explorer.
 
-By selecting the **Cut** Option, you will access the corresponding Tool.
+By selecting the **Slice** option, you will access the corresponding Tool.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_15.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_15.jpg" alt="illustration Media Voyager" width="1247" height="549" loading="lazy" />
 
-First, we activate the Cut Tool by clicking on the "Off" button to switch it to "On". The X-axis is the default cutting axis selected, it is also the correct axis for this exercise. The slider labeled "Position" defines the state of the cut. Position it in the middle so that the stator is cut in half.
+First, we activate the Slice Tool by clicking on the "Off" button to switch it to "On". The X-axis is the default cutting axis selected, it is also the correct axis for this exercise. The slider labeled "Position" defines the state of the cut. Position it in the middle so that the stator is cut in half.
 
 The rest of the objects are also affected by this Tool.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_04.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_04_en.webp" alt="The key selected: its settings show below the Navigator" width="1440" height="900" loading="lazy" />
 
 To remedy this, go to the Parameters tab.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_16.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_16.jpg" alt="illustration Media Voyager" width="400" height="424" loading="lazy" />
 
 Deactivate the SlicerEnabled Option in the parameters of all objects, except the Stator.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_17.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_17_en.webp" alt="Tour editor toolbar, Create button" width="1120" height="40" loading="lazy" />
 
 We will remember to update the step by clicking on the "Update" button in the **Tour Editor** at the bottom of the Explorer.
 
@@ -620,7 +620,7 @@ _Why didn't we set it up before?_: the state of this option is set to On by defa
 
 _Why not set it up later?_: New steps take the exact state of the scene and parameters at the time of their creation. If an option is active by default, it will be active in all steps. Changing a parameter would therefore mean updating all already created steps.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_18.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_18.jpg" alt="illustration Media Voyager" width="1032" height="490" loading="lazy" />
 
 Finally, we can create a new step that will animate this cut.
 
@@ -636,9 +636,9 @@ _If you accidentally update a step by slightly moving the viewpoint, creating an
 
 This step will serve as an introduction to the guided tour. Currently, it is placed in the second position in the step list. To place it in the first place, click on the "Move up" icon.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_21.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_21_en.webp" alt="Tour editor toolbar, Update button" width="1120" height="40" loading="lazy" />
 
-Then deactivate the Cut Tool by clicking on the button to set it to "Off".
+Then deactivate the Slice Tool by clicking on the button to set it to "Off".
 
 **Tip**: to obtain a better transition effect between these two steps: place the "Position" slider all the way to the right. Remember to update the step to save these changes.
 You will notice that the cursor moves between the two steps: this is the Transition between steps which interpolates the states of the two steps. Note that this visually animates the cutting effect.
@@ -647,7 +647,7 @@ You will notice that the cursor moves between the two steps: this is the Transit
 
 In the first step of the tour, where the stator is shown solid, we will move the key so that it is outside the stator.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_19.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_19_en.webp" alt="The key's settings: Z position at 0.5" width="320" height="462" loading="lazy" />
 
 In the Key object's parameters, we will adjust its Position Transform on the Z-Axis, setting it to 0.5.
 
@@ -659,7 +659,7 @@ We will name this new step: **Step C**.
 
 We will need to change the rotation of the key, the cylinder, and the four pins. These objects are driven by the same action, so they will consequently have the same rotation.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_20.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/AnimatedTour_Exo_20_en.webp" alt="The key's settings: Z rotation at 45" width="320" height="462" loading="lazy" />
 
 In the object **Parameters**, change the rotation of the Z-axis to a value of 45. Repeat this change for the objects mentioned just before.
 
@@ -697,7 +697,7 @@ It is still possible to check locations without fear: zoom in space, place a par
 
 * You can apply the changes from step D to step B, namely update the Position of the pins and counter-pins, as well as the scale of the springs;
 
-* Steps B and D only have one difference: the state of the Cut tool. You can therefore delete step B, create a new step from step D (to start again with a similar step), place it at the top of the list, and deactivate the Cut Tool.
+* Steps B and D only have one difference: the state of the Cut tool. You can therefore delete step B, create a new step from step D (to start again with a similar step), place it at the top of the list, and deactivate the Slice Tool.
 
 The two methods described are optional and lead to the same result. The first is more reliable, as it does not require deletion or list changes in the Tour Editor. The second is faster, especially when it is necessary to modify many objects at once.
 
@@ -707,13 +707,13 @@ Here, we will see how to use annotation Tags to annotate the scene according to 
 
 For the purposes of this exercise, we want to place the annotations at steps B and D. We start by selecting step B.
 
-<img src="/assets/img/doc/AnimatedTour_Exo_22.jpg" width ="600" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_22_en.webp" alt="Voyager Story's task bar, with the Annotations task active" width="1440" height="47" loading="lazy" />
 
 Go to the **Annotation** tab, at the top of the Explorer. We will start by creating annotations for the external mechanism.
 
 First, select the Stator. For this exercise, only the annotation title and its tag will be changed. Feel free to go further if you wish: _why not try setting your annotations to Extended and adding descriptions?_
 
-<img src="/assets/img/doc/AnimatedTour_Exo_23.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/AnimatedTour_Exo_23.jpg" alt="illustration Media Voyager" width="1683" height="806" loading="lazy" />
 
 By clicking on the "Create" icon, then on the stator, an annotation is created. In its parameters, we change its title to "Stator", and indicate its Tag as "External Mechanism".
 

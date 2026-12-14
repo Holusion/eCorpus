@@ -13,7 +13,7 @@ eCorpus uses the DPO-Voyager 3D viewer.
 ## eCorpus Features
 
 
-<iframe src="https://pod.univ-lille.fr/video/40075-introduction-a-ecorpus/?is_iframe=true" width="800" height="450" style="padding: 0; margin: 0; border:0" allowfullscreen title="Introduction à eCorpus" ></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://pod.univ-lille.fr/video/40075-introduction-a-ecorpus/?is_iframe=true" title="Introduction à eCorpus" allowfullscreen loading="lazy"></iframe></div>
 
 ## Try eCorpus
 
@@ -21,7 +21,7 @@ eCorpus uses the DPO-Voyager 3D viewer.
 
 You can use [this model to start your trial](/assets/3d/DamagedHelmet.glb).
 
-[<img src="/assets/img/doc/DamagedHelmet_Preview.jpg" width="35%" alt="Prévisualisation du modèle de Test" />](/assets/3d/DamagedHelmet.glb)
+[<img class="shot-small" src="/assets/img/doc/DamagedHelmet_Preview.jpg" alt="Preview of the DamagedHelmet test model" width="320" height="292" loading="lazy" />](/assets/3d/DamagedHelmet.glb)
 
 Don't have an eCorpus account? No problem ! Stand Alone mode allows you to test your 3D models without having an account on an eCorpus database:
 

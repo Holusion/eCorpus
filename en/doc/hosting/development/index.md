@@ -60,7 +60,7 @@ Commit the changes to the URL and the submodule's HEAD.
 
 The server part of the code is tested with [mocha](https://mochajs.org/){:target="_blank"} and [chai](https://www.chaijs.com/){:target="_blank"}. See `source/server/**/*.test.js`.
 
-Run the unit tests with:
+The tests create their own databases: they need a local PostgreSQL server that lets the current user create them (for example through `pg_virtualenv`, from the `postgresql-common` package). Run the unit tests with:
 
 ```
 npm test

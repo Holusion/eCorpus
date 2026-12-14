@@ -11,7 +11,7 @@ Souvent delaissé à tord, la narration audio est un véritable atout dans l'imm
 
 ## Présentation de la fonction Audio
 
-<iframe src="https://pod.univ-lille.fr/video/43709-creation-de-contenus-audio-pour-ecorpus/?is_iframe=true" width="640" height="360" style="padding: 0; margin: 0; border:0" allowfullscreen title="Création de contenus audio pour eCorpus" ></iframe>
+<div class="media ratio ratio-16x9"><iframe src="https://pod.univ-lille.fr/video/43709-creation-de-contenus-audio-pour-ecorpus/?is_iframe=true" title="Création de contenus audio pour eCorpus" allowfullscreen loading="lazy"></iframe></div>
 
 ## Tester une scène audio sur eCorpus
 {% include voyager.html url="https://ecorpus.holusion.com/ui/scenes/BoulogneSurMer_Gargouille/view" title="Gargouille de Boulogne-sur-Mer" class="h-100" %}
@@ -58,15 +58,15 @@ Pour ceux à la recherche d'un **logiciel d'édition audio libre et gratuit**, n
 
 Afin de pouvoir utiliser une narration audio dans eCorpus, il est indispensable **d'importer les fichiers .mp3 voulus dans la scène eCorpus à éditer**. Rendez-vous tout d'abord sur votre base de données eCorpus, et sélectionnez le bouton **"Editer"** dans la scène à mettre à jour. Si vous souhaitez revoir les paramètres importants de création et d'édition de scène, veuillez vous rendre sur [ce guide](import).
 
-<img src="/assets/img/doc/Audio_01.jpg" width ="900" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Audio_01.webp" alt="Scène ouverte dans Voyager Story" width="1440" height="900" loading="lazy" />
 
 Une fois dans le mode Edition de votre scène, rendez-vous dans l'onglet **"Media"**, en haut à gauche de votre page.
 
-<img src="/assets/img/doc/Audio_02.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Audio_02.webp" alt="Onglet Media : les fichiers de la scène, dont le dossier audio" width="320" height="573" loading="lazy" />
 
 Cet onglet représente tous les médias annexes présents dans votre scène, tels que les modèles 3D importés et les images capturées pour les miniatures. 
 
-Pour importer vos fichiers .mp3, **selectionnez-les pour venir les glisser-déposer directement dans l'onglet Média**.
+Pour importer vos fichiers .mp3, **selectionnez-les pour venir les glisser-déposer directement dans l'onglet Média**. Le bouton "**Import**" du Navigator les ajoute aussi, comme fichiers de la scène (voir [Importer des fichiers dans la scène](import.html#importer-des-fichiers-dans-la-scène)).
 
 #### Organiser ses Médias
 
@@ -74,7 +74,7 @@ Dans l'optique de garder une bonne visibilité dans vos Médias, l'onglet dispos
 
 ##### Créer des dossiers
 
-<img src="/assets/img/doc/Audio_10.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Audio_10.webp" alt="Barre d'outils de l'onglet Media, bouton de création de dossier" width="320" height="130" loading="lazy" />
 
 En cliquant sur le bouton en forme de dossier, il vous est possible de créer des dossiers que vous pouvez renommer comme bon vous semble. Vous pouvez, par exemple, créer un dossier "Audio" pour y ranger vos pistes audio, comme illustré ci-dessus.
 
@@ -82,7 +82,7 @@ _Conseil: si votre narration est multilingues, vous pouvez créer des sous-dossi
 
 ##### Supprimer des Médias
 
-<img src="/assets/img/doc/Audio_09.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Audio_09.webp" alt="Barre d'outils de l'onglet Media, bouton de suppression" width="320" height="130" loading="lazy" />
 
 Cliquer sur l'icône de poubelle pour supprimer un média sélectionner.
 
@@ -92,21 +92,21 @@ Cliquer sur l'icône de poubelle pour supprimer un média sélectionner.
 
 Une fois vos médias importé, il est important de créer des **éléments Audio**. Ces éléments ont un fonctionnement très similaire aux annotations.
 
-<img src="/assets/img/doc/Audio_03.jpg" width ="900" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Audio_03.webp" alt="Tâche Audio de Voyager Story" width="1440" height="900" loading="lazy" />
 
 Afin d'ouvrir l'onglet scpécifique aux éléments audio, cliquez sur l'onglet **Audio** disponible en haut de l'Explorer, à droite de bouton de **Visites Guidées**.
 
-<img src="/assets/img/doc/Audio_04.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Audio_04.webp" alt="Liste des éléments sonores et boutons Créer et Supprimer" width="318" height="573" loading="lazy" />
 
 Une fois cliqué, l'onglet élements audio s'ouvrira en bas à gauche de l'Explorer, juste en dessous de l'onglet comprenant les Médias, dans lequel sont déposés les médias audio.
 
 Cet onglet se compose d'une liste comprenant les éléments audio créés, ainsi que deux boutons:
 
-##### Create
+##### Créer
 
 Ce bouton permet de créé un élément audio.
 
-##### Delete
+##### Supprimer
 
 Ce bouton permet de supprimer un élément audio. Il est grisé et inutilisable si la liste d'élément audio est vide.
 
@@ -126,7 +126,7 @@ Ce paramètre permet de définir la piste audio selon la langue désirée. **Un 
 
 ##### Filepath
 
-<img src="/assets/img/doc/Audio_11.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Audio_11.webp" alt="Paramètres Title, Language, Filepath et CaptionPath d'un élément sonore" width="318" height="130" loading="lazy" />
 
 
 Ce paramètre contient la piste audio utilisé par l'élément. Pour y attribuer une piste audio, **sélectionnez-là dans les médias, et glisser-déposer la piste directement dans le conteneur du Filepath**.
@@ -183,13 +183,13 @@ L'icône Narration est très utile pour ajouter un aspect immersif via une narra
 
 **Pour activer le paramètre de Narration**, rendez-vous dans l'onglet **Audio** et sélectionner l'élément audio que vous souhaitez passer en Narration Audio. Si vous souhaitez revoir l'étape pour accéder à cet onglet, veuillez vous réferrer [au point précédent](#mettre-en-scène-des-pistes-audio).
 
-<img src="/assets/img/doc/Audio_05.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Audio_05.webp" alt="Paramètres d'un élément sonore, avec IsNarration activé" width="318" height="573" loading="lazy" />
 
 Une fois le bon élément audio selectionné, vous pouvez cliquer sur le bouton **isNarration** pour activer l'icône Narration. Une fois activé, le bouton passe en bleu.
 
 **Attention**: vous ne pouvez avoir qu'un seul élément audio d'activé parmis tous les éléments audio. Il est impossible d'avoir plusieurs éléments partageant cette spécificité.
 
-<img src="/assets/img/doc/Audio_06.jpg" width ="900" alt="illustration Media Voyager" />
+<img class="shot" src="/assets/img/doc/Audio_06.webp" alt="Lecture de la narration dans le visualiseur" width="1440" height="900" loading="lazy" />
 
 Une fois cliqué, l'icône Narration fait apparaître une piste de lecture audio un haut de l'explorer. **La piste devrait se jouer automatiquement**.
 Si vous avez ajouter des sous-titres dans le paramètre "Captionpath" de l'élément, ils devraient s'afficher automatiquement lors de la lecture audio. 
@@ -197,7 +197,7 @@ Si vous avez ajouter des sous-titres dans le paramètre "Captionpath" de l'élé
 
 Si les sous-titrages ne s'affichent pas à la lecture d'une piste audio, alors qu'un fichier .vtt a bien été associé dans le Captionpath de l'élément audio, **vérifier que l'icône "CC" apparaissant en bas à droite de l'explorer est bien activé** (représenté par une couleur bleue).
 
-<img src="/assets/img/doc/Audio_12.jpg" width ="200" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Audio_12.jpg" alt="illustration Media Voyager" width="153" height="50" loading="lazy" />
 
 **Attention**: l'icône d'activation du sous-titrage **"CC"** n'est visible que lorsqu'une piste audio est en cours de lecture.
 
@@ -207,13 +207,13 @@ Si les sous-titrages ne s'affichent toujours pas, veuillez relire attentivement 
 
 A l'instar des Articles, il est tout à fait possible de **lier des éléments audio à des annotations**.
 
-<img src="/assets/img/doc/Audio_07.jpg" width ="400" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Audio_07.jpg" alt="illustration Media Voyager" width="400" height="471" loading="lazy" />
 
 Pour ce faire, sélectionnez l'annotation dans laquelle vous souhaiteriez ajouter un élément audio. 
 
 Cliquer sur la flêche dans le conteneur **Audio**, dans les paramètres de l'annotation, pour faire apparaître une liste déroulante contenant les éléments audio créés. Sélectionnez ensuite l'élément voulu.
 
-<img src="/assets/img/doc/Audio_08.jpg" width ="700" alt="illustration Media Voyager" />
+<img class="shot-small" src="/assets/img/doc/Audio_08.jpg" alt="illustration Media Voyager" width="802" height="507" loading="lazy" />
 
 Une fois l'annotation sauvegardé, une piste de lecture audio devrait s'afficher dans l'annotation.
 

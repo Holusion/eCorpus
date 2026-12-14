@@ -21,7 +21,7 @@ The Blender [GLTF export](https://github.com/KhronosGroup/glTF-Blender-IO){:targ
     <p> Click on <b>File > Export > glTF 2.0</b> to open the export window</p>
     <p>You can choose to export only selected items or the whole scene.</p>
     <figure>
-      <img alt="Screenshot of Blender's export menu" src="/assets/img/doc/blender_export_gltf.webp"/>
+<img class="shot-small" src="/assets/img/doc/blender_export_gltf.webp" alt="Screenshot of Blender's export menu" width="485" height="586" loading="lazy" />
       <figcaption>Blender's export menu</figcaption>
     </figure>
 </div>
@@ -29,7 +29,7 @@ The Blender [GLTF export](https://github.com/KhronosGroup/glTF-Blender-IO){:targ
 <h3>Export Options</h3>
 <div>
     <figure>
-      <img alt="screenshot of Blender's glTF export popup" src="/assets/img/doc/blender_export_gltf_options.webp"/>
+<img class="shot-small" src="/assets/img/doc/blender_export_gltf_options.webp" alt="screenshot of Blender's glTF export popup" width="249" height="544" loading="lazy" />
       <figcaption>glTF export popup</figcaption>
     </figure>
     <p>For advanced use cases, check out the official documentation at <a href="https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html" target="_blank">doc.blender.org</a>.</p>
@@ -55,7 +55,7 @@ Either import as a new scene or, to update an existing scene's model :
 ```sh
 curl -XPUT -H "Authorization: Bearer <token>" -d @</path/.to/file.glb> https://ecorpus.holusion.com/scenes/<scene-name>/models/<filename.glb>
 ```
-Then configure the model's derivatives (ref needed).
+A file with a new name must then be declared as one of the model's derivatives. The editor does both at once: in Voyager Story, the **Import** button of the Navigator uploads a model and picks its qualities, see [Import files into the scene](../../tutorials/import.html#import-files-into-the-scene).
 
 
 

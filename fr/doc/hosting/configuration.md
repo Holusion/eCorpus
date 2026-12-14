@@ -37,9 +37,9 @@ Port TCP utilisé par le service. Accepte aussi un chemin de fichier pour écout
 
 ##### PUBLIC
 
- > `true`
+ > `true` (`false` dans l'image Docker)
 
-Accès par défaut des scènes nouvellement créées.
+Accès public des scènes nouvellement créées : `true` les rend lisibles par tous, `false` les réserve aux utilisateurs connectés.
 
 Ne modifie pas les scènes existantes. Il est toujours possible de créer une scène publiquement accessible en changeant ses permissions même si `PUBLIC=0`.
 
@@ -75,6 +75,12 @@ Parfois utile pour réparer des erreurs de migration, mais génère un risque de
  > `true`
 
 Mettre à `false` pour désactiver le nettoyage périodique de base de données.
+
+##### DATABASE_POOL_SIZE
+
+ > `8`
+
+Nombre de connexions que le pool peut ouvrir. Le serveur en utilise une de plus, pour les notifications : gardez cette valeur sous la limite de connexions de la base, avec une marge pour la maintenance.
 
 #### Répertoires
 
@@ -180,6 +186,8 @@ Nom de l'instance. Remplace **eCorpus** dans l'interface.
 
 Nom d'hôte annoncé par l'instance (utilisé notamment pour construire [CONTACT_EMAIL](#contact_email) par défaut).
 
+Dans un conteneur, Docker définit lui-même `HOSTNAME` avec l'identifiant du conteneur : l'option est alors verrouillée sur cette valeur. Renseignez `HOSTNAME` (ou `CONTACT_EMAIL`) dans le fichier compose pour utiliser votre nom de domaine.
+
 ##### COLOR_PRIMARY / COLOR_SECONDARY
 
 *Modifiable à chaud*
@@ -187,6 +195,14 @@ Nom d'hôte annoncé par l'instance (utilisé notamment pour construire [CONTACT
  > `#e6b900` / `#4735df`
 
 Couleurs de thème de l'interface, au format CSS (ex: `#rrggbb`).
+
+##### DEFAULT_LANGUAGE
+
+*Modifiable à chaud*
+
+ > `en`
+
+Langue de l'interface (`en` ou `fr`) quand le visiteur n'en a exprimé aucune qui soit prise en charge.
 
 #### Tâches planifiées
 
@@ -213,6 +229,14 @@ Durée de conservation (en jours) des tâches en erreur. `0` désactive le netto
  > `3600`
 
 Durée maximale (en secondes) avant qu'une tâche bloquée ne soit annulée et marquée en échec. `0` désactive le timeout.
+
+##### ACTIVITY_STREAM_SECONDS
+
+*Modifiable à chaud*
+
+ > `900`
+
+Durée (en secondes, à 20 % près) pendant laquelle un flux d'activité reste ouvert avant de se reconnecter. C'est le délai maximal pour qu'un changement de droits atteigne un flux ouvert.
 
 #### Fonctionnalités expérimentales
 

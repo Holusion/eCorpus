@@ -57,8 +57,9 @@ Les valeurs des `inputs` de la tâche sont mappées vers sa sortie en utilisant 
 
 ### Débogage des tâches
 
-Activer les drapeaux `NODE_DEBUG` peut être assez verbeux, mais cela peut s'avérer très utile :
+Les journaux des tâches passent par le journal de l'instance (voir [LOG_LEVEL](../hosting/configuration#log_level)), sous les modules suivants. Le niveau `debug`, par défaut hors production, les affiche en détail :
 
-- **tasks:logs** : Afficher les journaux des tâches
-- **tasks:scheduler** : Flux d'ordonnancement des tâches. Aide principalement à diagnostiquer les retours anticipés et les comportements inattendus de `wait`
-- **tasks:processor** : Flux de traitement des tâches, pour diagnostiquer les problèmes de concurrence et les interblocages
+- **tasks:logs** : les journaux des tâches
+- **tasks:scheduler** : le flux d'ordonnancement des tâches. Aide principalement à diagnostiquer les retours anticipés et les comportements inattendus de `wait`
+
+Les journaux de chaque tâche sont aussi enregistrés en base, et consultables sur la page de la tâche (menu "**tâches**" de la scène, de l'utilisateur ou de l'administration).

@@ -99,7 +99,7 @@ Three scopes are **non-mintable**: `account:admin` (minting credentials, changin
 `users:admin` (login links, creating administrators) and `instance:write` (configuration rewrite, OAuth client
 registry). No token — not even an `all`-scoped one — ever carries them; they require an interactive session.
 
-List and revoke your tokens with `GET`/`DELETE /auth/tokens`. Anyone holding a token can revoke it through
+List your tokens with `GET /auth/tokens` and revoke them with `DELETE /auth/tokens/{id}`. Anyone holding a token can revoke it through
 `POST /auth/oauth/revoke`.
 
 #### OAuth2 (authorization code + PKCE)

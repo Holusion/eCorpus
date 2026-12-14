@@ -15,13 +15,15 @@ L'outil de gestion des utilisateurs est diponible dans l'onglet
 
 - Pour **ajouter des nouveaux utilisateurs**, utiliser le bouton "Créer" en haut à droite. 
 
+- Pour **modifier le profil** d'un utilisateur (nom, email, mot de passe), cliquer sur son nom d'utilisateur : sa page de paramètres s'ouvre, avec ses groupes, ses jetons d'API et ses scènes archivées.
+
 - Pour **générer un lien de connexion rapide**, cliquer sur l'icône  <svg width="24" xmlns="http://www.w3.org/2000/svg" viewBox="0 96 960 960"><path d="M280 640.614q-26.846 0-45.73-18.884-18.884-18.884-18.884-45.73 0-26.846 18.884-45.73 18.884-18.884 45.73-18.884 26.846 0 45.73 18.884 18.884 18.884 18.884 45.73 0 26.846-18.884 45.73-18.884 18.884-45.73 18.884Zm0 155.385q-91.538 0-155.768-64.231-64.23-64.23-64.23-155.768t64.23-155.768q64.23-64.231 155.768-64.231 64.307 0 116.307 33.193 52 33.192 79.384 86.807h360.078L935.767 576 781.923 729.075l-74.23-55.769-76.154 56.538-78.076-53.845h-77.772q-27.384 53.23-79.384 86.615T280 795.999ZM280 736q57.539 0 99.654-34.769 42.115-34.77 54.961-85.231h137.694l57.615 39.846 78.154-57.153L776 650.615 850.616 576l-40-40H434.615q-12.846-50.461-54.961-85.231Q337.539 416 280 416q-66 0-113 47t-47 113q0 66 47 113t113 47Z"></path></svg> présente à droite de chaque utilisateur. Le lien de connexion rapide pour cet utilisateur est copié dans le presse-papier.
 
 - Pour **modifier le rôle** d'un utilisateur, utiliser le menu déroulant de la ligne correspondante. Voir les [tableaux récapitulatifs](#tableaux-récapitulatifs) ci-dessous pour le détail des permissions accordées en fonction des rôles (utilisateur, créateur, éditeur, administrateur).
 
 - Pour **supprimer des utilisateurs**, utiliser le bouton <svg xmlns="http://www.w3.org/2000/svg" width="24" viewBox="0 0 448 512"><path d="M192 188v216c0 6.627-5.373 12-12 12h-24c-6.627 0-12-5.373-12-12V188c0-6.627 5.373-12 12-12h24c6.627 0 12 5.373 12 12zm100-12h-24c-6.627 0-12 5.373-12 12v216c0 6.627 5.373 12 12 12h24c6.627 0 12-5.373 12-12V188c0-6.627-5.373-12-12-12zm132-96c13.255 0 24 10.745 24 24v12c0 6.627-5.373 12-12 12h-20v336c0 26.51-21.49 48-48 48H80c-26.51 0-48-21.49-48-48V128H12c-6.627 0-12-5.373-12-12v-12c0-13.255 10.745-24 24-24h74.411l34.018-56.696A48 48 0 0 1 173.589 0h100.823a48 48 0 0 1 41.16 23.304L349.589 80H424zm-269.611 0h139.223L276.16 50.913A6 6 0 0 0 271.015 48h-94.028a6 6 0 0 0-5.145 2.913L154.389 80zM368 128H80v330a6 6 0 0 0 6 6h276a6 6 0 0 0 6-6V128z"></path></svg> de la ligne correspondante. 
 
-<img src="/assets/img/doc/UserManagement_fr.jpg" width ="900" alt="illustration interface gestion des utilisateur" />
+<img class="shot" src="/assets/img/doc/UserManagement.webp" alt="Gestion des utilisateurs dans l'interface d'administration : rôles, liens de connexion et suppression" width="1440" height="900" loading="lazy" />
 
 ## Les droits des utilisateurs en fonction de leur rôle
 
