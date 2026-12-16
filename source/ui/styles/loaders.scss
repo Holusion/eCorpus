@@ -19,6 +19,9 @@
 
 :host {
   @include box;
+  //Nothing in them is text, but the cube's faces are <i> and <b>: in an inherited web font, the browser would download
+  //its italic and bold faces to lay them out, then lay the page out again. A system font has nothing to download.
+  font-family: sans-serif;
   //Its size is its box's, not what's in it: it's drawn from it. 100cqmin is the whole box.
   container-type: size;
 }
