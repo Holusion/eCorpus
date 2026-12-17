@@ -420,6 +420,12 @@ footer {
   .sm-column{
     flex-direction: column;
   }
+  .sm-column-reverse{
+    flex-direction: column-reverse;
+  }
+  .sm-center{
+    align-self: center;
+  }
 }
 
 

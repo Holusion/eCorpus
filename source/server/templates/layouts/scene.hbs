@@ -2,17 +2,17 @@
   <h1 class="grid-header"><a href="/ui/scenes/{{encodeURIComponent scene.name}}">{{scene.name}}</a></h1>
   <div class="grid-toolbar">
     <nav>
-
       {{#navLink (join "/ui/scenes/" (encodeURIComponent scene.name) "/") "exact"}}
-        <ui-icon name="info"></ui-icon> {{i18n "nav.overview"}}
+        <ui-icon name="info"></ui-icon>
+        <span>{{i18n "nav.overview"}}</span>
       {{/navLink}}
 
-      <div class="divider"></div>
+      <div class="divider sm-hidden"></div>
 
       {{#navLink (join "/ui/scenes/" (encodeURIComponent scene.name) "/view") "exact"}}
         <ui-icon name="eye"></ui-icon>
         <span style="flex-grow: 1">{{i18n "labels.view"}}</span>
-        {{#if (test scene.type "==" "voyager") }}<span aria-hidden="true"  title="Voyager-explorer"><ui-icon name="arrow-out"></span>{{/if}}
+        {{#if (test scene.type "==" "voyager") }}<span class="lg-only" aria-hidden="true"  title="Voyager-explorer"><ui-icon name="arrow-out"></span>{{/if}}
       {{/navLink}}
       {{#if (test (accessLevel access "write") "&&" scene.type "==" "voyager")}}
         {{#navLink (join "/ui/scenes/" (encodeURIComponent scene.name) "/edit") "exact"}}
@@ -20,26 +20,29 @@
           <span style="flex-grow: 1">
             {{i18n "labels.edit"}}
           </span>
-          <span aria-hidden="true" title="Voyager-story"><ui-icon name="arrow-out"></span>
+          <span class="lg-only" aria-hidden="true" title="Voyager-story"><ui-icon name="arrow-out"></span>
         {{/navLink}}
       {{/if}}
       
-      <div class="divider"></div>
+      <div class="divider sm-hidden"></div>
       {{! History needs an identity on top of read access (the history:read
           scope anonymous doesn't hold), so the link must not show for an
           anonymous visitor of a public scene — the page would 401. }}
       {{#if (test user "&&" (accessLevel access "read"))}}
         {{#navLink (join "/ui/scenes/" (encodeURIComponent scene.name) "/history")}}
-          <ui-icon name="hierarchy"></ui-icon> {{i18n "buttons.history"}}
+          <ui-icon name="hierarchy"></ui-icon>
+          <span>{{i18n "buttons.history"}}</span>
         {{/navLink}}
       {{/if}}
 
       {{#if (accessLevel access "admin")}}
         {{#navLink (join "/ui/scenes/" (encodeURIComponent scene.name) "/tasks")}}
-          <ui-icon name="list"></ui-icon> {{i18n "nav.tasks"}}
+          <ui-icon name="list"></ui-icon>
+          <span>{{i18n "nav.tasks"}}</span>
         {{/navLink}}
         {{#navLink (join "/ui/scenes/" (encodeURIComponent scene.name) "/settings")}}
-          <ui-icon name="tools"></ui-icon> {{i18n "nav.settings"}}
+          <ui-icon name="tools"></ui-icon>
+          <span>{{i18n "nav.settings"}}</span>
         {{/navLink}}
       {{/if}}
     </nav>

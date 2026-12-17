@@ -59,3 +59,18 @@ a.text-id {
 .text-right{
   text-align: right !important;
 }
+
+//Text whose line breaks are kept, as Voyager shows a scene's introduction and leads
+.text-preformatted {
+  white-space: pre-line;
+}
+
+//A scene's copyright notice, as in Voyager's introduction: small, dimmed, on the right
+.scene-copyright {
+  text-align: right;
+  font-size: 0.8em;
+  color: color-mix(in srgb, var(--color-text), var(--color-background) 35%);
+  a {
+    color: inherit;
+  }
+}

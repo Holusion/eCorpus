@@ -1,19 +1,22 @@
-<div class="section-column">
-  <div class="col" style="display:flex; flex-direction: column;">
-    <div style="display: flex; justify-content: start; gap: 1rem; align-items: baseline; padding-right: 1rem;">
-        <h2 style="flex-grow: 1">{{displayedTitle}}</h2>
-      <span title="{{i18n "labels.defaultAccess"}}: {{i18n (join "fields." scene.default_access) }}">
-        {{#if (test scene.default_access "==" "none")}}
-          <ui-icon class="text-warning" name="lock"></ui-icon>
+<div class="section-column sm-column-reverse">
+  <div class="col" style="display:flex; flex-direction: column; padding-right: 1rem;">
+    <div style="display: flex; flex-wrap: wrap; justify-content: start; gap: .5rem 1rem; align-items: baseline;">
+      <h2 style="flex: 1 1 0">{{sanitizeTitle displayedTitle}}</h2>
+      {{!-- The access, together on the right: on its own line if it doesn't fit beside the title --}}
+      <div style="display: flex; gap: 1rem; align-items: baseline; margin-left: auto;">
+        <span title="{{i18n "labels.defaultAccess"}}: {{i18n (join "fields." scene.default_access) }}">
+          {{#if (test scene.default_access "==" "none")}}
+            <ui-icon class="text-warning" name="lock"></ui-icon>
+          {{else}}
+            <ui-icon class="text-info" name="lock-open"></ui-icon>
+          {{/if}}
+        </span>
+        {{#if (test scene.public_access "!=" "none")}}
+          <button class="btn btn-pill btn-secondary btn-outline">{{i18n "labels.public"}}</button>
         {{else}}
-          <ui-icon class="text-info" name="lock-open"></ui-icon>
+          <button class="btn btn-pill btn-primary btn-outline">{{i18n "labels.private"}}</button>
         {{/if}}
-      </span>
-      {{#if (test scene.public_access "!=" "none")}}
-        <button class="btn btn-pill btn-secondary btn-outline">{{i18n "labels.public"}}</button>
-      {{else}}
-        <button class="btn btn-pill btn-primary btn-outline">{{i18n "labels.private"}}</button>
-      {{/if}}
+      </div>
     </div>
     <div id="show-tags">
       <div class="tags-list">
@@ -45,9 +48,9 @@
           {{/if}}
         {{/with}}
 
-        <p>{{displayedIntro}}</p>       
+        <div class="text-preformatted scene-intro">{{sanitizeIntro displayedIntro}}</div>
         {{#if meta.copyright}}
-          <p>{{i18n "labels.copyright"}} {{meta.copyright}}</p>
+          <p class="scene-copyright">{{i18n "labels.copyright"}} {{sanitizeCopyright meta.copyright}}</p>
         {{/if}}
         <p>{{i18n "labels.sceneType"}} : {{scene.type}}</p>
       </div>
@@ -55,7 +58,7 @@
 
   </div>
 
-  <div class="col" style="max-width: 256px;">
+  <div class="col sm-center" style="width: 100%; max-width: 256px;">
     <section>
       {{#if scene.archived}}
         <span class="flush">
