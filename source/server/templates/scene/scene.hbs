@@ -47,7 +47,7 @@
 
         <div class="text-preformatted scene-intro">{{sanitizeIntro displayedIntro}}</div>
         {{#if meta.copyright}}
-          <p>{{i18n "labels.copyright"}} {{meta.copyright}}</p>
+          <p class="scene-copyright">{{i18n "labels.copyright"}} {{sanitizeCopyright meta.copyright}}</p>
         {{/if}}
         <p>{{i18n "labels.sceneType"}} : {{scene.type}}</p>
       </div>

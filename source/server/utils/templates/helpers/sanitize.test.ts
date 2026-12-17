@@ -1,5 +1,5 @@
 import Handlebars from "handlebars";
-import { preformatIntro, sanitizeIntro, sanitizeIntroHelper, sanitizeTitle, sanitizeTitleHelper } from "./sanitize.js";
+import { preformatIntro, sanitizeCopyright, sanitizeIntro, sanitizeIntroHelper, sanitizeTitle, sanitizeTitleHelper } from "./sanitize.js";
 
 describe("sanitize helpers", function () {
   describe("sanitizeIntro", function () {
@@ -27,6 +27,18 @@ describe("sanitize helpers", function () {
   describe("sanitizeTitle", function () {
     it("keeps italics only", function () {
       expect(sanitizeTitle(`<i>Bison</i> <b>bonasus</b><script>alert(1)</script>`)).to.equal(`<i>Bison</i> bonasus`);
+    });
+  });
+
+  describe("sanitizeCopyright", function () {
+    it("keeps bold, italics and links", function () {
+      const copyright = `<b>©</b> <i>Holusion</i>, <a href="https://holusion.com" target="_blank">site</a>`;
+      expect(sanitizeCopyright(copyright)).to.equal(copyright);
+    });
+
+    it("drops other elements and scripts", function () {
+      expect(sanitizeCopyright(`<p>a</p><a href="javascript:alert(1)" onclick="x">b</a><script>alert(1)</script>`))
+        .to.equal(`a<a>b</a>`);
     });
   });
 

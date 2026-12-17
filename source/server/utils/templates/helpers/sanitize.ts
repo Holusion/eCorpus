@@ -2,7 +2,7 @@ import Handlebars from "handlebars";
 import sanitizeHtml from "sanitize-html";
 
 /**
- * A scene's title and introduction may hold some HTML, that Voyager shows as is.
+ * A scene's title, introduction and copyright notice may hold some HTML, that Voyager shows as is.
  * Voyager's Story sanitizes them when they're typed (see CollectionTaskView in source/voyager),
  * but a document can be written by other means (API, zip import…): they're sanitized again
  * whenever they're shown here, with the same rules.
@@ -12,6 +12,13 @@ import sanitizeHtml from "sanitize-html";
 export function sanitizeTitle(text: string): string {
   return sanitizeHtml(text, {
     allowedTags: ["i"],
+  });
+}
+
+/** A copyright notice may have bold, italics and links, like in Voyager's Story */
+export function sanitizeCopyright(text: string): string {
+  return sanitizeHtml(text, {
+    allowedTags: ["i", "b", "a"],
   });
 }
 
@@ -49,6 +56,18 @@ export function preformatIntro(intro: string): string {
  */
 export function sanitizeTitleHelper(this: any, text: unknown): Handlebars.SafeString {
   return new Handlebars.SafeString(typeof text === "string" ? sanitizeTitle(text) : "");
+}
+
+/**
+ * Handlebars helper: `sanitizeCopyright`
+ *
+ * Renders a scene's copyright notice, keeping its bold, italics and links. Its output isn't escaped again.
+ *
+ * Template syntax:
+ *   <p class="scene-copyright">{{sanitizeCopyright meta.copyright}}</p>
+ */
+export function sanitizeCopyrightHelper(this: any, text: unknown): Handlebars.SafeString {
+  return new Handlebars.SafeString(typeof text === "string" ? sanitizeCopyright(text) : "");
 }
 
 /**
