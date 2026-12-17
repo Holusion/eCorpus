@@ -1,7 +1,7 @@
 <div class="section-column sm-column-reverse">
   <div class="col" style="display:flex; flex-direction: column;">
     <div style="display: flex; justify-content: start; gap: 1rem; align-items: baseline; padding-right: 1rem;">
-        <h2 style="flex-grow: 1">{{displayedTitle}}</h2>
+        <h2 style="flex-grow: 1">{{sanitizeTitle displayedTitle}}</h2>
       <span title="{{i18n "labels.defaultAccess"}}: {{i18n (join "fields." scene.default_access) }}">
         {{#if (test scene.default_access "==" "none")}}
           <ui-icon class="text-warning" name="lock"></ui-icon>
@@ -45,7 +45,7 @@
           {{/if}}
         {{/with}}
 
-        <p>{{displayedIntro}}</p>       
+        <div class="text-preformatted scene-intro">{{sanitizeIntro displayedIntro}}</div>
         {{#if meta.copyright}}
           <p>{{i18n "labels.copyright"}} {{meta.copyright}}</p>
         {{/if}}

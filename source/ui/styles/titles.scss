@@ -45,6 +45,25 @@ h2 {
   padding: 0.5rem 0 0 0.8rem;
 }
 
+//A scene's introduction may have headings (see the sanitizeIntro template helper):
+//plain and sized as in Voyager's introduction, without the page's titles' bars, below the page's own
+.scene-intro {
+  margin: 1em 0; //as the paragraph it was
+  h1, h2, h3, h4, h5, h6 {
+    display: block;
+    width: auto;
+    text-align: inherit;
+    border: none;
+    padding: 0;
+    margin: 0.8em 0 0.4em;
+    line-height: 1.2;
+  }
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1.25em; }
+  h3 { font-size: 1.1em; }
+  h4, h5, h6 { font-size: 1em; }
+}
+
 .title-flex{
   display: flex;
   flex-wrap: wrap;

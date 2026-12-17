@@ -50,6 +50,10 @@
  *
  *  encodeURI  — encode a full URI (preserves : / ? # etc.)
  *    {{encodeURI url}}
+ *
+ *  sanitizeTitle / sanitizeIntro  — a scene's title or introduction, with the HTML Voyager allows in it, unescaped
+ *    <h2>{{sanitizeTitle displayedTitle}}</h2>
+ *    <div class="text-preformatted">{{sanitizeIntro displayedIntro}}</div>
  */
 
 import { navLink } from "./navLink.js";
@@ -60,6 +64,7 @@ import { dateString } from "./dateString.js";
 import { errorMessage } from "./errorMessage.js";
 import { encodeURIComponentHelper, encodeURIHelper } from "./encoding.js";
 import { userLevel, accessLevel } from "./levels.js";
+import { sanitizeIntroHelper, sanitizeTitleHelper } from "./sanitize.js";
 
 export { navLink } from "./navLink.js";
 export { i18nHelper } from "./i18n.js";
@@ -70,6 +75,7 @@ export { dateString } from "./dateString.js";
 export { errorMessage } from "./errorMessage.js";
 export { encodeURIComponentHelper, encodeURIHelper } from "./encoding.js";
 export { userLevel, accessLevel } from "./levels.js";
+export { sanitizeIntroHelper, sanitizeTitleHelper } from "./sanitize.js";
 
 /** Collected helpers object — pass directly to `hbs.registerHelper(staticHelpers)` */
 export const staticHelpers = {
@@ -83,4 +89,6 @@ export const staticHelpers = {
   encodeURI: encodeURIHelper,
   userLevel,
   accessLevel,
+  sanitizeTitle: sanitizeTitleHelper,
+  sanitizeIntro: sanitizeIntroHelper,
 };

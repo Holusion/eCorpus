@@ -59,3 +59,8 @@ a.text-id {
 .text-right{
   text-align: right !important;
 }
+
+//Text whose line breaks are kept, as Voyager shows a scene's introduction and leads
+.text-preformatted {
+  white-space: pre-line;
+}

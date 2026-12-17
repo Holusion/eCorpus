@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getHost, getSession, getTaskListPager, getTaskScheduler, getUser, getUserManager, getVfs, mapScene, parseTaskListQuery, policy } from "../../utils/locals.js";
+import { getHost, getLanguage, getTaskListPager, getTaskScheduler, getUser, getUserManager, getVfs, mapScene, parseTaskListQuery, policy } from "../../utils/locals.js";
 import ScenesVfs from "../../vfs/Scenes.js";
 import { qsToBool, qsToInt } from "../../utils/query.js";
 import { AccessLevel } from "../../auth/UserManager.js";
@@ -102,17 +102,12 @@ routes.get("/:scene", async (req, res)=>{
     return res;
   }).map(t=>t.name);
 
-  let displayedTitle = meta.primary_title;
-  let displayedIntro = meta.primary_intro;
-  const language = getSession(req)?.lang;
-  if (language !== undefined){
-      if(meta.titles && language.toUpperCase() in meta.titles){
-        displayedTitle = meta.titles[language.toUpperCase()];
-      }
-      if(meta.intros && language in meta.intros){
-        displayedIntro = meta.intros[language.toUpperCase()];
-      }
-  }
+  // The title and introduction in the page's language, else in the scene's primary language.
+  // Scene languages are upper case (EN, FR), the page's lower case.
+  // They may hold some HTML: see the sanitizeTitle and sanitizeIntro template helpers
+  const language = getLanguage(req).toUpperCase();
+  const displayedTitle = meta.titles?.[language] || meta.primary_title;
+  const displayedIntro = meta.intros?.[language] || meta.primary_intro;
 
   let onboarding: boolean = scene.mtime.valueOf() < scene.ctime.valueOf()+2000  && scene.access === "admin";
   res.render("scene/scene", {
