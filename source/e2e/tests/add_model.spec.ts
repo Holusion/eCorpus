@@ -21,9 +21,9 @@ test("uses expected units", async ({userPage, createScene})=>{
   let globalUnit = userPage.locator('sv-pose-task-view sv-property-options').filter({ hasText: 'Global Units' }).getByRole('combobox');
   let itemUnit = userPage.locator('sv-pose-task-view sv-property-options').filter({ hasText: 'Item Units' }).getByRole('combobox');
 
-  //Select the cube, then pose it: Pose starts from the Settings header of a model
+  //Select the cube, then pose it from the task bar
   await nodeTree.getByText('Cube', { exact: true }).click();
-  await userPage.locator("sv-settings-panel").getByRole("button", {name: "Pose"}).click();
+  await userPage.locator("sv-task-bar").getByRole("button", {name: "Pose", exact: true}).click();
   await expect(globalUnit).toHaveValue(meters_index);
   await expect(itemUnit).toHaveValue(meters_index);
 
